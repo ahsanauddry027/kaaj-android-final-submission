@@ -128,3 +128,7 @@ Codex added one private introduction per seeker on `feature/voice-profile`. The 
 > Okay now update all the context files and .md files about what is done is this project, and Can you create a program, that inserts dummy values of different variety of options, both bangla and english for example job posting, and works like that?
 
 Codex refreshed the project guides and added an optional loader for eight bilingual vacancies. Its full mode includes applications, interview and shortlist history, saved jobs and chat. Testing covered the packaged API against a separate Docker PostgreSQL database and repeating the load after editing sample data. [Demo walkthrough](../README.md#bilingual-demo-data)
+
+## 18. Expand the bilingual vacancies
+
+The follow-up requested at least 20 vacancies. The expanded loader offers 20 searchable occupations and two employer examples (paused and draft). Existing installations can load the 14 additions with the same command. [Demo walkthrough](../README.md#bilingual-demo-data)

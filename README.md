@@ -38,7 +38,7 @@ Start the database and let the packaged backend finish starting in `dev` mode on
 powershell -NoProfile -ExecutionPolicy Bypass -File .\seed-demo.ps1
 ```
 
-This adds eight fictional vacancies for Karim Transport. Each has a Bangla and English title and description. Six appear in **Find jobs**. Karim sees one more under **Paused** and one under **Draft**. The published posts cover all four shifts, full-time, part-time and daily work, on-site and remote work, and monthly, weekly, daily, hourly and piece-rate pay.
+This adds 22 fictional vacancies for Karim Transport, each with a Bangla and English title and description. **20 appear in Find jobs**, each in a different occupation. Karim can also open one paused post and one draft. Try the canteen cook in Khulna, the electrician in Narayanganj or the remote booking software developer. The published posts cover all four shifts, full-time, part-time and daily work, on-site and remote work, and monthly, weekly, daily, hourly and piece-rate pay.
 
 | Sign in as | Where to look | Example |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ This adds eight fictional vacancies for Karim Transport. Each has a Bangla and E
 | `sumi@demo.kaaj` | **Applications → Updates** | Open the remote booking assistant interview to see its scheduled time and location. |
 | `karim@demo.kaaj` | **My jobs → Tongi depot pickup driver → Applicants** | Compare Rahim and Jamal, then open the conversation with Rahim. |
 
-For vacancies alone, append `-JobsOnly` to the command. You can add the applications and conversations later by running it again without that flag. The full run adds three applications, eight timeline events, three bookmarks and four chat messages. Rerunning keeps existing job edits, decisions and chat history. Published demo posts follow the usual expiry rules. The loader writes directly to PostgreSQL in one transaction. The examples appear in **Updates** without sending push notifications.
+For vacancies alone, append `-JobsOnly` to the command. If you loaded the original eight vacancies, the same command adds the 14 new ones. You can add the applications and conversations later by running it again without that flag. The full run adds three applications, eight timeline events, three bookmarks and four chat messages. Rerunning keeps existing job edits, decisions and chat history. Published demo posts follow the usual expiry rules. The loader writes directly to PostgreSQL in one transaction. The examples appear in **Updates** without sending push notifications.
 
 For a standalone PostgreSQL development database, the equivalent command is `psql -X -U kaaj -d kaaj -f demo/bilingual.sql`. Add `-v activity=false` before `-f` for vacancies alone. [PowerShell loader](seed-demo.ps1) · [Editable sample records](demo/bilingual.sql)
 
@@ -125,7 +125,7 @@ The basic chat build passed 38 Android unit tests and 123 backend tests. On the 
 
 The voice profile build passed 39 Android unit tests and 126 backend tests with Docker enabled. On Android 17, a recorded introduction produced **Driver**, **Day** and **৳20,000** and found the seeded pickup-driver vacancy. Reopening the profile played the stored audio. Saving a replacement with corrected Bangla text found the delivery-rider job. The previous clip then returned HTTP 404. The packaged backend also recognized the driver occupation in a Bangla recording. A natural Bangla sample produced a Bengali-script transcript with some word errors. The emulator accepted typed preferences after microphone permission was denied. [Voice demo](#voice-profile) · [Bangla speech test source](https://huggingface.co/datasets/google/fleurs)
 
-The bilingual demo loader was tested separately on PostgreSQL 18 in Docker through the packaged API. The jobs-only run added eight posts. A full run then added the applications, bookmarks and conversations. Bangla and English searches, shift and wage filtering, ranked applicants, interview details, Updates and both sides of chat returned the expected records. Repeating the load preserved a manually edited vacancy, a withdrawn application and a removed bookmark. An interrupted transaction left zero partial posts.
+The bilingual demo loader was tested separately on PostgreSQL 18 in Docker through the packaged API. On a fresh database, the jobs-only run added 22 posts. On a database with the original eight, the expanded loader added 14. The packaged API returned all 20 published sample vacancies across search pages and all 22 to the employer. A full run then added the applications, bookmarks and conversations. Bangla and English searches, shift and wage filtering, ranked applicants, interview details, Updates and both sides of chat returned the expected records. Repeating the load preserved a manually edited vacancy, a withdrawn application and a removed bookmark. An interrupted transaction left zero partial posts.
 
 ## Final presentation
 
