@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -209,7 +210,7 @@ class SearchViewModel(private val seeker: SeekerRepository, taxonomy: TaxonomyRe
 }
 
 @Composable
-fun SearchScreen(snackbar: SnackbarHostState, onOpenJob: (String) -> Unit, onSettings: () -> Unit) {
+fun SearchScreen(snackbar: SnackbarHostState, onOpenJob: (String) -> Unit, onJobsForYou: () -> Unit, onSettings: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: SearchViewModel = viewModel { SearchViewModel(container.seeker, container.taxonomy) }
     val context = LocalContext.current
@@ -247,6 +248,11 @@ fun SearchScreen(snackbar: SnackbarHostState, onOpenJob: (String) -> Unit, onSet
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
+                item {
+                    FilledTonalButton(onClick = onJobsForYou, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.jobs_for_you))
+                    }
+                }
                 item {
                     OutlinedTextField(
                         value = vm.query.text,

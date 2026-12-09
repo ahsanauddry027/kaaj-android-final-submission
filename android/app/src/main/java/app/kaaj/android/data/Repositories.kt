@@ -14,6 +14,7 @@ import app.kaaj.android.data.model.EmployerProfileInput
 import app.kaaj.android.data.model.Job
 import app.kaaj.android.data.model.JobAction
 import app.kaaj.android.data.model.JobHit
+import app.kaaj.android.data.model.JobsForYouPage
 import app.kaaj.android.data.model.JobInput
 import app.kaaj.android.data.model.JobStatus
 import app.kaaj.android.data.model.JobType
@@ -249,6 +250,8 @@ class SeekerRepository(private val api: KaajApi) {
     }
 
     suspend fun job(id: String): Job = apiCall { api.publicJob(id) }
+
+    suspend fun jobsForYou(cursor: String? = null): JobsForYouPage = apiCall { api.jobsForYou(cursor) }
 
     suspend fun savedJobs(): List<JobHit> = apiCall { api.savedJobs() }
 

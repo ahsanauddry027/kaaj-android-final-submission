@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Job seeker side and applicant review (English). Bangla: values-bn/strings_seeker.xml. -->
 <resources>
+    <string name="jobs_for_you">Jobs for you</string>
+    <string name="jobs_for_you_reason">Matches your preferred occupation · %1$s</string>
+    <string name="jobs_for_you_setup">Choose an occupation in your profile to see matching jobs.</string>
+    <string name="jobs_for_you_empty">No open jobs match your preferred occupations yet.</string>
+    <string name="jobs_for_you_edit">Edit occupations</string>
     <string name="seeker_photo">Profile photo</string>
     <string name="seeker_photo_pending">Save your profile to upload this photo.</string>
     <string name="nav_find_jobs">Find jobs</string>
