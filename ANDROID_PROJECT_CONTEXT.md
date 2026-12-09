@@ -4,9 +4,9 @@
 
 All ten planned Android features are implemented at the agreed submission scope. Seekers can record a private introduction, review the suggested job filters, open matching vacancies and replay or replace their recording. Registration, login, employer verification and admin review are additional working flows.
 
-Skill certification merged at `153b907`, Jobs for you at `cc04cc9`, and in-app updates at `a51003a`. Firebase push notifications merged from `feature/firebase-push-notifications` (`a388089`) into `main` at `5e9217c`. On 9 December 2026, GitHub’s `main` included all four feature branches. [Firebase merge on GitHub](https://github.com/ahsanauddry027/kaaj-android-final-submission/commit/5e9217ca69f1ef45af48e73c24cf95c0a520730d)
+Skill certification merged at `153b907`, Jobs for you at `cc04cc9`, in-app updates at `a51003a`, Firebase push at `5e9217c`, application chat at `2cc7617` and voice profiles at `eefb33e`. GitHub’s `main` includes all ten submission features. [Voice merge on GitHub](https://github.com/ahsanauddry027/kaaj-android-final-submission/commit/eefb33e78be40313b39e7c0d22af1ed99003e908)
 
-Basic chat merged at `2cc7617`. The voice feature was developed on `feature/voice-profile`. After the local merge, publish both branches with `git push -u origin main feature/voice-profile`.
+The optional bilingual demo loader uses the existing development accounts and schema through V245. It runs on demand against the Docker Compose database. [Load the examples](README.md#bilingual-demo-data)
 
 ## How the app fits together
 
@@ -15,7 +15,7 @@ Basic chat merged at `2cc7617`. The voice feature was developed on `feature/voic
 | Android app | Kotlin, Jetpack Compose and Material 3. Open `android/` in Android Studio. A signed-in user's role determines whether they see seeker, employer or administrator screens. The app uses osmdroid for map pins. [Screens](android/app/src/main/java/app/kaaj/android/ui/) · [Navigation routes](android/app/src/main/java/app/kaaj/android/ui/nav/Routes.kt) |
 | Android data layer | Screen ViewModels call repositories. Retrofit and OkHttp send requests under `/api/v1`. The client persists the session cookie and sends the CSRF cookie value in the `X-XSRF-TOKEN` header on requests that change data. [Repositories](android/app/src/main/java/app/kaaj/android/data/Repositories.kt) · [API contract](android/app/src/main/java/app/kaaj/android/data/net/KaajApi.kt) · [Network code](android/app/src/main/java/app/kaaj/android/data/net/) |
 | Backend | A Spring Boot application runs on the host computer. The Java packages cover identity, employers, seekers, jobs, applications, trust and shared services. Role and ownership checks, status transitions, applicant scoring and upload rules live here. [Backend source](src/main/java/app/kaaj/) · [Configuration](src/main/resources/application.properties) |
-| Storage | PostgreSQL 18 runs in Docker. Flyway creates and upgrades the schema. The development profile also loads sample accounts and jobs. Uploaded file bytes live under `data/uploads/` on the backend host. PostgreSQL stores their keys. [Compose](compose.yaml) · [Migrations](src/main/resources/db/migration/) · [Demo data](src/main/resources/db/demo/) · [Implemented schema](Doc/diagrams/Kaaj_Schema_As_Built.pdf) |
+| Storage | PostgreSQL 18 runs in Docker. Flyway creates and upgrades the schema. The development profile also loads sample accounts and jobs. Uploaded file bytes live under `data/uploads/` on the backend host. PostgreSQL stores their keys. [Compose](compose.yaml) · [Migrations](src/main/resources/db/migration/) · [Startup demo data](src/main/resources/db/demo/) · [Schema diagram through V241](Doc/diagrams/Kaaj_Schema_As_Built.pdf) |
 
 ## Implemented Android features
 
@@ -55,10 +55,13 @@ The default development path is **Android emulator → Spring Boot on host port 
 
 **Runtime check, 9 December 2026.** The Android 17 emulator submitted and reviewed certificates, then tested the Jobs for you feed against the packaged backend and PostgreSQL 18 in Docker. The seeker saved and removed a recommendation, changed occupations in Profile and saw the new match in English and Bangla. For this emulator, run `adb -e reverse tcp:1027 tcp:1027` and choose `http://127.0.0.1:1027` as the server address.
 
+For more vacancies, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\seed-demo.ps1` from the repository root. Use `-JobsOnly` for eight bilingual vacancies, or run the default to include three applications, their timelines and bookmarks and two bilingual conversations. The seeded interview and shortlist appear in the seekers’ Updates lists. [Demo accounts and walkthrough](README.md#bilingual-demo-data)
+
 ## Build and test evidence
 
 | Check | Recorded result and how to repeat it |
 | --- | --- |
+| Bilingual demo loader | Verified against the packaged API and Docker PostgreSQL 18. Six sample vacancies were visible in search and two more were visible to the employer. Bangla and English queries, ranked applicants, interview details and chat returned the expected records. A rerun preserved an edited title, a withdrawal and a removed bookmark. An induced SQL error rolled back the transaction. [Example records](demo/bilingual.sql) |
 | Voice profile | An Android 17 emulator recorded and saved an introduction that matched the pickup-driver vacancy. A replacement with corrected Bangla text matched **Delivery rider**, **Day** and **৳16,000**. Reopening the profile played the replacement, and the previous clip returned HTTP 404. The packaged server recognized a spoken Bangla driver introduction. With microphone permission denied, the emulator accepted a typed introduction. [Demo](README.md#voice-profile) |
 | Application chat | On Android 17, the seeker and employer exchanged messages from their respective detail screens, refreshed for a reply, and reopened the same history. A second applicant on the same job opened a separate empty thread. PostgreSQL stored the messages through migration V244. [Chat demo](README.md#application-chat) |
 | Android build and unit tests | The final folder produced the debug APK and passed **39 tests**. From `android/`, run `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` with JDK 25 and Android SDK Platform 37. Minimum supported Android API is 26. Tests cover form rules, network behavior and cursor paging for search and personal feeds, including application updates, and validation of notification tap targets. The audio test checks the WAV header and preservation of the original recording samples. Chat tests check the message payload, retry key, CSRF header and history cursor. [Android tests](android/app/src/test/java/app/kaaj/android/) |

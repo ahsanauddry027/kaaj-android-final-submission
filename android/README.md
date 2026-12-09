@@ -2,6 +2,8 @@
 
 The Kotlin Android client calls the Spring Boot API in this repository. Follow the [project setup guide](../README.md#run-the-demo-on-windows) to configure PostgreSQL and start the API on port 1027.
 
+The Android app implements all ten features in the submission tracker. The packaged build passed 39 Android unit tests, and its Spring Boot backend passed 126 tests. [Current feature and verification tracker](../ANDROID_PROJECT_CONTEXT.md)
+
 | | |
 |---|---|
 | Language / UI | Kotlin 2.4, Jetpack Compose, Material 3 |
@@ -26,6 +28,10 @@ The Kotlin Android client calls the Spring Boot API in this repository. Follow t
    Windows Firewall the first time. Debug builds allow plain HTTP for this.
 
 Run the unit tests: `.\gradlew.bat test` (or right-click `app/src/test` → Run tests).
+
+### Try the bilingual vacancies
+
+After the backend starts in `dev` mode, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\seed-demo.ps1` from the repository root. Open **Find jobs** and search for **টঙ্গী ডিপোর পিকআপ চালক** or **Tongi depot pickup driver**. As Rahim, open that application to read the shortlist and chat. As Sumi, open the remote booking assistant interview in **Updates**. Use Settings to switch the app language. [Options and demo accounts](../README.md#bilingual-demo-data)
 
 ## What's in it
 
@@ -66,6 +72,7 @@ app/src/main/java/app/kaaj/android/
 ├── domain/                          plain Kotlin rules, unit-tested: Format, Validation, ProfileForm, JobForm, SeekerForm
 └── ui/                              Compose screens + ViewModels, one folder per area
     ├── auth/  employer/  jobs/  applicants/  admin/  seeker/  settings/
+    ├── voice/  certificates/  chat/
     ├── common/                      shared widgets: cards, chips, map picker, document picker, labels
     └── nav/Routes.kt                type-safe Navigation Compose routes
 ```

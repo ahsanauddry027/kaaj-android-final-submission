@@ -1,5 +1,7 @@
 # Kaaj – The Job · Build prompts 2: Module 2
 
+**Android implementation update.** Job search, saved jobs, applications, withdrawal, tracking and employer verification are implemented. The optional bilingual examples include a shortlisted pickup driver and a scheduled booking assistant interview. The original module prompts follow. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 > **Use with:** `Kaaj_The_Job_Project_Context.md`, version 1.5 or later. Give Claude the context file first, then this file.
 > **Covers:** Module 2, Search, applications and employer verification: features 4–6 (M2-1, M2-2, M2-3).
 > **Before this:** `Kaaj_Module_1_Build_Prompts.md` (shared setup and Module 1) must be finished and merged. **Next file:** `Kaaj_Module_3_Build_Prompts.md`

@@ -1,5 +1,7 @@
 # Kaaj – The Job · Build prompts 3: Module 3 and the final demo
 
+**Android implementation update.** The submission includes occupation-based recommendations, rule-ranked applicants, bilingual voice introductions, per-application text chat, in-app updates and Firebase push. The demo loader supplies conversations and employer decisions for rehearsal. The following prompts describe the broader web-project plan. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 > **Use with:** `Kaaj_The_Job_Project_Context.md`, version 1.5 or later. Give Claude the context file first, then this file.
 > **Covers:** Module 3, AI features, communication and safety: features 7–12 (M3-1 to M3-6), then the final demo and deployment.
 > **Before this:** Modules 1 and 2 (`Kaaj_Module_1_Build_Prompts.md`, `Kaaj_Module_2_Build_Prompts.md`) must be finished and merged.
