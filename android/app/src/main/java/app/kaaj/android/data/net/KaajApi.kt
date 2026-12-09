@@ -10,6 +10,7 @@ import app.kaaj.android.data.model.EmployerProfile
 import app.kaaj.android.data.model.EmployerProfileInput
 import app.kaaj.android.data.model.Job
 import app.kaaj.android.data.model.JobHit
+import app.kaaj.android.data.model.JobsForYouPage
 import app.kaaj.android.data.model.JobInput
 import app.kaaj.android.data.model.GoogleChallenge
 import app.kaaj.android.data.model.GoogleTokenRequest
@@ -200,6 +201,9 @@ interface KaajApi {
 
     @GET("jobs/{id}")
     suspend fun publicJob(@Path("id") id: String): Job
+
+    @GET("me/jobs-for-you")
+    suspend fun jobsForYou(@Query("cursor") cursor: String?): JobsForYouPage
 
     @GET("me/saved-jobs")
     suspend fun savedJobs(): List<JobHit>

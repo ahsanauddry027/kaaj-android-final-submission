@@ -42,7 +42,13 @@ import app.kaaj.android.ui.theme.Amber
 
 /** One search result for a job seeker (wireframe S04): title, employer, place, wage, distance and the star. */
 @Composable
-fun SeekerJobCard(hit: JobHit, onClick: () -> Unit, onToggleSave: () -> Unit, modifier: Modifier = Modifier) {
+fun SeekerJobCard(
+    hit: JobHit,
+    onClick: () -> Unit,
+    onToggleSave: () -> Unit,
+    modifier: Modifier = Modifier,
+    reason: String? = null,
+) {
     val bangla = isBangla()
     val job = hit.job
     Card(
@@ -70,6 +76,9 @@ fun SeekerJobCard(hit: JobHit, onClick: () -> Unit, onToggleSave: () -> Unit, mo
                 }
             }
             Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (reason != null) {
+                    Text(reason, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                }
                 IconLine(Icons.Filled.LocationOn, listOfNotNull(
                     job.summaryLine(),
                     hit.distanceKm?.let { stringResource(R.string.search_km_away, Format.km(it, bangla)) },

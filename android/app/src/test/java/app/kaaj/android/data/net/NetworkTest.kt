@@ -3,6 +3,7 @@ package app.kaaj.android.data.net
 import app.kaaj.android.data.AuthRepository
 import app.kaaj.android.data.CertificateRepository
 import app.kaaj.android.data.PickedFile
+import app.kaaj.android.data.SeekerRepository
 import app.kaaj.android.data.model.CertificateStatus
 import app.kaaj.android.data.model.Decision
 import app.kaaj.android.data.EmployerRepository
@@ -57,6 +58,33 @@ class NetworkTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = block(request)
         }
+    }
+
+    @Test
+    fun `jobs for you reads a matched occupation and follows the server cursor`() = runTest {
+        val occupation = """{"id":"o1","nameBn":"চালক","nameEn":"Driver"}"""
+        val hit = """{"job":{"id":"j1","occupation":$occupation},"saved":true}"""
+        server.enqueue(json("""{"items":[$hit],"nextCursor":"a+b=","needsOccupations":false}"""))
+        server.enqueue(json("""{"items":[],"needsOccupations":false}"""))
+        val seeker = SeekerRepository(api)
+        val first = seeker.jobsForYou()
+        assertEquals("/api/v1/me/jobs-for-you", server.takeRequest().path)
+        assertEquals("Driver", first.items.single().job.occupation?.nameEn)
+        assertEquals("চালক", first.items.single().job.occupation?.nameBn)
+        assertTrue(first.items.single().saved)
+        val last = seeker.jobsForYou(first.nextCursor)
+        assertEquals("a+b=", server.takeRequest().requestUrl?.queryParameter("cursor"))
+        assertNull(last.nextCursor)
+        assertFalse(last.needsOccupations)
+    }
+
+    @Test
+    fun `jobs for you distinguishes a missing preference from no vacancies`() = runTest {
+        server.enqueue(json("""{"items":[],"needsOccupations":true}"""))
+        server.enqueue(json("""{"items":[],"needsOccupations":false}"""))
+        val seeker = SeekerRepository(api)
+        assertTrue(seeker.jobsForYou().needsOccupations)
+        assertFalse(seeker.jobsForYou().needsOccupations)
     }
 
     @Test

@@ -3,6 +3,8 @@ package app.kaaj.job.internal;
 import app.kaaj.employer.EmployerDirectory;
 import app.kaaj.employer.EmployerSummary;
 import app.kaaj.job.internal.JobViews.PublicJobView;
+import app.kaaj.seeker.SeekerDirectory;
+import app.kaaj.seeker.SeekerSummary;
 import app.kaaj.shared.CursorPage;
 import java.time.Clock;
 import java.util.List;
@@ -26,22 +28,27 @@ class JobSearchService {
     record JobHit(PublicJobView job, Double distanceKm, boolean saved) {
     }
 
+    record JobsForYouPage(List<JobHit> items, String nextCursor, boolean needsOccupations) {
+    }
+
     private final JobService jobService;
     private final JobRepository jobs;
     private final JobViews views;
     private final JobSearch search;
     private final SavedJobs saved;
     private final EmployerDirectory employers;
+    private final SeekerDirectory seekers;
     private final Clock clock;
 
     JobSearchService(JobService jobService, JobRepository jobs, JobViews views, JobSearch search, SavedJobs saved,
-                     EmployerDirectory employers, Clock clock) {
+                     EmployerDirectory employers, SeekerDirectory seekers, Clock clock) {
         this.jobService = jobService;
         this.jobs = jobs;
         this.views = views;
         this.search = search;
         this.saved = saved;
         this.employers = employers;
+        this.seekers = seekers;
         this.clock = clock;
     }
 
@@ -53,6 +60,16 @@ class JobSearchService {
                 .collect(Collectors.toMap(JobSearch.Hit::jobId, JobSearch.Hit::distanceKm));
         List<UUID> ids = page.hits().stream().map(JobSearch.Hit::jobId).toList();
         return new CursorPage<>(hits(ids, distances, seekerId), page.nextCursor());
+    }
+
+    JobsForYouPage jobsForYou(UUID seekerId, String cursor, int size) {
+        List<UUID> occupations = seekers.find(seekerId).map(SeekerSummary::occupationIds).orElseGet(List::of);
+        if (occupations.isEmpty()) {
+            return new JobsForYouPage(List.of(), null, true);
+        }
+        var query = new JobSearch.Query(null, occupations, null, null, null, null, null, null, JobSearch.Sort.NEWEST);
+        CursorPage<JobHit> page = search(query, cursor, size, seekerId);
+        return new JobsForYouPage(page.items(), page.nextCursor(), false);
     }
 
     /** The job seeker's saved posts that are still open. */

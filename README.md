@@ -36,6 +36,10 @@ On the Android 17 emulator, run `adb -e reverse tcp:1027 tcp:1027` and set the a
 
 The server deletes the supporting image after review and retains the skill, status and review history. [Certificate schema, V242](src/main/resources/db/migration/V242__skill_certificates.sql)
 
+### Jobs for you
+
+Sign in as `rahim@demo.kaaj` and open **Find jobs → Jobs for you**. The demo profile lists driving as a preferred occupation, so **Pickup driver** appears with the matching occupation on its card. To try another match, change the occupation to **Delivery rider** in **Profile**, save, and reopen the feed. With an empty occupation list, the feed offers **Edit occupations**.
+
 ### Email verification
 
 For new registrations, run `.\configure-gmail.ps1` and supply the Gmail sender address and its app password. The helper also sets the email-code secret. Restart the backend after configuring mail. The seeded demo accounts work without a mail sender. For Google sign-in, use `.\configure-google.ps1` to select the Web OAuth client credentials and register the Android package and signing certificate with the same Google project. See the [Android setup record](Doc/history/Kaaj-Android-Google-Sign-In-Report.md).
@@ -49,6 +53,8 @@ From the project root, run `.\mvnw.cmd package`. From `android/`, run `.\gradlew
 The packaged backend started on an empty PostgreSQL 18 database, applied migrations through V241, and loaded the demo data. A signed-in seeker updated a profile, uploaded and retrieved a photo, paged through different jobs, saved and removed a job, applied twice with the same request key, and withdrew. The two apply responses returned the same application ID, and the timeline then showed the withdrawal.
 
 On 9 December 2026, all 33 Android unit tests and 115 backend tests passed with Docker enabled. The Android 17 emulator exercised CameraX capture, gallery upload, admin review, seeker decision history and verified skills on the employer’s applicant screen against PostgreSQL 18 with migration V242.
+
+The Jobs for you build passed all 35 Android unit tests and 116 backend tests. On the Android 17 emulator, changing the profile occupation from driver to delivery rider changed the suggested vacancy and its reason. The same run verified the Bangla reason, saving and removing a match, opening job details, and the empty states for missing preferences and unavailable vacancies. After publishing additional matching jobs, the seeker refreshed the feed and loaded a second page. The API used PostgreSQL 18 in Docker.
 
 ## Final presentation
 

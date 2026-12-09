@@ -17,6 +17,7 @@ import kotlinx.serialization.Serializable
 
 // Job seeker
 @Serializable object SearchRoute
+@Serializable object JobsForYouRoute
 @Serializable object SavedRoute
 @Serializable object ApplicationsRoute
 @Serializable object SeekerProfileRoute

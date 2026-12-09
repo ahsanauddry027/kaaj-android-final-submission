@@ -6,6 +6,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -15,6 +16,7 @@ import com.jayway.jsonpath.JsonPath;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
@@ -28,6 +30,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * The job seeker side of the Kotlin/Android build, end to end: profile, search, saved jobs, one-click
@@ -252,13 +255,71 @@ class SeekerFlowTests extends EmailRegistrationFixture {
         mvc.perform(get(mine).session(owner)).andExpect(jsonPath("$.length()").value(0));
     }
 
+    @Test
+    void jobsForYouReadsOnlyTheSignedInSeekersPreferences() throws Exception {
+        String feed = "/api/v1/me/jobs-for-you";
+        var seeker = signUp("feed-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var employer = verifiedEmployer();
+        mvc.perform(get(feed)).andExpect(status().isUnauthorized());
+        mvc.perform(get(feed).session(employer)).andExpect(status().isForbidden());
+        mvc.perform(get(feed).session(seeker)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.needsOccupations").value(true))
+                .andExpect(jsonPath("$.items").isEmpty());
+
+        String carpenter = occupationId("carpenter");
+        String welder = occupationId("welder");
+        String first = publishedJob(employer, "Workshop carpenter", carpenter);
+        String second = publishedJob(employer, "Workshop welder", welder);
+        String closed = publishedJob(employer, "Filled workshop vacancy", carpenter);
+        mvc.perform(patch("/api/v1/employer/jobs/" + closed).session(employer).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"action\":\"CLOSE\"}"))
+                .andExpect(status().isOk());
+        publishedJob(employer, "Unrelated vacancy", occupationId());
+        mvc.perform(put("/api/v1/me/saved-jobs/" + second).session(seeker).with(csrf())).andExpect(status().isNoContent());
+
+        setOccupations(seeker, carpenter, welder);
+        String page = mvc.perform(get(feed).param("size", "1").session(seeker)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.needsOccupations").value(false))
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].job.id").value(second))
+                .andExpect(jsonPath("$.items[0].job.occupation.id").value(welder))
+                .andExpect(jsonPath("$.items[0].saved").value(true))
+                .andReturn().getResponse().getContentAsString();
+        String cursor = JsonPath.read(page, "$.nextCursor");
+        mvc.perform(get(feed).param("size", "1").param("cursor", cursor).session(seeker))
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].job.id").value(first))
+                .andExpect(jsonPath("$.nextCursor").doesNotExist());
+
+        setOccupations(seeker, carpenter);
+        mvc.perform(get(feed).session(seeker)).andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].job.id").value(first));
+        setOccupations(seeker, occupationId("plumber"));
+        mvc.perform(get(feed).session(seeker)).andExpect(jsonPath("$.needsOccupations").value(false))
+                .andExpect(jsonPath("$.items").isEmpty());
+        setOccupations(seeker);
+        mvc.perform(get(feed).session(seeker)).andExpect(jsonPath("$.needsOccupations").value(true))
+                .andExpect(jsonPath("$.items").isEmpty());
+    }
+
+    private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {
+        String body = JsonMapper.builder().build().writeValueAsString(
+                Map.of("displayName", "Workshop seeker", "occupationIds", occupations));
+        mvc.perform(put("/api/v1/me/profile").session(seeker).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isOk());
+    }
+
     private String publishedJob(MockHttpSession employer, String title) throws Exception {
+        return publishedJob(employer, title, occupationId());
+    }
+
+    private String publishedJob(MockHttpSession employer, String title, String occupation) throws Exception {
         String body = """
                 {"titleBn": "%s", "descriptionBn": "Test post", "occupationId": "%s", "jobType": "FULL_TIME",
                  "shift": "DAY", "hours": "08:00-18:00", "openings": 2, "wageMin": 16000, "wageMax": 20000,
                  "wagePeriod": "MONTH", "latitude": 23.8916, "longitude": 90.4023, "areaName": "Tongi, Gazipur",
                  "minExperienceYears": 1, "skillIds": [], "requiredDocuments": ["DRIVING_PRO_LIGHT"]}
-                """.formatted(title, occupationId());
+                """.formatted(title, occupation);
         String job = mvc.perform(post("/api/v1/employer/jobs").param("submit", "true").session(employer).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated())
@@ -294,7 +355,11 @@ class SeekerFlowTests extends EmailRegistrationFixture {
     }
 
     private String occupationId() throws Exception {
-        String found = mvc.perform(get("/api/v1/taxonomy/occupations").param("q", "driver"))
+        return occupationId("driver");
+    }
+
+    private String occupationId(String query) throws Exception {
+        String found = mvc.perform(get("/api/v1/taxonomy/occupations").param("q", query))
                 .andReturn().getResponse().getContentAsString();
         return JsonPath.read(found, "$[0].id");
     }

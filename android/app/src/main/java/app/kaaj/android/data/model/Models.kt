@@ -242,6 +242,13 @@ data class JobHit(
     val saved: Boolean = false,
 )
 
+@Serializable
+data class JobsForYouPage(
+    val items: List<JobHit>,
+    val nextCursor: String? = null,
+    val needsOccupations: Boolean,
+)
+
 // ---------------------------------------------------------------- job seeker profile
 
 /** PUT /api/v1/me/profile */
