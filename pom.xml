@@ -79,6 +79,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- OAuth credentials for the FCM HTTP v1 sender. -->
+        <dependency>
+            <groupId>com.google.auth</groupId>
+            <artifactId>google-auth-library-oauth2-http</artifactId>
+            <version>1.59.0</version>
+        </dependency>
+
         <!-- Shared file upload: real file-type detection (context file §7, §19) -->
         <dependency>
             <groupId>org.apache.tika</groupId>

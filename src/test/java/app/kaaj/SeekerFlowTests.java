@@ -346,6 +346,18 @@ class SeekerFlowTests extends EmailRegistrationFixture {
         mvc.perform(get("/api/v1/me/applications/" + id).session(other)).andExpect(status().isNotFound());
     }
 
+    @Test
+    void pushDevicesRequireASeekerAndRejectCrossAccountRegistration() throws Exception {
+        String endpoint = "/api/v1/me/push-devices/" + UUID.randomUUID();
+        mvc.perform(delete(endpoint).with(csrf())).andExpect(status().isUnauthorized());
+        var employer = signUp("push-employer-" + UUID.randomUUID() + "@test.kaaj", "EMPLOYER");
+        mvc.perform(delete(endpoint).session(employer).with(csrf())).andExpect(status().isForbidden());
+        var seeker = signUp("push-seeker-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        mvc.perform(put(endpoint).session(seeker).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"seekerId\":\"" + UUID.randomUUID() + "\",\"token\":\"phone\"}"))
+                .andExpect(status().isForbidden());
+    }
+
     private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {
         String body = JsonMapper.builder().build().writeValueAsString(
                 Map.of("displayName", "Workshop seeker", "occupationIds", occupations));
