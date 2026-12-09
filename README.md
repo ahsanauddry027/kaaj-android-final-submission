@@ -40,6 +40,12 @@ The server deletes the supporting image after review and retains the skill, stat
 
 Sign in as `rahim@demo.kaaj` and open **Find jobs → Jobs for you**. The demo profile lists driving as a preferred occupation, so **Pickup driver** appears with the matching occupation on its card. To try another match, change the occupation to **Delivery rider** in **Profile**, save, and reopen the feed. With an empty occupation list, the feed offers **Edit occupations**.
 
+### Application chat
+
+1. As `rahim@demo.kaaj`, open **Applications → Pickup driver → Message employer** and send a question.
+2. As `karim@demo.kaaj`, open **My jobs**, select the pickup-driver vacancy, open its applicants, and select Rahim. Tap **Message applicant**, read his question and reply.
+3. Back in Rahim’s chat, tap **Refresh** to see the reply. Reopening either screen loads the stored conversation. Scroll up for older messages. Both accounts can use English or Bangla. Withdrawing the application closes chat access for both participants.
+
 ### Application updates
 
 Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo includes a shortlist decision for **Pickup driver**. As `karim@demo.kaaj`, schedule an interview for Rahim. Back in Rahim’s Updates screen, tap **Refresh** and open the interview entry to see its time and place. Each seeker sees decisions on their own applications.
@@ -77,6 +83,8 @@ The Jobs for you build passed all 35 Android unit tests and 116 backend tests. O
 The application updates build passed 36 Android unit tests and 117 backend tests. On an Android 17 emulator connected to PostgreSQL 18 through the packaged backend, a seeker refreshed the list, opened the interview time and place, and saw translated decisions in Bangla. Signing in as a different seeker showed an empty feed. The live API also returned all four employer decisions across two applications.
 
 The Firebase build passed 37 Android unit tests and 122 backend tests. On an Android 17 Google Play emulator, the seeker granted permission and registered a real device token against PostgreSQL 18 in Docker (migration V243). An interview arrived through Firebase while Kaaj was in the background. A hiring decision arrived after Android had stopped the app process. Tapping each notification opened the matching application. Turning push off removed the registration from PostgreSQL. A second seeker received a shortlist for their own job and a rejection. Signing out cleared the outstanding rejection alert and unregistered that device.
+
+The basic chat build passed 38 Android unit tests and 123 backend tests. On the Android 17 emulator, Rahim sent a question from his application and Karim replied from his applicant list. Refreshing and reopening the thread showed the saved messages, including Bangla text. A second applicant for the same vacancy had an empty conversation. When the test database was restarted, the saved history survived and retrying the pending message added it once. The server tests also verified that unrelated accounts cannot read or send messages in the thread.
 
 ## Final presentation
 
