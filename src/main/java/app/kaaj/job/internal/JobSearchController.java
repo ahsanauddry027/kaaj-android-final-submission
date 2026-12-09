@@ -55,8 +55,15 @@ class JobSearchController {
                               @RequestParam(required = false) String cursor,
                               @RequestParam(defaultValue = "20") int size) {
         UUID seeker = currentUser.idIfSignedIn().filter(user -> currentUser.has(Role.SEEKER)).orElse(null);
-        return searchService.search(new JobSearch.Query(q, occupation, lat, lng, radiusKm, wageMin, type, shift, sort),
+        List<UUID> occupations = occupation == null ? List.of() : List.of(occupation);
+        return searchService.search(new JobSearch.Query(q, occupations, lat, lng, radiusKm, wageMin, type, shift, sort),
                 cursor, size, seeker);
+    }
+
+    @GetMapping("/api/v1/me/jobs-for-you")
+    JobSearchService.JobsForYouPage jobsForYou(@RequestParam(required = false) String cursor,
+                                               @RequestParam(defaultValue = "20") int size) {
+        return searchService.jobsForYou(currentUser.id(), cursor, size);
     }
 
     // ---------------------------------------------------------------- saved jobs (job seekers)

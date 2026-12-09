@@ -28,8 +28,8 @@ class JobSearch {
 
     enum Sort { NEWEST, NEAREST, WAGE }
 
-    /** What the user asked for. Any field may be null. */
-    record Query(String text, UUID occupationId, Double latitude, Double longitude, Double radiusKm,
+    /** An empty occupation list searches all occupations. */
+    record Query(String text, List<UUID> occupationIds, Double latitude, Double longitude, Double radiusKm,
                  Integer monthlyWageMin, JobType type, Shift shift, Sort sort) {
 
         boolean hasPoint() {
@@ -76,9 +76,9 @@ class JobSearch {
                               SELECT s.occupation_id FROM occupation_synonym s
                               WHERE s.term ILIKE :like OR similarity(s.term, :q) > 0.3))""");
         }
-        if (query.occupationId() != null) {
-            params.put("occupation", query.occupationId());
-            where.append(" AND j.occupation_id = :occupation");
+        if (!query.occupationIds().isEmpty()) {
+            params.put("occupations", query.occupationIds());
+            where.append(" AND j.occupation_id IN (:occupations)");
         }
         if (query.type() != null) {
             params.put("type", query.type().name());
