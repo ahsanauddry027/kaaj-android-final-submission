@@ -1,0 +1,24 @@
+AI USAGE DECLARATION — FINAL PROJECT
+
+Student: Ahsan Habib
+Student ID: 22201027
+Project: Kaaj – The Job (Android application and connected backend)
+
+1. Tools used
+Claude / Claude Code: prior project, design and milestone work documented in the archived declarations and prompt records.
+OpenAI Codex: Android feature review and implementation, verification, packaging, and preparation of the final report and submission materials.
+
+2. Purpose and extent
+The earlier milestone records describe AI assistance with planning, diagrams, Android screens, networking, backend implementation, migrations, tests, troubleshooting and documentation. In the final Android work, Codex helped implement application withdrawal and retry-safe application handling, seeker photo upload and replacement, and cursor-based job search with saved jobs. It assembled this repository from the current working project and prepared the report using the course template.
+
+3. Files and outputs
+Android changes include the seeker profile, search and applications screens, repositories, JobPagingSource and tests. Backend work includes the seeker profile API, photo storage/access, migration V241 and the application endpoints. The final documentation includes the README, the report, the schema generated from PostgreSQL, this declaration, and the collected prompts. The APK and JAR were built from the included source.
+
+4. Supporting records
+Doc/AI_Prompts.md indexes the available prompt history. Doc/Final_Prompts.md records the final Android requests. Doc/history/ preserves previous disclosures and the Google sign-in setup record. Doc/source-documents/ contains the design inputs, build prompts and original report template. The final video will be recorded by the student.
+
+5. Student declaration — for review and signature
+I have reviewed this disclosure, added any other AI use and prompts that formed part of my submission, and verified that it describes my work accurately. I take responsibility for the submission and can explain the implementation in a viva.
+
+Signature: ___________________________________
+Date: ________________________________________

@@ -1,0 +1,78 @@
+# Final Android prompt record
+
+The user messages below are from the final Android work in OpenAI Codex. The source is the project conversation. Formatting is normalized for Markdown. Earlier Claude records are indexed in [AI_Prompts.md](AI_Prompts.md). The [original course report template](source-documents/CSExxx_ID_NAME_ApplicationName.doc) is also included.
+
+## 1. Android feature audit
+
+Only for the android version: among these what is already implemented and what is left to do?
+
+| Feature | Android scope | Dependency or check | Difficulty | Estimate |
+| --- | --- | --- | --- | --- |
+| 1. Job seeker profile | Form, photo resize and upload, map pin, completeness meter | None | Medium | 4–5 days |
+| 2. Voice profile | Microphone permission, MediaRecorder, upload, polling, review screen | None. Test the file type check once. | Hard | 5–7 days |
+| 3. Skill certificates | CameraX, resize, upload, status list | None | Medium | 3–4 days |
+| 4. Job posts | Form, map pin, wage, edit, pause, close and repost | None | Medium | 4–5 days |
+| 5. Job search | Filters, Paging 3 with cursors, saved jobs | None | Medium | 4–5 days |
+| 6. "Jobs for you" feed | List with reason text from templates | None. Module 3 must be ready. | Easy | 2–3 days |
+| 7. One-click apply and tracking | Apply button, Idempotency-Key, status timeline | None | Easy | 2–3 days |
+| 8. Ranked applicants | List, status actions, interview date and time | None. Module 3 must be ready. | Medium | 3–4 days |
+| 9. Chat | STOMP over WebSocket, cookie and CSRF on CONNECT, reconnect, history | Check the WebSocket CSRF setting | Hard | 5–7 days |
+| 10. Notifications | In-app list, FCM, notification permission | Device-token table, two endpoints, FCM sender | Hard | 5–7 days |
+
+## 2. Alternatives
+
+What are the most hard ones? Can you give some easier alternatives? like a easier version of them, so the feature is still there and I do not lose marks?
+
+## 3. Apply, track and withdraw
+
+Start with
+
+|   | One-click apply and tracking |
+| - | ---------------------------- |
+
+and make sure to add a withdrawl button.
+
+## 4. Source project
+
+Only make changes to one file, for example kaaj-The-Job-Web-And-Mobile-App, not need to make changes in Kaaj-android as well
+
+## 5. Follow-up audit
+
+Now again tell me which features are completed and which are left out? along with the easier versions
+
+## 6. Profile and search
+
+Okay complete the Job Seeker profile and job search. and then update me.
+
+## 7. Final submission folder and course announcement
+
+For this final submission can you create a seperate folder in Desktop, naming "Kaaj-Android-Final-Submission", and copy every file related to the Android version only there? along with the backend connected to Android version. I want a fresh folder only for the Android application there with the frontend and backend. Final Submission guideline: **@everyone** Updated Timeline for rest of the semester.
+
+Dear Students, Assalamu Alaikum.
+Please go through the following lab plan for the rest of the semester.
+All submission of project milestones and lab exam be submitted to git with public permission or acccess given to me github handler: rahman9909
+
+Lab on 01/12/26: We will have our lab exam on this day. Read [https://drive.google.com/drive/folders/1mmLSsJBGsQf4YAErfKnokAmlVh0IDXu0?usp=sharing](https://drive.google.com/drive/folders/1mmLSsJBGsQf4YAErfKnokAmlVh0IDXu0?usp=sharing) code and the materials given your theory properly. You will need to build an app. You can use any resources if you want.
+
+On 15/11/26: You will submit your project milestone 1 before class. Submission deadline of Project milestone 1: 14/11/26 11:59 pm.
+Project Milestone 1: Wireframe diagram and Schema Diagram of your project - 10%
+
+Lab on 6/12/26: You will submit your project milestone 2 before this lab. Submission deadline of Project milestone 2: 5/12/26 11.59 pm. Project Milestone 2: Implementation of Registration and Login, extra minimum 2-3 feature implementation of your project - 50%.
+Submit a video presentation on your project milestone 2 submission. Video duration 5-8 minutes. Cover the implemented features and code base in the video and your next working plan in the video.
+Google Drive
+
+Lab on 13/12/26: You will submit your final project before this lab. Final Submission deadline: 12/12/26 11.59 pm. Final Submission: Your code, a report, wireframe diagram and schema diagram with your final submission - 40%. Report template is attached with this message.
+Submit a video presentation on your Final Project submission. Video duration 8-10 minutes. Cover the implemented features and code base in the video and the challenges you faced in the video.
+Ai declaration with all prompts and documents should be present with source in /Doc folder. All the video presentations carry a good portion of marks. You may call for viva based on your presentation You will not receive any reminder before deadline.
+
+## 8. Continue assembly
+
+Continue.
+
+## 9. Template and final recording
+
+I have attached the template here, and i haven't recorded the final Video yet, but I will do it by friday.
+
+## 10. Report identity
+
+Yes you are right, email is: ahsan.habib1@g.bracu.ac.bd

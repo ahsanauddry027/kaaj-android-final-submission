@@ -1,0 +1,14 @@
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.docx binary
+*.drawio text
+*.apk binary
+*.doc binary

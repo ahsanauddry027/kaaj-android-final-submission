@@ -1,0 +1,14 @@
+name: kaaj-android-final
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: kaaj
+      POSTGRES_USER: kaaj
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports: ["${DB_PORT:-5432}:5432"]
+    volumes: ["dbdata:/var/lib/postgresql"]
+
+volumes:
+  dbdata: {}

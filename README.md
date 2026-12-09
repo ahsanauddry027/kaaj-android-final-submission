@@ -1,0 +1,55 @@
+# Kaaj – The Job for Android
+
+Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
+
+## Submission files
+
+| Item | Location |
+| --- | --- |
+| Android Studio project | [android/](android/) |
+| Backend and database | [Java source](src/main/java/app/kaaj/), [Flyway migrations](src/main/resources/db/migration/), [Maven build](pom.xml) |
+| Installable demo and runnable server | [Android debug APK](artifacts/Kaaj-Android-debug.apk), [backend JAR](artifacts/kaaj-backend.jar) |
+| Project report | [PDF](Doc/22201027_Ahsan_Habib_Kaaj.pdf), [editable Word file](Doc/22201027_Ahsan_Habib_Kaaj.docx), [original course template](Doc/source-documents/CSExxx_ID_NAME_ApplicationName.doc) |
+| Android wireframe | [One-page PDF](Doc/diagrams/Kaaj_The_Job_Android_Wireframe_One_Page.pdf), [editable diagram](Doc/diagrams/Kaaj_The_Job_Android_Wireframe.drawio) |
+| Database schema | [Implemented schema through V241](Doc/diagrams/Kaaj_Schema_As_Built.pdf), [zoomable SVG](Doc/diagrams/Kaaj_Schema_As_Built.svg), [editable Graphviz file](Doc/diagrams/Kaaj_Schema_As_Built.dot), [original milestone ERD](Doc/diagrams/Kaaj_The_Job_Database_ERD_One_Page.pdf) |
+| AI use | [Final declaration](Doc/AI_Declaration.txt), [prompt index](Doc/AI_Prompts.md), [source materials](Doc/source-documents/) |
+| Final presentation | Pending recording. Add the 8–10 minute final video link here. |
+| Milestone 2 presentation | [Earlier milestone video](https://www.youtube.com/watch?v=6SqOW-trlwc) |
+
+## Run the demo on Windows
+
+Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Android build, install Android Studio with Android SDK Platform 37. The packaged debug APK runs on Android 8.0 (API 26) or newer.
+
+1. Open PowerShell in this folder. Run `Copy-Item .env.example .env`. Open `.env` and choose a database password and an admin password. For the Docker setup, keep `DB_USER=kaaj`, `DB_NAME=kaaj` and `DB_PORT=5435`.
+2. Run `docker compose up -d` and wait for `docker compose exec db pg_isready -U kaaj` to report that PostgreSQL is accepting connections. For an existing PostgreSQL installation, create an empty database and set the host, port, user, password and database name in `.env`.
+3. From this folder, run `java -jar artifacts/kaaj-backend.jar --spring.profiles.active=dev`. Flyway creates the schema and loads demo users and jobs. A request to `http://localhost:1027/api/v1/auth/csrf` returns HTTP 204 when the API is ready.
+4. Open **android/** in Android Studio and run the app on an emulator, or install the packaged APK with `adb install -r artifacts/Kaaj-Android-debug.apk`. The emulator’s default server address is `http://10.0.2.2:1027`. For a USB-connected phone, run `adb -d reverse tcp:1027 tcp:1027` and set the server address on the sign-in screen to `http://127.0.0.1:1027`.
+5. Sign in as `rahim@demo.kaaj` (seeker) or `karim@demo.kaaj` (employer). Both development accounts use `Kaaj@12345`. The administrator signs in with the credentials configured in `.env`.
+
+### Email verification
+
+For new registrations, run `.\configure-gmail.ps1` and supply the Gmail sender address and its app password. The helper also sets the email-code secret. Restart the backend after configuring mail. The seeded demo accounts work without a mail sender. For Google sign-in, use `.\configure-google.ps1` to select the Web OAuth client credentials and register the Android package and signing certificate with the same Google project. See the [Android setup record](Doc/history/Kaaj-Android-Google-Sign-In-Report.md).
+
+### Build from source
+
+From the project root, run `.\mvnw.cmd package`. From `android/`, run `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. Docker enables the backend tests that use Testcontainers. The [Android project notes](android/README.md) map screens to API endpoints.
+
+## Verification
+
+The packaged backend started on an empty PostgreSQL 18 database, applied migrations through V241, and loaded the demo data. A signed-in seeker updated a profile, uploaded and retrieved a photo, paged through different jobs, saved and removed a job, applied twice with the same request key, and withdrew. The two apply responses returned the same application ID, and the timeline then showed the withdrawal.
+
+The Android test run had 32 passes. The Maven test run had 91 passes and 22 Docker-dependent skips. The live PostgreSQL check above was a separate run.
+
+## Final presentation
+
+| Time | Demonstration |
+| --- | --- |
+| 0:00–1:00 | Introduce the problem, the roles and the registration and login flow. |
+| 1:00–3:30 | As a seeker, edit a profile and photo, set a map pin, filter jobs, save one and apply. |
+| 3:30–5:15 | As the employer, open the ranked applicants and update an applicant. Return to the seeker’s timeline to show the status and Withdraw on an eligible application. |
+| 5:15–7:15 | Follow a request from a Compose screen through Retrofit to a Spring controller and a PostgreSQL table. Show the wireframe and schema. |
+| 7:15–9:00 | Explain image resizing, retry-safe apply and the cursor paging test. Close with the next feature you would build. |
+
+Before submission, enter the official course code in the editable report and export the PDF again. The report currently identifies the course as Kotlin / Android application development. Review and sign the [AI declaration](Doc/AI_Declaration.txt) and include any additional prompts in the prompt record.
+
+The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. The course requires a public GitHub repository or access for `rahman9909`, the final video, and the reviewed AI declaration.
