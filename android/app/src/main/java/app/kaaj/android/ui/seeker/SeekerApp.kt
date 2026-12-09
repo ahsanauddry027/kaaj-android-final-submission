@@ -34,6 +34,7 @@ import app.kaaj.android.ui.certificates.CertificatesScreen
 import app.kaaj.android.ui.nav.CertificatesRoute
 import app.kaaj.android.ui.nav.ApplicationRoute
 import app.kaaj.android.ui.nav.ApplicationsRoute
+import app.kaaj.android.ui.nav.ApplicationUpdatesRoute
 import app.kaaj.android.ui.nav.JobsForYouRoute
 import app.kaaj.android.ui.nav.SavedRoute
 import app.kaaj.android.ui.nav.SearchRoute
@@ -98,7 +99,11 @@ fun SeekerApp(me: Me) {
                 SavedScreen(snackbar, onOpenJob = { nav.navigate(SeekerJobRoute(it)) })
             }
             composable<ApplicationsRoute> {
-                ApplicationsScreen(snackbar, onOpen = { nav.navigate(ApplicationRoute(it)) })
+                ApplicationsScreen(snackbar, onOpen = { nav.navigate(ApplicationRoute(it)) },
+                    onUpdates = { nav.navigate(ApplicationUpdatesRoute) })
+            }
+            composable<ApplicationUpdatesRoute> {
+                ApplicationUpdatesScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
             }
             composable<SeekerProfileRoute> {
                 SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) },

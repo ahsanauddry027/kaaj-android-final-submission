@@ -327,6 +327,17 @@ data class JobBrief(
     val open: Boolean = true,
 )
 
+@Serializable
+data class ApplicationUpdate(
+    val id: String,
+    val applicationId: String,
+    val status: ApplicationStatus,
+    val at: String,
+    val titleBn: String = "",
+    val titleEn: String = "",
+    val employerName: String? = null,
+)
+
 /** One step of an application's history. */
 @Serializable
 data class TimelineEntry(
