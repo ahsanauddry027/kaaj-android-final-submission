@@ -312,4 +312,13 @@
     <string name="auth_google">Google দিয়ে চালিয়ে যান</string>
     <string name="auth_google_failed">Google সাইন-ইন সম্পন্ন হয়নি। Google Play পরিষেবা দেখে আবার চেষ্টা করুন।</string>
     <string name="auth_google_no_account">ডিভাইসে একটি Google অ্যাকাউন্ট যোগ করে আবার চেষ্টা করুন।</string>
+    <string name="admin_accounts">অ্যাকাউন্ট পরিচালনা</string>
+    <string name="admin_account_search">নাম বা ইমেইল দিয়ে খুঁজুন</string>
+    <string name="admin_accounts_empty">কোনো অ্যাকাউন্ট মেলেনি</string>
+    <string name="admin_account_delete">অ্যাকাউন্ট মুছুন</string>
+    <string name="admin_account_confirm">%1$s মুছে ফেলবেন?</string>
+    <string name="admin_employer_delete_effect">এই নিয়োগকর্তার সব চাকরির বিজ্ঞপ্তি এবং সেগুলোর সব আবেদন ও চ্যাট স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="admin_seeker_delete_effect">এই চাকরিপ্রার্থীর প্রোফাইল, সব আবেদন এবং সংশ্লিষ্ট চ্যাট স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="admin_account_reason">কারণ (আবশ্যক, সর্বোচ্চ ৫০০ অক্ষর)</string>
+    <string name="admin_account_deleted">অ্যাকাউন্ট মুছে ফেলা হয়েছে</string>
 </resources>

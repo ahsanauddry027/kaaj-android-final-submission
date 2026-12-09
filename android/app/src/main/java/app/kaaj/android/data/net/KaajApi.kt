@@ -1,6 +1,8 @@
 package app.kaaj.android.data.net
 
 import app.kaaj.android.data.model.ActionRequest
+import app.kaaj.android.data.model.AccountDeletion
+import app.kaaj.android.data.model.AdminAccount
 import app.kaaj.android.data.model.AdminEmployer
 import app.kaaj.android.data.model.Applicant
 import app.kaaj.android.data.model.ApplicantDecision
@@ -183,6 +185,12 @@ interface KaajApi {
 
     @POST("employer/applications/{id}/status")
     suspend fun decideApplicant(@Path("id") id: String, @Body body: ApplicantDecision): Applicant
+
+    @GET("admin/accounts")
+    suspend fun adminAccounts(@Query("q") query: String, @Query("cursor") cursor: String?, @Query("size") size: Int): CursorPage<AdminAccount>
+
+    @POST("admin/accounts/{id}/delete")
+    suspend fun deleteAccount(@Path("id") id: String, @Body body: AccountDeletion)
 
     // ---------------------------------------------------------------- admin: verification queue
 

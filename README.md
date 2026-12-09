@@ -2,7 +2,7 @@
 
 Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
 
-All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. The packaged build passed 126 backend tests and 39 Android tests. The real-inbox and fresh Google sign-in checks, final report and schema revisions, signed AI declaration and presentation are still open. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
+All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The packaged build passed 129 backend tests and 40 Android tests. The real-inbox and fresh Google sign-in checks, final report and schema revisions, signed AI declaration and presentation are still open. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
 
 ## Submission files
 
@@ -29,6 +29,14 @@ Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Andr
 5. Sign in as `rahim@demo.kaaj` (seeker) or `karim@demo.kaaj` (employer). Both development accounts use `Kaaj@12345`. The administrator signs in with the credentials configured in `.env`.
 
 On the Android 17 emulator, run `adb -e reverse tcp:1027 tcp:1027` and set the app’s server address to `http://127.0.0.1:1027`. This was the connection used for the certificate demo.
+
+### Admin account deletion
+
+Sign in as an administrator, open **Manage accounts**, and search by email or profile name. Choose **Delete account**, check the email and the consequences shown, enter a reason (1–500 characters) and confirm. You can also find accounts without a completed profile by email.
+
+- **Employer.** Deleting the account removes all its vacancies in every status. Applications to those vacancies, their timelines and chats, and bookmarks for those vacancies are also removed.
+- **Job seeker.** Deleting the account removes the seeker’s profile, applications, associated timelines and chats, saved jobs, certificates, voice profile and device registrations. Other applicants keep their applications to the same job.
+- **Audit.** PostgreSQL records the administrator, target account ID, role, reason and timestamp. If the audit write fails, the deletion rolls back. A deleted account’s existing sessions expire on the next request.
 
 ### Bilingual demo data
 
@@ -126,6 +134,8 @@ The basic chat build passed 38 Android unit tests and 123 backend tests. On the 
 The voice profile build passed 39 Android unit tests and 126 backend tests with Docker enabled. On Android 17, a recorded introduction produced **Driver**, **Day** and **৳20,000** and found the seeded pickup-driver vacancy. Reopening the profile played the stored audio. Saving a replacement with corrected Bangla text found the delivery-rider job. The previous clip then returned HTTP 404. The packaged backend also recognized the driver occupation in a Bangla recording. A natural Bangla sample produced a Bengali-script transcript with some word errors. The emulator accepted typed preferences after microphone permission was denied. [Voice demo](#voice-profile) · [Bangla speech test source](https://huggingface.co/datasets/google/fleurs)
 
 The bilingual demo loader was tested separately on PostgreSQL 18 in Docker through the packaged API. On a fresh database, the jobs-only run added 22 posts. On a database with the original eight, the expanded loader added 14. The packaged API returned all 20 published sample vacancies across search pages and all 22 to the employer. A full run then added the applications, bookmarks and conversations. Bangla and English searches, shift and wage filtering, ranked applicants, interview details, Updates and both sides of chat returned the expected records. Repeating the load preserved a manually edited vacancy, a withdrawn application and a removed bookmark. An interrupted transaction left zero partial posts.
+
+The account deletion build passed 129 backend tests with Docker and 40 Android unit tests. On an Android 17 emulator connected to an isolated PostgreSQL 18 database upgraded from V245, an admin cancelled a deletion, then removed a test employer in English. All 28 vacancies, six applications and four chat messages were removed. A second check removed a seeker in Bangla and preserved a second applicant on the same vacancy. An induced audit-write failure rolled back the deletion. [Admin walkthrough](#admin-account-deletion)
 
 ## Final presentation
 

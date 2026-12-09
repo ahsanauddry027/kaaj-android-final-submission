@@ -2,7 +2,7 @@
 
 The Kotlin Android client calls the Spring Boot API in this repository. Follow the [project setup guide](../README.md#run-the-demo-on-windows) to configure PostgreSQL and start the API on port 1027.
 
-The Android app implements all ten features in the submission tracker. The packaged build passed 39 Android unit tests, and its Spring Boot backend passed 126 tests. [Current feature and verification tracker](../ANDROID_PROJECT_CONTEXT.md)
+The Android app implements all ten features in the submission tracker. The packaged build passed 40 Android unit tests, and its Spring Boot backend passed 129 tests. [Current feature and verification tracker](../ANDROID_PROJECT_CONTEXT.md)
 
 | | |
 |---|---|
@@ -43,6 +43,7 @@ After the backend starts in `dev` mode, run `powershell -NoProfile -ExecutionPol
 | Post a job (4 steps) / Edit | employer | `POST /employer/jobs` (Idempotency-Key), `PUT /employer/jobs/{id}` |
 | My jobs (filters, search, actions) / Job details | employer | `/employer/jobs`, `PATCH /employer/jobs/{id}`, `DELETE /employer/jobs/{id}` |
 | Verification queue / Employer review (document preview, approve/reject) | admin | `/admin/employers`, `/admin/employers/{id}/verification`, `/files/{key}` |
+| Manage accounts (search by email or name, confirm permanent deletion with a reason) | admin | `GET /admin/accounts`, `POST /admin/accounts/{id}/delete` |
 | Applicants (ranked by match, with reasons and gaps) / Applicant (shortlist, interview, hire, not selected) | employer | `/employer/jobs/{id}/applicants`, `/employer/applications/{id}`, `/employer/applications/{id}/status` |
 | Find jobs (keyword, near me, category, type, shift, wage, sort) | job seeker | `GET /jobs` with server cursors and Android Paging 3 |
 | Jobs for you (open vacancies matching saved occupations, with a reason on each card) | job seeker | `GET /me/jobs-for-you` with a forward cursor |

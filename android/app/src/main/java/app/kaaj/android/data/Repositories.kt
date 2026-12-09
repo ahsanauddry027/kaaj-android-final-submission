@@ -1,6 +1,8 @@
 package app.kaaj.android.data
 
 import app.kaaj.android.data.model.ActionRequest
+import app.kaaj.android.data.model.AccountDeletion
+import app.kaaj.android.data.model.AdminAccount
 import app.kaaj.android.data.model.AdminEmployer
 import app.kaaj.android.data.model.Applicant
 import app.kaaj.android.data.model.ApplicantDecision
@@ -199,8 +201,11 @@ class ApplicantRepository(private val api: KaajApi) {
 /** A file downloaded from the backend (the admin's document preview). */
 class DownloadedFile(val bytes: ByteArray, val mimeType: String)
 
-/** The admin's verification queue. */
 class AdminRepository(private val api: KaajApi) {
+    suspend fun accounts(query: String, cursor: String?, size: Int): CursorPage<AdminAccount> =
+        apiCall { api.adminAccounts(query, cursor, size) }
+
+    suspend fun deleteAccount(id: String, reason: String) = apiCall { api.deleteAccount(id, AccountDeletion(reason)) }
 
     suspend fun queue(status: VerificationStatus, cursor: String?, size: Int = 20): CursorPage<AdminEmployer> =
         apiCall { api.adminQueue(status.name, cursor, size) }

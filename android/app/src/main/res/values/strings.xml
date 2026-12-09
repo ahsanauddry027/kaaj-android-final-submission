@@ -312,4 +312,13 @@
     <string name="auth_google">Continue with Google</string>
     <string name="auth_google_failed">Google sign-in could not finish. Check Google Play services and try again.</string>
     <string name="auth_google_no_account">Add a Google account to this device and try again.</string>
+    <string name="admin_accounts">Manage accounts</string>
+    <string name="admin_account_search">Search by name or email</string>
+    <string name="admin_accounts_empty">No matching accounts</string>
+    <string name="admin_account_delete">Delete account</string>
+    <string name="admin_account_confirm">Delete %1$s?</string>
+    <string name="admin_employer_delete_effect">All of this employer’s job posts and all applications and chats for those posts will be permanently deleted.</string>
+    <string name="admin_seeker_delete_effect">This job seeker’s profile, applications and associated chats will be permanently deleted.</string>
+    <string name="admin_account_reason">Reason (required, up to 500 characters)</string>
+    <string name="admin_account_deleted">Account deleted</string>
 </resources>
