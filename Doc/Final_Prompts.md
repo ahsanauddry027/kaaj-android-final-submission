@@ -112,3 +112,11 @@ On `feature/firebase-push-notifications`, Codex added permission and device regi
 > Can you create a basic chatting feature? nothing too fancy, just a easier version of the feature. Just to complete the project you know. Basic is okay.
 
 Codex implemented a shared Android chat screen on `feature/application-chat`. The applicant and the employer can send text, refresh for replies, and reopen history saved in PostgreSQL.
+
+## 16. Voice profile and spoken job filters
+
+> I want the voice profile to filter jobs, is it possible? on medium diffculty?
+
+> Okay do it, But do not make it so complex, keep it as simple and easily explainable as possible
+
+Codex added one private introduction per seeker on `feature/voice-profile`. The seeker reviews the transcript and three suggested filters before opening Find jobs, and can reopen, replay and replace the saved clip. [Setup and demonstration](../README.md#voice-profile)
