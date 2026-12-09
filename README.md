@@ -26,6 +26,16 @@ Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Andr
 4. Open **android/** in Android Studio and run the app on an emulator, or install the packaged APK with `adb install -r artifacts/Kaaj-Android-debug.apk`. The emulator’s default server address is `http://10.0.2.2:1027`. For a USB-connected phone, run `adb -d reverse tcp:1027 tcp:1027` and set the server address on the sign-in screen to `http://127.0.0.1:1027`.
 5. Sign in as `rahim@demo.kaaj` (seeker) or `karim@demo.kaaj` (employer). Both development accounts use `Kaaj@12345`. The administrator signs in with the credentials configured in `.env`.
 
+On the Android 17 emulator, run `adb -e reverse tcp:1027 tcp:1027` and set the app’s server address to `http://127.0.0.1:1027`. This was the connection used for the certificate demo.
+
+### Skill certificates
+
+1. Sign in as a seeker and open **Profile → Manage certificates**. Select a skill, take a photo or choose one from the gallery, and tap **Submit for review**.
+2. Sign in as an administrator and open **Review skill certificates**. Open a pending certificate to inspect its photo. Approve it or enter a reason and reject it.
+3. Return to the seeker’s certificate list to see the decision. A rejected submission keeps its reason when the seeker submits a new image. Approved skills appear on the seeker’s profile and on their applicant detail page for the hiring employer.
+
+The server deletes the supporting image after review and retains the skill, status and review history. [Certificate schema, V242](src/main/resources/db/migration/V242__skill_certificates.sql)
+
 ### Email verification
 
 For new registrations, run `.\configure-gmail.ps1` and supply the Gmail sender address and its app password. The helper also sets the email-code secret. Restart the backend after configuring mail. The seeded demo accounts work without a mail sender. For Google sign-in, use `.\configure-google.ps1` to select the Web OAuth client credentials and register the Android package and signing certificate with the same Google project. See the [Android setup record](Doc/history/Kaaj-Android-Google-Sign-In-Report.md).
@@ -38,7 +48,7 @@ From the project root, run `.\mvnw.cmd package`. From `android/`, run `.\gradlew
 
 The packaged backend started on an empty PostgreSQL 18 database, applied migrations through V241, and loaded the demo data. A signed-in seeker updated a profile, uploaded and retrieved a photo, paged through different jobs, saved and removed a job, applied twice with the same request key, and withdrew. The two apply responses returned the same application ID, and the timeline then showed the withdrawal.
 
-The Android test run had 32 passes. The Maven test run had 91 passes and 22 Docker-dependent skips. The live PostgreSQL check above was a separate run.
+On 9 December 2026, all 33 Android unit tests and 115 backend tests passed with Docker enabled. The Android 17 emulator exercised CameraX capture, gallery upload, admin review, seeker decision history and verified skills on the employer’s applicant screen against PostgreSQL 18 with migration V242.
 
 ## Final presentation
 

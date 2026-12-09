@@ -76,3 +76,11 @@ I have attached the template here, and i haven't recorded the final Video yet, b
 ## 10. Report identity
 
 Yes you are right, email is: ahsan.habib1@g.bracu.ac.bd
+
+## 11. Skill certification and feature branches
+
+> Can you check every features that I currently implemented are working? Test the backend connection with DOcker and PostGREsQL as well.
+
+> So completed the test and the feature Skill certification, I will push it myself, create a new branch. Git is important in this assignment, so I have to make the best use of GIT here. For every new feature a new branch, then merging into the main.
+
+Codex implemented the Android certificate submission and review workflow on `feature/skill-certification`. The work included the database migration, authenticated API, CameraX capture, gallery upload, bilingual screens and regression tests. Verification used a local Android emulator and Docker PostgreSQL.

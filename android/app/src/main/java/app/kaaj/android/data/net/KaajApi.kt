@@ -20,6 +20,7 @@ import app.kaaj.android.data.model.RegisterRequest
 import app.kaaj.android.data.model.VerifyEmailRequest
 import app.kaaj.android.data.model.SeekerProfile
 import app.kaaj.android.data.model.SeekerProfileInput
+import app.kaaj.android.data.model.SkillCertificate
 import app.kaaj.android.data.model.Term
 import app.kaaj.android.data.model.VerificationDecision
 import okhttp3.MultipartBody
@@ -44,6 +45,23 @@ import retrofit2.http.Url
  * Paths are relative to [Network.PLACEHOLDER_BASE].
  */
 interface KaajApi {
+
+    @GET("me/certificates")
+    suspend fun myCertificates(): List<SkillCertificate>
+
+    @Multipart
+    @POST("me/certificates")
+    suspend fun submitCertificate(
+        @Header("Idempotency-Key") key: String,
+        @Part("skillId") skill: RequestBody,
+        @Part file: MultipartBody.Part,
+    ): SkillCertificate
+
+    @GET("admin/certificates")
+    suspend fun certificateQueue(): List<SkillCertificate>
+
+    @POST("admin/certificates/{id}/review")
+    suspend fun reviewCertificate(@Path("id") id: String, @Body review: VerificationDecision): SkillCertificate
 
     // ---------------------------------------------------------------- sign-in (everyone)
 

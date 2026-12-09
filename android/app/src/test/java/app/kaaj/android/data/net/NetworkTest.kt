@@ -1,6 +1,10 @@
 package app.kaaj.android.data.net
 
 import app.kaaj.android.data.AuthRepository
+import app.kaaj.android.data.CertificateRepository
+import app.kaaj.android.data.PickedFile
+import app.kaaj.android.data.model.CertificateStatus
+import app.kaaj.android.data.model.Decision
 import app.kaaj.android.data.EmployerRepository
 import app.kaaj.android.data.JobRepository
 import app.kaaj.android.data.model.JobStatus
@@ -76,6 +80,29 @@ class NetworkTest {
         assertEquals("t1", exchange.getHeader("X-XSRF-TOKEN"))
         assertEquals("sample", Json.parseToJsonElement(exchange.body.readUtf8()).jsonObject["idToken"]?.jsonPrimitive?.content)
         assertTrue(cookies.loadForRequest(server.url("/")).any { it.name == "JSESSIONID" && it.value == "signed-in" })
+    }
+
+    @Test
+    fun `certificate upload carries its skill and retry key and review reads the final decision`() = runTest {
+        val pending = """{"id":"c1","seekerName":"Test Driver","skill":{"id":"s1","nameBn":"গাড়ি চালনা","nameEn":"Driving"},"status":"PENDING","submittedAt":"2026-12-09T10:00:00Z"}"""
+        answer { request ->
+            when (request.path) {
+                "/api/v1/auth/csrf" -> MockResponse().setResponseCode(204).addHeader("Set-Cookie", "XSRF-TOKEN=t1; Path=/")
+                "/api/v1/me/certificates" -> json(pending, 201)
+                "/api/v1/admin/certificates/c1/review" -> json(pending.replace("PENDING", "APPROVED"))
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+        val certs = CertificateRepository(api)
+        val submitted = certs.submit("s1", PickedFile("licence.jpg", "image/jpeg", byteArrayOf(1, 2)), "retry-key")
+        assertEquals(CertificateStatus.PENDING, submitted.status)
+        server.takeRequest()
+        val upload = server.takeRequest()
+        assertEquals("retry-key", upload.getHeader("Idempotency-Key"))
+        val form = upload.body.readUtf8()
+        assertTrue(form.contains("name=\"skillId\"") && form.contains("s1"))
+        assertTrue(form.contains("name=\"file\"; filename=\"licence.jpg\""))
+        assertEquals(CertificateStatus.APPROVED, certs.decide("c1", Decision.APPROVE, null).status)
     }
 
     private fun json(body: String, code: Int = 200) =

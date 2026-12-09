@@ -68,7 +68,7 @@
     <string name="seeker_years">Years of experience</string>
     <string name="seeker_education">Education (optional)</string>
     <string name="seeker_documents">Licences I hold</string>
-    <string name="seeker_documents_hint">Not verified yet: skill certification checks them later.</string>
+    <string name="seeker_documents_hint">Select the licences you hold. To verify a skill, submit a photo under Manage certificates.</string>
     <string name="seeker_home">Where I live (rounded to about 500 m)</string>
     <string name="seeker_area">Area name</string>
     <string name="seeker_radius">How far I can travel: %1$s km</string>

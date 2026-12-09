@@ -178,6 +178,80 @@ class SeekerFlowTests extends EmailRegistrationFixture {
 
     // ------------------------------------------------------------------ helpers
 
+    @Test
+    void skillCertificateReviewIsPrivateRetryableAndPublishesOnlyApprovedSkills() throws Exception {
+        var owner = signUp("cert-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var other = signUp("peer-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var admin = signIn("admin@test.kaaj", "Admin@12345");
+        var employer = verifiedEmployer();
+        String job = publishedJob(employer, "Pickup driver");
+        String skill = JsonPath.read(mvc.perform(get("/api/v1/taxonomy/skills").param("q", "driving"))
+                .andReturn().getResponse().getContentAsString(), "$[0].id");
+        mvc.perform(put("/api/v1/me/profile").session(owner).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"displayName\":\"Test Driver\",\"occupationIds\":[\"" + occupationId() + "\"]}"))
+                .andExpect(status().isOk());
+        String app = JsonPath.read(mvc.perform(post("/api/v1/jobs/" + job + "/applications").session(owner).with(csrf()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id");
+        String mine = "/api/v1/me/certificates";
+        String queue = "/api/v1/admin/certificates";
+        String key = UUID.randomUUID().toString();
+        var upload = multipart(mine).file(licence()).param("skillId", skill).header("Idempotency-Key", key);
+        String body = mvc.perform(upload.session(owner).with(csrf())).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.status").value("PENDING")).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(body, "$.id");
+        String photo = "/api/v1/files/" + JsonPath.read(body, "$.fileKey");
+        String review = queue + "/" + id + "/review";
+        mvc.perform(upload.session(owner).with(csrf())).andExpect(jsonPath("$.id").value(id));
+        mvc.perform(get(mine).session(owner)).andExpect(jsonPath("$.length()").value(1));
+        mvc.perform(get(mine).session(other)).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get(photo).session(owner)).andExpect(status().isOk());
+        mvc.perform(get(photo).session(admin)).andExpect(status().isOk());
+        mvc.perform(get(photo).session(other)).andExpect(status().isNotFound());
+        mvc.perform(get(photo).session(employer)).andExpect(status().isNotFound());
+        mvc.perform(get(queue).session(owner)).andExpect(status().isForbidden());
+        mvc.perform(get(queue).session(admin)).andExpect(jsonPath("$[*].id", hasItem(id)));
+        mvc.perform(post(review).session(owner).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"decision\":\"APPROVE\"}")).andExpect(status().isForbidden());
+        mvc.perform(post(review).session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"decision\":\"REJECT\"}")).andExpect(status().isBadRequest());
+        mvc.perform(post(review).session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"decision\":\"REJECT\",\"reason\":\"Unreadable date\"}")).andExpect(status().isOk());
+        mvc.perform(get(mine).session(owner)).andExpect(jsonPath("$[0].reason").value("Unreadable date"));
+        mvc.perform(get("/api/v1/me/profile").session(owner)).andExpect(jsonPath("$.certifiedSkills.length()").value(0));
+        mvc.perform(get(photo).session(admin)).andExpect(status().isNotFound());
+        mvc.perform(post(review).session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"decision\":\"APPROVE\"}")).andExpect(status().isConflict());
+
+        String replacement = mvc.perform(multipart(mine).file(licence()).param("skillId", skill)
+                .header("Idempotency-Key", UUID.randomUUID()).session(owner).with(csrf()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String next = queue + "/" + JsonPath.read(replacement, "$.id") + "/review";
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(post(next).session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"decision\":\"APPROVE\"}")).andExpect(jsonPath("$.status").value("APPROVED"));
+        }
+        mvc.perform(get("/api/v1/me/profile").session(owner)).andExpect(jsonPath("$.certifiedSkills[0].id").value(skill));
+        mvc.perform(get("/api/v1/employer/applications/" + app).session(employer))
+                .andExpect(jsonPath("$.seeker.certifiedSkills[0].id").value(skill));
+        mvc.perform(get(queue).session(admin)).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get(mine).session(owner)).andExpect(jsonPath("$[0].status").value("APPROVED"))
+                .andExpect(jsonPath("$[1].status").value("REJECTED"));
+    }
+
+    @Test
+    void certificateSubmissionsRequireARealImageAndKnownSkill() throws Exception {
+        var owner = signUp("upload-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        String mine = "/api/v1/me/certificates";
+        String skill = JsonPath.read(mvc.perform(get("/api/v1/taxonomy/skills").param("q", "driving"))
+                .andReturn().getResponse().getContentAsString(), "$[0].id");
+        mvc.perform(multipart(mine).file(licence()).param("skillId", UUID.randomUUID().toString())
+                .header("Idempotency-Key", UUID.randomUUID()).session(owner).with(csrf())).andExpect(status().isBadRequest());
+        mvc.perform(multipart(mine).file(new MockMultipartFile("file", "photo.jpg", "image/jpeg", new byte[] {1, 2}))
+                .param("skillId", skill).header("Idempotency-Key", UUID.randomUUID()).session(owner).with(csrf()))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get(mine).session(owner)).andExpect(jsonPath("$.length()").value(0));
+    }
+
     private String publishedJob(MockHttpSession employer, String title) throws Exception {
         String body = """
                 {"titleBn": "%s", "descriptionBn": "Test post", "occupationId": "%s", "jobType": "FULL_TIME",

@@ -1,6 +1,7 @@
 package app.kaaj.seeker.internal;
 
 import app.kaaj.identity.CurrentUser;
+import app.kaaj.seeker.CertifiedSkills;
 import app.kaaj.shared.KaajException;
 import app.kaaj.shared.Taxonomy;
 import app.kaaj.shared.Term;
@@ -42,8 +43,10 @@ class SeekerProfileController {
     private final SeekerProfileService service;
     private final Taxonomy taxonomy;
     private final CurrentUser currentUser;
+    private final CertifiedSkills certificates;
 
-    SeekerProfileController(SeekerProfileService service, Taxonomy taxonomy, CurrentUser currentUser) {
+    SeekerProfileController(SeekerProfileService service, Taxonomy taxonomy, CurrentUser currentUser, CertifiedSkills certificates) {
+        this.certificates = certificates;
         this.service = service;
         this.taxonomy = taxonomy;
         this.currentUser = currentUser;
@@ -86,7 +89,7 @@ class SeekerProfileController {
             int yearsExperience, String education, List<String> documents, Double homeLatitude, Double homeLongitude,
             String homeAreaName, double travelRadiusKm, Integer expectedWage, WagePeriod wagePeriod,
             List<String> shifts, int completeness, List<String> missing, boolean readyToApply, Instant updatedAt,
-            String photoKey) {
+            String photoKey, List<Term> certifiedSkills) {
     }
 
     @GetMapping
@@ -114,6 +117,6 @@ class SeekerProfileController {
                 profile.getDocuments(), profile.getHomeLatitude(), profile.getHomeLongitude(), profile.getHomeAreaName(),
                 profile.getTravelRadiusKm(), profile.getExpectedWage(), profile.getWagePeriod(), profile.getShifts(),
                 completeness.percent(), completeness.missing(), profile.toSummary().readyToApply(),
-                profile.getUpdatedAt(), profile.getPhotoKey());
+                profile.getUpdatedAt(), profile.getPhotoKey(), certificates.approvedSkills(profile.getUserId()));
     }
 }

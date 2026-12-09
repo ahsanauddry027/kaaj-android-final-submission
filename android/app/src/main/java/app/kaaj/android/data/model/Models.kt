@@ -287,6 +287,7 @@ data class SeekerProfile(
     val missing: List<String> = emptyList(),
     val readyToApply: Boolean = false,
     val photoKey: String? = null,
+    val certifiedSkills: List<Term> = emptyList(),
     val updatedAt: String? = null,
 )
 
@@ -354,6 +355,7 @@ data class Reason(
 /** The job seeker as an employer sees them. [phone] stays null until the applicant is shortlisted. */
 @Serializable
 data class SeekerBrief(
+    val certifiedSkills: List<Term> = emptyList(),
     val displayName: String = "",
     val areaName: String? = null,
     val yearsExperience: Int = 0,
@@ -365,6 +367,21 @@ data class SeekerBrief(
     val wagePeriod: WagePeriod? = null,
     val shifts: List<String> = emptyList(),
     val phone: String? = null,
+)
+
+@Serializable
+enum class CertificateStatus { PENDING, APPROVED, REJECTED }
+
+@Serializable
+data class SkillCertificate(
+    val id: String,
+    val seekerName: String,
+    val skill: Term,
+    val status: CertificateStatus,
+    val reason: String? = null,
+    val submittedAt: String,
+    val reviewedAt: String? = null,
+    val fileKey: String? = null,
 )
 
 /** One applicant with the rule-based match score (0–1), its reasons and gaps, and the allowed next steps. */

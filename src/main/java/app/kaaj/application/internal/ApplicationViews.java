@@ -2,6 +2,7 @@ package app.kaaj.application.internal;
 
 import app.kaaj.job.JobDirectory;
 import app.kaaj.job.JobSummary;
+import app.kaaj.seeker.CertifiedSkills;
 import app.kaaj.seeker.SeekerSummary;
 import app.kaaj.shared.Taxonomy;
 import app.kaaj.shared.Term;
@@ -36,7 +37,7 @@ class ApplicationViews {
     /** The job seeker as the employer sees them. The phone number appears only after shortlisting. */
     record SeekerBrief(String displayName, String areaName, int yearsExperience, String education,
                        List<Term> occupations, List<Term> skills, List<String> documents, Integer expectedWage,
-                       WagePeriod wagePeriod, List<String> shifts, String phone) {
+                       WagePeriod wagePeriod, List<String> shifts, String phone, List<Term> certifiedSkills) {
     }
 
     /** One applicant, with the match score, reasons and gaps (the ranked list and the detail page). */
@@ -49,8 +50,10 @@ class ApplicationViews {
     private final Taxonomy taxonomy;
     private final JobDirectory jobs;
     private final ApplicationEvents events;
+    private final CertifiedSkills certificates;
 
-    ApplicationViews(Taxonomy taxonomy, JobDirectory jobs, ApplicationEvents events) {
+    ApplicationViews(Taxonomy taxonomy, JobDirectory jobs, ApplicationEvents events, CertifiedSkills certificates) {
+        this.certificates = certificates;
         this.taxonomy = taxonomy;
         this.jobs = jobs;
         this.events = events;
@@ -75,7 +78,8 @@ class ApplicationViews {
         SeekerBrief brief = seeker == null ? null : new SeekerBrief(seeker.displayName(), seeker.homeAreaName(),
                 seeker.yearsExperience(), seeker.education(), occupations(seeker.occupationIds()),
                 taxonomy.skills(seeker.skillIds()), seeker.documents(), seeker.expectedWage(), seeker.wagePeriod(),
-                seeker.shifts(), application.getStatus().sharesPhone() ? seeker.phone() : null);
+                seeker.shifts(), application.getStatus().sharesPhone() ? seeker.phone() : null,
+                withTimeline ? certificates.approvedSkills(seeker.userId()) : List.of());
         return new ApplicantView(application.getId(), application.getStatus(), application.getMessage(),
                 application.getCreatedAt(), application.getUpdatedAt(), application.getInterviewAt(),
                 application.getInterviewPlace(), brief, match.score(), match.reasons(), match.gaps(),

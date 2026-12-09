@@ -236,6 +236,9 @@ fun ApplicantScreen(applicationId: String, snackbar: SnackbarHostState, onBack: 
                     ApplicationStatusPill(applicant.status)
                     ScoreBar(applicant.score)
                     if (seeker != null) {
+                        seeker.certifiedSkills.forEach { skill ->
+                            Text(stringResource(R.string.cert_verified_skill, Format.termName(skill, bangla)))
+                        }
                         seeker.areaName?.let { InfoRow(stringResource(R.string.seeker_area), it) }
                         InfoRow(stringResource(R.string.seeker_years), Format.localDigits(seeker.yearsExperience, bangla))
                         seeker.education?.let { InfoRow(stringResource(R.string.seeker_education), it) }

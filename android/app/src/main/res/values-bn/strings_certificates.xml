@@ -1,0 +1,23 @@
+<resources>
+    <string name="cert_title">দক্ষতার সনদ</string>
+    <string name="cert_manage">সনদ পরিচালনা করুন</string>
+    <string name="cert_review">দক্ষতার সনদ যাচাই</string>
+    <string name="cert_add">সনদ যোগ করুন</string>
+    <string name="cert_skill">সনদে উল্লেখিত দক্ষতা</string>
+    <string name="cert_submit">যাচাইয়ের জন্য জমা দিন</string>
+    <string name="cert_pending">যাচাইয়ের অপেক্ষায়</string>
+    <string name="cert_approved">অনুমোদিত</string>
+    <string name="cert_rejected">প্রত্যাখ্যাত</string>
+    <string name="cert_reason">প্রত্যাখ্যানের কারণ</string>
+    <string name="cert_inspect">সনদ দেখুন</string>
+    <string name="cert_image">সনদের ছবি</string>
+    <string name="cert_empty">জমা দেওয়া সনদ এখানে দেখা যাবে।</string>
+    <string name="cert_queue_empty">কোনো সনদ যাচাইয়ের অপেক্ষায় নেই।</string>
+    <string name="cert_sent">সনদ জমা হয়েছে।</string>
+    <string name="cert_reviewed">সিদ্ধান্ত সংরক্ষিত হয়েছে।</string>
+    <string name="cert_attached">নির্বাচিত ছবি: %1$s</string>
+    <string name="cert_verified_skill">যাচাইকৃত দক্ষতা · %1$s</string>
+    <string name="cert_frame">সনদের চারটি কোণ ফ্রেমের মধ্যে রাখুন।</string>
+    <string name="cert_camera_permission">ছবি তুলতে ক্যামেরার অনুমতি দিন অথবা একটি ছবি বেছে নিন।</string>
+    <string name="cert_camera_failed">ছবি তোলা যায়নি। আবার চেষ্টা করুন অথবা একটি ছবি বেছে নিন।</string>
+</resources>
