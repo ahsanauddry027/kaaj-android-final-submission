@@ -1,0 +1,13 @@
+Set up Kaaj on this Windows PC from scratch and run the Android Studio debug app on my physical Android phone over USB. Keep the phone, Spring Boot API and Docker PostgreSQL connected when you finish.
+
+Use https://github.com/ahsanauddry027/kaaj-android-final-submission.git on main. Clone into a new folder, or verify the existing checkout’s origin and working tree before pulling with --ff-only. Confirm main contains 4b8f587. Read ANDROID_PROJECT_CONTEXT.md, README.md, .env.example, compose.yaml and android/app/build.gradle.kts. Use the repository wrappers. Keep my Git history and existing data intact.
+
+Check Git, full JDK 25 (java, javac, jlink), Docker Desktop with Linux containers, Compose, Android Studio, Android SDK Platform 37 and Platform-Tools. Set JAVA_HOME and the Gradle JDK. Identify the actual SDK location. Ask me for USB approval, installation prompts or account interaction when needed.
+
+Locate the root .env, android/app/google-services.json and the backend Firebase service-account JSON outside Git (source: %USERPROFILE%\kaaj-keys\firebase-admin.json), or authorized Application Default Credentials. Validate presence and matching configuration without displaying secrets. Adjust the credential path to this PC. Verify Gmail settings, the Web OAuth client and the new debug SHA-1, and restore or install the Windows x64 voice tools. Ask for file paths only. Let me enter passwords and codes privately.
+
+Run PostgreSQL 18 with docker compose up -d db. Read the host DB_PORT from .env (source PC 5434, template 5435); Compose uses database/user kaaj. Use a fresh demo unless I ask to restore existing data. Start the packaged backend in dev from the root on loopback port 1027. Check pg_isready, Flyway, HTTP 204 at /api/v1/auth/csrf and a real /api/v1/jobs result. Load the bilingual demo for the walkthrough.
+
+Open android/ in Studio, sync and build debug. Select my authorized USB serial with adb devices -l, run adb -s SERIAL reverse tcp:1027 tcp:1027, then install/run on that phone. Set Kaaj’s server address to http://127.0.0.1:1027. Verify the jobs URL in the phone browser, sign in, and send one unique test chat message. Confirm it in PostgreSQL and from the employer account.
+
+Use test accounts I control to verify real email-code delivery, Google sign-in, background Firebase delivery and notification tap, and Bangla/English voice capture and replay. Report each connection as passed, failed or pending with evidence and the next action. Keep secrets, uploads and dumps out of Git. Leave the stack running and give me the exact restart and USB reconnection commands.

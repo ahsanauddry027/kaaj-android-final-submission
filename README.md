@@ -20,6 +20,8 @@ All ten planned Android features are implemented and merged into GitHub’s `mai
 
 ## Run the demo on Windows
 
+Setting up a second PC and a USB phone? Follow the [new-machine setup guide (PDF)](Doc/Guides/Kaaj-New-PC-USB-Setup.pdf) for the private files to transfer, Android Studio setup and live connection checks. The last page contains the [copy-ready Codex prompt](Doc/Guides/Kaaj-New-PC-Codex-Prompt.txt).
+
 Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Android build, install Android Studio with Android SDK Platform 37. The packaged debug APK runs on Android 8.0 (API 26) or newer.
 
 1. Open PowerShell in this folder. For a new setup, run `if (!(Test-Path .env)) { Copy-Item .env.example .env }` and choose local database and admin passwords. Compose uses `DB_USER=kaaj` and `DB_NAME=kaaj`. Both Compose and the backend read `DB_PORT` from your existing configuration. The template suggests host port `5435`.
