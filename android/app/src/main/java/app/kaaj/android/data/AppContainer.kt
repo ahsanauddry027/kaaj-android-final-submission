@@ -8,19 +8,21 @@ import app.kaaj.android.data.model.Me
 import app.kaaj.android.data.net.KaajCookieJar
 import app.kaaj.android.data.net.Network
 import app.kaaj.android.data.net.PrefsCookieStorage
+import app.kaaj.android.push.PushNotifications
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /** Settings kept on the phone: today only the backend's address. */
-class AppSettings(context: Context) {
+class AppSettings(context: Context, private val changingServer: () -> Unit = {}) {
     private val prefs = context.getSharedPreferences("kaaj_settings", Context.MODE_PRIVATE)
 
     /** Emulator: http://10.0.2.2:1027 (your computer). A real phone: your computer's Wi-Fi address. */
     var serverUrl: String
         get() = prefs.getString(KEY_SERVER, null) ?: BuildConfig.DEFAULT_SERVER
         set(value) {
+            if (value != serverUrl) changingServer()
             prefs.edit().putString(KEY_SERVER, value).apply()
         }
 
@@ -54,7 +56,7 @@ sealed interface Session {
 }
 
 /** Holds the [Session]; the root screen follows [state] to show sign-in or the app for the user's role. */
-class SessionManager(private val cookies: KaajCookieJar) {
+class SessionManager(private val cookies: KaajCookieJar, private val onChange: (Me?) -> Unit = {}) {
     private val _state = MutableStateFlow<Session>(Session.Loading)
     val state: StateFlow<Session> = _state.asStateFlow()
 
@@ -65,10 +67,12 @@ class SessionManager(private val cookies: KaajCookieJar) {
     fun signedIn(me: Me) {
         _expired.value = false
         _state.value = Session.SignedIn(me)
+        onChange(me)
     }
 
     fun signedOut() {
         _state.value = Session.SignedOut
+        onChange(null)
     }
 
     /** A 401 while signed in: the session is gone (for example the backend restarted). */
@@ -76,7 +80,7 @@ class SessionManager(private val cookies: KaajCookieJar) {
         if (_state.value is Session.SignedIn) {
             cookies.clear()
             _expired.value = true
-            _state.value = Session.SignedOut
+            signedOut()
         }
     }
 
@@ -92,9 +96,9 @@ class SessionManager(private val cookies: KaajCookieJar) {
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
-    val settings = AppSettings(appContext)
+    val settings: AppSettings = AppSettings(appContext) { push.clear() }
     private val cookies = KaajCookieJar(PrefsCookieStorage(appContext))
-    val session = SessionManager(cookies)
+    val session: SessionManager = SessionManager(cookies) { push.sessionChanged(it) }
 
     /** One OkHttp client for everything (API calls and file downloads), so the session cookie always goes along. */
     private val client = Network.client(
@@ -105,6 +109,8 @@ class AppContainer(context: Context) {
         debug = BuildConfig.DEBUG,
     )
     private val api = Network.api(client)
+    val push: PushNotifications = PushNotifications(appContext, api, { settings.serverUrl },
+        { (session.state.value as? Session.SignedIn)?.me })
 
     val auth = AuthRepository(api, cookies) {
         try {

@@ -25,6 +25,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import app.kaaj.android.R
+import app.kaaj.android.push.PushControls
 import app.kaaj.android.data.CursorPagingSource
 import app.kaaj.android.data.model.ApplicationUpdate
 import app.kaaj.android.data.net.ApiException
@@ -37,7 +38,7 @@ import app.kaaj.android.ui.common.LocalAppContainer
 import app.kaaj.android.ui.common.isBangla
 
 @Composable
-fun ApplicationUpdatesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
+fun ApplicationUpdatesScreen(owner: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val seeker = LocalAppContainer.current.seeker
     val pages = remember(seeker) {
         Pager(PagingConfig(pageSize = 20, initialLoadSize = 20, enablePlaceholders = false)) {
@@ -58,6 +59,7 @@ fun ApplicationUpdatesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item { PushControls(owner) }
             when {
                 refresh is LoadState.Error -> item { ErrorState(refresh.error as ApiException, onRetry = updates::retry) }
                 refresh is LoadState.Loading -> item { LoadingBox() }

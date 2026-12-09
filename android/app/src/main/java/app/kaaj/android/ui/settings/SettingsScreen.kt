@@ -121,6 +121,7 @@ fun SettingsScreen(me: Me, onBack: () -> Unit) {
                 Button(
                     onClick = {
                         scope.launch {
+                            container.push.disable()
                             container.auth.signOut()
                             container.session.signedOut()
                         }
