@@ -43,6 +43,7 @@ Run the unit tests: `.\gradlew.bat test` (or right-click `app/src/test` → Run 
 | Job page with Save, one-click Apply and Withdraw | job seeker | `GET /jobs/{id}`, `PUT/DELETE /me/saved-jobs/{id}`, `POST /jobs/{id}/applications` (Idempotency-Key) |
 | Saved jobs | job seeker | `GET /me/saved-jobs` |
 | My applications / Application (timeline, withdraw) | job seeker | `GET /me/applications`, `GET /me/applications/{id}`, `POST /me/applications/{id}/withdraw` |
+| Updates (employer decisions, newest first, tap to open the application) | job seeker | `GET /me/application-updates?cursor=&size=` |
 | My profile (occupations, skills, licences, home area and map pin, wage, shifts, resized profile photo, completeness meter) | job seeker | `GET/PUT /me/profile`, `POST /me/profile/photo` |
 | Skill certificates (CameraX or gallery, skill selection, review history) | job seeker | `GET/POST /me/certificates` |
 | Certificate review (photo preview, approval or rejection with reason) | admin | `GET /admin/certificates`, `POST /admin/certificates/{id}/review`, `GET /files/{key}` |

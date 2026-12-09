@@ -40,6 +40,10 @@ The server deletes the supporting image after review and retains the skill, stat
 
 Sign in as `rahim@demo.kaaj` and open **Find jobs → Jobs for you**. The demo profile lists driving as a preferred occupation, so **Pickup driver** appears with the matching occupation on its card. To try another match, change the occupation to **Delivery rider** in **Profile**, save, and reopen the feed. With an empty occupation list, the feed offers **Edit occupations**.
 
+### Application updates
+
+Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo includes a shortlist decision for **Pickup driver**. As `karim@demo.kaaj`, schedule an interview for Rahim. Back in Rahim’s Updates screen, tap **Refresh** and open the interview entry to see its time and place. Each seeker sees decisions on their own applications. Firebase push delivery is planned separately.
+
 ### Email verification
 
 For new registrations, run `.\configure-gmail.ps1` and supply the Gmail sender address and its app password. The helper also sets the email-code secret. Restart the backend after configuring mail. The seeded demo accounts work without a mail sender. For Google sign-in, use `.\configure-google.ps1` to select the Web OAuth client credentials and register the Android package and signing certificate with the same Google project. See the [Android setup record](Doc/history/Kaaj-Android-Google-Sign-In-Report.md).
@@ -55,6 +59,8 @@ The packaged backend started on an empty PostgreSQL 18 database, applied migrati
 On 9 December 2026, all 33 Android unit tests and 115 backend tests passed with Docker enabled. The Android 17 emulator exercised CameraX capture, gallery upload, admin review, seeker decision history and verified skills on the employer’s applicant screen against PostgreSQL 18 with migration V242.
 
 The Jobs for you build passed all 35 Android unit tests and 116 backend tests. On the Android 17 emulator, changing the profile occupation from driver to delivery rider changed the suggested vacancy and its reason. The same run verified the Bangla reason, saving and removing a match, opening job details, and the empty states for missing preferences and unavailable vacancies. After publishing additional matching jobs, the seeker refreshed the feed and loaded a second page. The API used PostgreSQL 18 in Docker.
+
+The application updates build passed 36 Android unit tests and 117 backend tests. On an Android 17 emulator connected to PostgreSQL 18 through the packaged backend, a seeker refreshed the list, opened the interview time and place, and saw translated decisions in Bangla. Signing in as a different seeker showed an empty feed. The live API also returned all four employer decisions across two applications.
 
 ## Final presentation
 
