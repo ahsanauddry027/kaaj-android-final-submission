@@ -22,6 +22,9 @@ public enum FileKind {
             "application/pdf", "pdf")),
 
     VOICE("voice", 3 * 1024 * 1024, Map.of(
+            "audio/vnd.wave", "wav",
+            "audio/x-wav", "wav",
+            "audio/wav", "wav",
             "audio/webm", "webm",
             "video/webm", "webm",
             "audio/mp4", "m4a",

@@ -412,6 +412,59 @@ class SeekerFlowTests extends EmailRegistrationFixture {
                 .content(JsonMapper.builder().build().writeValueAsString(Map.of("text", text)));
     }
 
+    @Test
+    void voiceIntroductionAndConfirmedFiltersArePrivateAndReplaceable() throws Exception {
+        var owner = signUp("voice-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var other = signUp("voice-other-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        String path = "/api/v1/me/voice-profile";
+        mvc.perform(get(path)).andExpect(status().isUnauthorized());
+        mvc.perform(get(path).session(owner)).andExpect(jsonPath("$.audioKey").doesNotExist());
+        String occupation = occupationId("pickup driver");
+        String prefs = """
+                {"transcript":"Pickup driver","occupationId":"%s","shift":"DAY","monthlyMinimum":20000}
+                """.formatted(occupation);
+        var preferences = new MockMultipartFile("preferences", "", "application/json", prefs.getBytes());
+        byte[] clip = sampleVoice();
+        var recording = new MockMultipartFile("audio", "intro.wav", "audio/wav", clip);
+        String result = mvc.perform(multipart(path).file(preferences).file(recording).session(owner).with(csrf()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.occupation.id").value(occupation))
+                .andExpect(jsonPath("$.shift").value("DAY")).andReturn().getResponse().getContentAsString();
+        String key = JsonPath.read(result, "$.audioKey");
+        String file = "/api/v1/files/" + key;
+        assertThat(mvc.perform(get(file).session(owner)).andExpect(status().isOk()).andReturn()
+                .getResponse().getContentAsByteArray()).isEqualTo(clip);
+        mvc.perform(get(file).session(other)).andExpect(status().isNotFound());
+        mvc.perform(get(path).session(other)).andExpect(jsonPath("$.transcript").value(""));
+        mvc.perform(multipart(path).file(preferences).file(new MockMultipartFile("audio", new byte[45]))
+                .session(owner).with(csrf())).andExpect(status().isBadRequest());
+        mvc.perform(multipart(path).file(preferences).session(owner).with(csrf())).andExpect(jsonPath("$.audioKey").value(key));
+        mvc.perform(get(path).session(owner)).andExpect(jsonPath("$.monthlyMinimum").value(20000));
+        clip[100] = 9;
+        mvc.perform(multipart(path).file(preferences).file(new MockMultipartFile("audio", clip))
+                .session(owner).with(csrf())).andExpect(status().isOk());
+        mvc.perform(get(file).session(owner)).andExpect(status().isNotFound());
+        java.util.Arrays.fill(clip, 44, clip.length, (byte) 0);
+        mvc.perform(multipart(path + "/transcribe").file(new MockMultipartFile("audio", clip)).param("language", "en")
+                .session(owner).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.transcript").value(""));
+        String speech = "আমি ড্রাইভারের কাজ চাই, দিনের শিফটে, মাসে অন্তত বিশ হাজার টাকা।";
+        var draft = JsonMapper.builder().build().writeValueAsString(Map.of("transcript", speech));
+        mvc.perform(post(path + "/suggestions").contentType(MediaType.APPLICATION_JSON).content(draft)
+                .session(owner).with(csrf())).andExpect(jsonPath("$.occupation.id").value(occupation))
+                .andExpect(jsonPath("$.shift").value("DAY")).andExpect(jsonPath("$.monthlyMinimum").value(20000));
+        mvc.perform(post(path + "/suggestions").contentType(MediaType.APPLICATION_JSON).content("{\"transcript\":\"I have 5 years of experience\"}")
+                .session(owner).with(csrf())).andExpect(jsonPath("$.monthlyMinimum").doesNotExist()).andExpect(jsonPath("$.shift").doesNotExist());
+    }
+
+    private static byte[] sampleVoice() {
+        int samples = 4000;
+        var b = java.nio.ByteBuffer.allocate(44 + samples * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        b.put("RIFF".getBytes()).putInt(b.capacity() - 8).put("WAVEfmt ".getBytes()).putInt(16)
+                .putShort((short) 1).putShort((short) 1).putInt(16000).putInt(32000)
+                .putShort((short) 2).putShort((short) 16).put("data".getBytes()).putInt(samples * 2);
+        for (int i = 0; i < samples; i++) b.putShort((short) (2000 * Math.sin(i * 0.1)));
+        return b.array();
+    }
+
     private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {
         String body = JsonMapper.builder().build().writeValueAsString(
                 Map.of("displayName", "Workshop seeker", "occupationIds", occupations));
