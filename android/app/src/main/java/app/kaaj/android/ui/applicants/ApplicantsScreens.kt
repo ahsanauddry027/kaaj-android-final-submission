@@ -213,7 +213,8 @@ class ApplicantViewModel(private val applicants: ApplicantRepository, private va
 }
 
 @Composable
-fun ApplicantScreen(applicationId: String, snackbar: SnackbarHostState, onBack: () -> Unit) {
+fun ApplicantScreen(applicationId: String, snackbar: SnackbarHostState, onBack: () -> Unit,
+                    onChat: (String, String) -> Unit) {
     val container = LocalAppContainer.current
     val vm: ApplicantViewModel = viewModel { ApplicantViewModel(container.applicants, applicationId) }
     MessageEffect(vm.messages, snackbar)
@@ -235,6 +236,9 @@ fun ApplicantScreen(applicationId: String, snackbar: SnackbarHostState, onBack: 
                     Text(seeker?.displayName.orEmpty(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     ApplicationStatusPill(applicant.status)
                     ScoreBar(applicant.score)
+                    OutlinedButton(onClick = { onChat(applicationId, seeker?.displayName.orEmpty()) }) {
+                        Text(stringResource(R.string.chat_applicant))
+                    }
                     if (seeker != null) {
                         seeker.certifiedSkills.forEach { skill ->
                             Text(stringResource(R.string.cert_verified_skill, Format.termName(skill, bangla)))

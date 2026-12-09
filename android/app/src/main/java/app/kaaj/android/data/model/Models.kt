@@ -29,6 +29,12 @@ data class Term(
     val nameEn: String,
 )
 
+@Serializable
+data class ChatMessage(val id: String, val senderId: String, val text: String, val sentAt: String)
+
+@Serializable
+data class SendChatMessage(val text: String)
+
 /** One page of a list. [nextCursor] is null on the last page. */
 @Serializable
 data class CursorPage<T>(

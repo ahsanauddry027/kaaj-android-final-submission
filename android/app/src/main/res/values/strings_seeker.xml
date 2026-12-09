@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Job seeker side and applicant review (English). Bangla: values-bn/strings_seeker.xml. -->
 <resources>
+    <string name="chat_employer">Message employer</string>
+    <string name="chat_applicant">Message applicant</string>
+    <string name="chat_title">Application chat</string>
+    <string name="chat_empty">No messages yet.</string>
+    <string name="chat_message">Message</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_you">You</string>
+    <string name="chat_other">Other participant</string>
     <string name="push_enable">Enable push notifications</string>
     <string name="push_disable">Turn off push notifications</string>
     <string name="push_settings">Open notification settings</string>

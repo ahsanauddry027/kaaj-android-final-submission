@@ -2,6 +2,7 @@ package app.kaaj.android.data.net
 
 import app.kaaj.android.data.AuthRepository
 import app.kaaj.android.data.CertificateRepository
+import app.kaaj.android.data.ChatRepository
 import app.kaaj.android.data.PickedFile
 import app.kaaj.android.data.SeekerRepository
 import app.kaaj.android.data.model.CertificateStatus
@@ -58,6 +59,25 @@ class NetworkTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = block(request)
         }
+    }
+
+    @Test
+    fun `chat posts the retry key and reads the same message in history`() = runTest {
+        val message = """{"id":"m1","senderId":"s1","text":"কখন?","sentAt":"2026-12-09T15:00:00Z"}"""
+        server.enqueue(MockResponse().setResponseCode(204).addHeader("Set-Cookie", "XSRF-TOKEN=token; Path=/"))
+        server.enqueue(json(message))
+        server.enqueue(json("""{"items":[$message]}"""))
+        val chat = ChatRepository(api)
+        val sent = chat.send("a1", "retry-1", "কখন?")
+        assertEquals("/api/v1/auth/csrf", server.takeRequest().path)
+        val post = server.takeRequest()
+        assertEquals("/api/v1/applications/a1/messages", post.path)
+        assertEquals("POST", post.method)
+        assertEquals("retry-1", post.getHeader("Idempotency-Key"))
+        assertEquals("token", post.getHeader("X-XSRF-TOKEN"))
+        assertEquals("কখন?", Json.parseToJsonElement(post.body.readUtf8()).jsonObject["text"]?.jsonPrimitive?.content)
+        assertEquals(sent, chat.messages("a1", "older+page=", 30).items.single())
+        assertEquals("older+page=", server.takeRequest().requestUrl?.queryParameter("cursor"))
     }
 
     @Test

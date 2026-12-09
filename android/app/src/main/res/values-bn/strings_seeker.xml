@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- চাকরিপ্রার্থীর অংশ ও আবেদনকারী পর্যালোচনা (বাংলা)। -->
 <resources>
+    <string name="chat_employer">নিয়োগকর্তাকে বার্তা দিন</string>
+    <string name="chat_applicant">আবেদনকারীকে বার্তা দিন</string>
+    <string name="chat_title">আবেদনের কথোপকথন</string>
+    <string name="chat_empty">এখনো কোনো বার্তা নেই।</string>
+    <string name="chat_message">বার্তা</string>
+    <string name="chat_send">পাঠান</string>
+    <string name="chat_you">আপনি</string>
+    <string name="chat_other">অন্য পক্ষ</string>
     <string name="push_enable">পুশ নোটিফিকেশন চালু করুন</string>
     <string name="push_disable">পুশ নোটিফিকেশন বন্ধ করুন</string>
     <string name="push_settings">নোটিফিকেশন সেটিংস খুলুন</string>

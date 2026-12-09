@@ -125,6 +125,7 @@ class AppContainer(context: Context) {
     val employer = EmployerRepository(api)
     val jobs = JobRepository(api)
     val applicants = ApplicantRepository(api)
+    val chat = ChatRepository(api)
     val admin = AdminRepository(api)
     val seeker = SeekerRepository(api)
 }

@@ -32,6 +32,7 @@ import kotlinx.serialization.Serializable
 
 // Everyone
 @Serializable object SettingsRoute
+@Serializable data class ChatRoute(val applicationId: String, val contact: String)
 
 /** Bottom-bar navigation: one copy of each tab, keeping each tab's scroll position. */
 fun NavHostController.navigateTab(route: Any) {
