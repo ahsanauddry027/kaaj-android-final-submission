@@ -4,6 +4,8 @@
 
 Seven of the ten planned Android features are implemented. They are job seeker profiles, skill certificates, job posts, job search, the “Jobs for you” feed, one-click apply and tracking, and ranked applicants. Voice profiles, chat and notifications are still open. Registration, login, employer verification and admin review are additional working flows.
 
+The public repository’s `main` contains both completed feature branches. Skill certification merged at `153b907` and Jobs for you at `cc04cc9`. [GitHub history](https://github.com/ahsanauddry027/kaaj-android-final-submission/commits/main/)
+
 ## How the app fits together
 
 | Part | Responsibility and entry point |
@@ -35,21 +37,21 @@ The numbers below match the original ten-feature plan. API paths in this section
 
 ## Remaining Android features and smaller versions
 
-Each smaller version below is a proposal for future work. The last column gives a concrete check for demonstrating that version.
+**Build in-app application updates next (plan item 10).** Today a seeker opens each application separately to find out what changed. A single **Updates** list would let them see which employer responded and open the relevant application. PostgreSQL already records each status change in `application_event`, with its application ID and timestamp. The Android app already has a detail screen that shows the interview time and place. [Event storage](src/main/java/app/kaaj/application/internal/ApplicationEvents.java) · [Application detail screen](android/app/src/main/java/app/kaaj/android/ui/seeker/ApplicationsScreen.kt)
+
+On the proposed `feature/in-app-notifications` branch, start with an authenticated query for employer decisions across the signed-in seeker’s applications. Show the job title, decision and time, newest first, and refresh the list when opened or when the seeker taps **Refresh**. Device registration and Firebase push delivery belong to a later stage of the notifications feature. [Application schema](src/main/resources/db/migration/V160__application.sql) · [Original feature plan](Doc/Final_Prompts.md)
 
 | Plan item and full scope | Smaller version to implement | Demonstration of completion |
 | --- | --- | --- |
 | **2. Voice profile.** Microphone permission, recording, upload, processing-status polling and review. The shared file store already recognizes voice formats. The seeker recording screen, profile audio reference and upload/retrieval API are still open. | Let a seeker record, replay and replace one short introduction. Store the file against their profile. Recording and playback give the feature value before adding transcription or polling. [Existing file kinds and limits](src/main/java/app/kaaj/shared/FileKind.java) | Record on an Android device, upload the actual recorded file, reopen the profile and play it. Replace it and verify playback of the new clip. |
 | **9. Chat.** Two-way messaging, stored history, STOMP over WebSocket, authenticated connection and reconnect. | Start with a conversation per application. Add participant-checked HTTP endpoints for sending and fetching messages, then add a Refresh button. Live delivery can follow. | A seeker and the employer exchange two messages, reopen the conversation and see the history. A third account cannot read it. |
-| **10. Notifications.** An in-app list, device registration, an FCM sender and Android notification permission. The existing timeline records application changes. | Start with an Updates tab showing the seeker's recent application events, newest first. Fetch on open or refresh and link each update to its application. Push delivery is a later addition. | An employer schedules an interview. The seeker refreshes Updates, sees the change and opens the correct application. |
-
-The in-app Updates list can reuse dated application events. Voice needs a recording and playback check, and chat needs message storage and participant access rules.
+| **10. Notifications.** In-app updates and device push notifications. | Add **Updates** under **My applications** with English and Bangla status labels. Tapping a row opens the application. | An employer schedules an interview. The seeker refreshes Updates, taps the interview entry and sees the correct time and place. A second seeker sees only their own applications’ updates. |
 
 ## Running this copy
 
 The default development path is **Android emulator → Spring Boot on host port 1027 → PostgreSQL in Docker**. The Compose project is `kaaj-android-final`, its service is `db`, and its named volume is `dbdata`. With the supplied environment template, host port `5435` maps to PostgreSQL's container port `5432`.
 
-1. From this folder, copy `.env.example` to `.env` on first setup. Set a local `DB_PASSWORD` and `KAAJ_ADMIN_PASSWORD`. Keep `DB_HOST=localhost`, `DB_PORT=5435`, `DB_NAME=kaaj` and `DB_USER=kaaj` for the supplied Compose configuration.
+1. From this folder, copy `.env.example` to `.env` on first setup. Set a local `DB_PASSWORD` and `KAAJ_ADMIN_PASSWORD`. Reuse an existing configured `.env` on subsequent runs. Compose and the backend both read `DB_PORT` from this file.
 2. Start Docker Desktop and run `docker compose up -d`. Check readiness with `docker compose exec db pg_isready -U kaaj -d kaaj`.
 3. From the same folder, start the API with `java -jar artifacts/kaaj-backend.jar --spring.profiles.active=dev`. The development profile loads the demo accounts and jobs. From a second terminal, `curl.exe -i http://localhost:1027/api/v1/auth/csrf` should return HTTP 204. A request to `http://localhost:1027/api/v1/jobs?size=1` can then verify a database-backed read.
 4. Open `android/` in Android Studio or install the packaged debug APK. The emulator uses `http://10.0.2.2:1027`. For a USB phone, run `adb -d reverse tcp:1027 tcp:1027` and choose `http://127.0.0.1:1027` on the sign-in screen. The README lists development accounts for each role. [Run guide](README.md#run-the-demo-on-windows) · [Packaged builds](artifacts/)
@@ -63,9 +65,10 @@ The default development path is **Android emulator → Spring Boot on host port 
 | Android build and unit tests | The final folder produced the debug APK and passed **35 tests**. From `android/`, run `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest` with JDK 25 and Android SDK Platform 37. Minimum supported Android API is 26. Tests cover form rules, network behavior and cursor paging for search and the personal feed. [Android tests](android/app/src/test/java/app/kaaj/android/) |
 | Backend build and tests | The Maven build produced the runnable JAR. All **116 tests passed** with Docker enabled, including checks for certificate image access, upload retries, rejection, resubmission, approved skills and the personalized job feed. Run `.\mvnw.cmd package` with Docker available. [Backend tests](src/test/java/app/kaaj/) |
 | Live database check | The packaged API applied migrations through V242 to PostgreSQL 18 in Docker. A seeker submitted camera and gallery images, an admin reviewed both, and PostgreSQL retained the decisions after a restart. [Verification record](README.md#verification) |
+| Registration and sign-in checks, 9 December | Gmail accepted SMTP authentication over TLS (235). In a separate test, the packaged backend sent a code to a local test mailbox (HTTP 202), accepted that code (HTTP 200) and started a seeker session. The Google sign-in challenge returned the configured client ID and a nonce (HTTP 200). Delivery to a real inbox and a fresh Google account sign-in on the current APK still need confirmation. [Account setup](README.md#email-verification) |
 
 ## Final submission handoff
 
 - **Prepared.** Android and backend source, a debug APK and runnable JAR, the report in Word and PDF, the Android wireframe, an as-built database diagram, and the AI declaration, prompt records and source documents. [Submission file index](README.md#submission-files) · [Course documents](Doc/)
-- **Student review.** Enter the official course code in the editable report and export the PDF again. Review and sign the AI declaration and add any subsequent AI-assisted work to the prompt record. [Editable report](Doc/22201027_Ahsan_Habib_Kaaj.docx) · [AI declaration](Doc/AI_Declaration.txt) · [Prompt index](Doc/AI_Prompts.md)
-- **Video and delivery.** Record the 8–10 minute final presentation covering features, code and challenges. Add its link to the README. The existing video link is for Milestone 2. Publish the Git repository publicly or grant access to `rahman9909`. The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. [Presentation outline](README.md#final-presentation)
+- **Report and schema.** Move skill certificates and Jobs for you from future work into the implemented features, enter the official course code and export the revised report PDF. Update the as-built diagram from V241 to include the V242 skill certificate table. [Editable report](Doc/22201027_Ahsan_Habib_Kaaj.docx) · [Diagram source](Doc/diagrams/Kaaj_Schema_As_Built.dot) · [V242 migration](src/main/resources/db/migration/V242__skill_certificates.sql)
+- **AI declaration and presentation.** Review and sign the declaration, keep the prompt record current, and add the 8–10 minute final presentation link to the README after recording. The existing video link is for Milestone 2. The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. [AI declaration](Doc/AI_Declaration.txt) · [Prompt index](Doc/AI_Prompts.md) · [Presentation outline](README.md#final-presentation)
