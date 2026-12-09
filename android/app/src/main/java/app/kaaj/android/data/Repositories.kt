@@ -22,6 +22,7 @@ import app.kaaj.android.data.model.GoogleChallenge
 import app.kaaj.android.data.model.GoogleTokenRequest
 import app.kaaj.android.data.model.LoginRequest
 import app.kaaj.android.data.model.Me
+import app.kaaj.android.data.model.ApplicationUpdate
 import app.kaaj.android.data.model.MyApplication
 import app.kaaj.android.data.model.RegisterRequest
 import app.kaaj.android.data.model.VerifyEmailRequest
@@ -276,6 +277,9 @@ class SeekerRepository(private val api: KaajApi) {
     /** One-tap apply. [idempotencyKey] makes a retry after a dropped connection safe. */
     suspend fun apply(jobId: String, message: String, idempotencyKey: String): MyApplication =
         apiCall { api.apply(jobId, ApplyRequest(message.trim().ifEmpty { null }), idempotencyKey) }
+
+    suspend fun applicationUpdates(cursor: String?, size: Int): CursorPage<ApplicationUpdate> =
+        apiCall { api.applicationUpdates(cursor, size) }
 
     suspend fun applications(): List<MyApplication> = apiCall { api.myApplications() }
 

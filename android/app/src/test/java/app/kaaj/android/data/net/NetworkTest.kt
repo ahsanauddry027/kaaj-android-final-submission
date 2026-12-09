@@ -61,6 +61,27 @@ class NetworkTest {
     }
 
     @Test
+    fun `application updates keep the decision and application link through pagination`() = runTest {
+        val event = """{"id":"e1","applicationId":"a1","status":"INTERVIEW","at":"2026-12-09T10:15:00Z",
+            "titleBn":"চালক","titleEn":"Driver","employerName":"Test Transport"}"""
+        server.enqueue(json("""{"items":[$event],"nextCursor":"page+2="}"""))
+        server.enqueue(json("""{"items":[]}"""))
+        val seeker = SeekerRepository(api)
+        val page = seeker.applicationUpdates(null, 20)
+        val request = server.takeRequest().requestUrl!!
+        assertEquals("/api/v1/me/application-updates", request.encodedPath)
+        assertEquals("20", request.queryParameter("size"))
+        assertNull(request.queryParameter("cursor"))
+        val update = page.items.single()
+        assertEquals("a1", update.applicationId)
+        assertEquals("INTERVIEW", update.status.name)
+        assertEquals("চালক", update.titleBn)
+        assertEquals("Driver", update.titleEn)
+        assertTrue(seeker.applicationUpdates(page.nextCursor, 20).items.isEmpty())
+        assertEquals("page+2=", server.takeRequest().requestUrl?.queryParameter("cursor"))
+    }
+
+    @Test
     fun `jobs for you reads a matched occupation and follows the server cursor`() = runTest {
         val occupation = """{"id":"o1","nameBn":"চালক","nameEn":"Driver"}"""
         val hit = """{"job":{"id":"j1","occupation":$occupation},"saved":true}"""

@@ -89,16 +89,21 @@ class ApplicationsViewModel(private val seeker: SeekerRepository) : KaajViewMode
 }
 
 @Composable
-fun ApplicationsScreen(snackbar: SnackbarHostState, onOpen: (String) -> Unit) {
+fun ApplicationsScreen(snackbar: SnackbarHostState, onOpen: (String) -> Unit, onUpdates: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: ApplicationsViewModel = viewModel { ApplicationsViewModel(container.seeker) }
     MessageEffect(vm.messages, snackbar)
     LaunchedEffect(Unit) { vm.load() }
 
     Scaffold(topBar = {
-        KaajTopBar(title = stringResource(R.string.applications_title), actions = {
-            TextButton(onClick = vm::load, enabled = !vm.loading) { Text(stringResource(R.string.application_refresh)) }
-        })
+        Column {
+            KaajTopBar(title = stringResource(R.string.applications_title), actions = {
+                TextButton(onClick = vm::load, enabled = !vm.loading) { Text(stringResource(R.string.application_refresh)) }
+            })
+            OutlinedButton(onClick = onUpdates, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                Text(stringResource(R.string.application_updates))
+            }
+        }
     }) { padding ->
         val items = vm.items
         val error = vm.error

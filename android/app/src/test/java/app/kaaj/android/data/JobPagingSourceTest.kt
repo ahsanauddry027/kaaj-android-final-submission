@@ -17,7 +17,7 @@ class JobPagingSourceTest {
     fun `append retries the same cursor and filters and stops at the last page`() = runTest {
         val query = JobQuery(text = "driver", monthlyWageMin = 15000)
         val cursors = mutableListOf<String?>()
-        val source = JobPagingSource(query) { filters, cursor, size ->
+        val source = jobPagingSource(query) { filters, cursor, size ->
             assertEquals(query, filters)
             assertEquals(20, size)
             cursors += cursor

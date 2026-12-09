@@ -16,6 +16,7 @@ import app.kaaj.android.data.model.GoogleChallenge
 import app.kaaj.android.data.model.GoogleTokenRequest
 import app.kaaj.android.data.model.LoginRequest
 import app.kaaj.android.data.model.Me
+import app.kaaj.android.data.model.ApplicationUpdate
 import app.kaaj.android.data.model.MyApplication
 import app.kaaj.android.data.model.RegisterRequest
 import app.kaaj.android.data.model.VerifyEmailRequest
@@ -236,6 +237,9 @@ interface KaajApi {
         @Body body: ApplyRequest,
         @Header("Idempotency-Key") idempotencyKey: String,
     ): MyApplication
+
+    @GET("me/application-updates")
+    suspend fun applicationUpdates(@Query("cursor") cursor: String?, @Query("size") size: Int): CursorPage<ApplicationUpdate>
 
     @GET("me/applications")
     suspend fun myApplications(@Query("jobId") jobId: String? = null): List<MyApplication>

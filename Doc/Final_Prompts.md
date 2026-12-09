@@ -90,3 +90,11 @@ Codex implemented the Android certificate submission and review workflow on `fea
 > Complete the `feature/jobs-for-you`  , I want to push it in the same way, left the push out for me, with the command
 
 Codex added a seeker feed that matches open vacancies to saved occupations, a bilingual reason on each job card and a link to edit missing preferences.
+
+## 13. In-app application updates
+
+> Can you build this in a go?
+
+> Finish the in-app Updates list first; leave Firebase for a separate branch.
+
+Codex implemented the owner-scoped employer decision feed, bilingual Android screen, application links and regression tests on `feature/in-app-notifications`.

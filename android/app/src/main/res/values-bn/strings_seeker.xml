@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- চাকরিপ্রার্থীর অংশ ও আবেদনকারী পর্যালোচনা (বাংলা)। -->
 <resources>
+    <string name="application_updates">আপডেট</string>
+    <string name="application_updates_empty">নিয়োগকর্তা আপনার আবেদন সম্পর্কে সিদ্ধান্ত নিলে তা এখানে দেখতে পাবেন।</string>
     <string name="jobs_for_you">আপনার জন্য চাকরি</string>
     <string name="jobs_for_you_reason">আপনার পছন্দের পেশার সঙ্গে মেলে · %1$s</string>
     <string name="jobs_for_you_setup">মানানসই চাকরি দেখতে প্রোফাইলে আপনার পছন্দের পেশা বেছে নিন।</string>

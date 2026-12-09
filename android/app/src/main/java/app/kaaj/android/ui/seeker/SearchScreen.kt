@@ -55,7 +55,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import app.kaaj.android.R
 import app.kaaj.android.data.JobQuery
-import app.kaaj.android.data.JobPagingSource
+import app.kaaj.android.data.jobPagingSource
 import app.kaaj.android.data.SeekerRepository
 import app.kaaj.android.data.TaxonomyRepository
 import app.kaaj.android.data.model.JobHit
@@ -101,7 +101,7 @@ class SearchViewModel(private val seeker: SeekerRepository, taxonomy: TaxonomyRe
     @OptIn(ExperimentalCoroutinesApi::class)
     val results = submittedQuery.flatMapLatest { filters ->
         Pager(PagingConfig(pageSize = 20, initialLoadSize = 20, prefetchDistance = 5, enablePlaceholders = false)) {
-            JobPagingSource(filters, seeker::search)
+            jobPagingSource(filters, seeker::search)
         }.flow
     }.cachedIn(viewModelScope)
     private val savedOverrides = mutableStateMapOf<String, Boolean>()

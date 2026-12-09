@@ -1,6 +1,7 @@
 package app.kaaj.application.internal;
 
 import app.kaaj.application.internal.ApplicationStatus.Actor;
+import app.kaaj.shared.Cursor;
 import app.kaaj.shared.UuidV7;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -15,6 +16,9 @@ import org.springframework.stereotype.Component;
 class ApplicationEvents {
 
     record Event(ApplicationStatus fromStatus, ApplicationStatus toStatus, Actor actor, String note, Instant at) {
+    }
+
+    record Decision(UUID id, UUID applicationId, UUID jobId, ApplicationStatus status, Instant at) {
     }
 
     private final JdbcClient jdbc;
@@ -35,6 +39,24 @@ class ApplicationEvents {
                 .param("note", note == null || note.isBlank() ? null : note.trim())
                 .param("at", OffsetDateTime.ofInstant(now, ZoneOffset.UTC))
                 .update();
+    }
+
+    List<Decision> decisions(UUID seekerId, Cursor before, int limit) {
+        String sql = """
+                SELECT e.id, e.application_id, a.job_id, e.to_status, e.created_at
+                FROM application_event e JOIN application a ON a.id = e.application_id
+                WHERE a.seeker_id = :seeker AND e.actor = 'EMPLOYER'
+                """;
+        if (before != null) sql += " AND (e.created_at, e.id) < (:at, :id)";
+        var query = jdbc.sql(sql + " ORDER BY e.created_at DESC, e.id DESC LIMIT :limit")
+                .param("seeker", seekerId).param("limit", limit);
+        if (before != null) {
+            query = query.param("at", OffsetDateTime.ofInstant(before.at(), ZoneOffset.UTC)).param("id", before.id());
+        }
+        return query.query((rs, row) -> new Decision(rs.getObject("id", UUID.class),
+                rs.getObject("application_id", UUID.class), rs.getObject("job_id", UUID.class),
+                ApplicationStatus.valueOf(rs.getString("to_status")),
+                rs.getObject("created_at", OffsetDateTime.class).toInstant())).list();
     }
 
     List<Event> timeline(UUID applicationId) {

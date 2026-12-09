@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Job seeker side and applicant review (English). Bangla: values-bn/strings_seeker.xml. -->
 <resources>
+    <string name="application_updates">Updates</string>
+    <string name="application_updates_empty">Employer decisions will appear here when an application moves forward or closes.</string>
     <string name="jobs_for_you">Jobs for you</string>
     <string name="jobs_for_you_reason">Matches your preferred occupation · %1$s</string>
     <string name="jobs_for_you_setup">Choose an occupation in your profile to see matching jobs.</string>
