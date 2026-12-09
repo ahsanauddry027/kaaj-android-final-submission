@@ -43,6 +43,8 @@ Run the unit tests: `.\gradlew.bat test` (or right-click `app/src/test` → Run 
 | Saved jobs | job seeker | `GET /me/saved-jobs` |
 | My applications / Application (timeline, withdraw) | job seeker | `GET /me/applications`, `GET /me/applications/{id}`, `POST /me/applications/{id}/withdraw` |
 | My profile (occupations, skills, licences, home area and map pin, wage, shifts, resized profile photo, completeness meter) | job seeker | `GET/PUT /me/profile`, `POST /me/profile/photo` |
+| Skill certificates (CameraX or gallery, skill selection, review history) | job seeker | `GET/POST /me/certificates` |
+| Certificate review (photo preview, approval or rejection with reason) | admin | `GET /admin/certificates`, `POST /admin/certificates/{id}/review`, `GET /files/{key}` |
 | Settings (language, server address, sign out) | everyone | `POST /auth/logout` |
 
 ## Code map
