@@ -358,6 +358,60 @@ class SeekerFlowTests extends EmailRegistrationFixture {
                 .andExpect(status().isForbidden());
     }
 
+    @Test
+    void chatParticipantsCanReplyPageAndRetryWithoutSharingMessagesWithOtherAccounts() throws Exception {
+        var employer = verifiedEmployer();
+        var seeker = signUp("chat-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var other = signUp("other-chat-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var otherEmployer = verifiedEmployer();
+        setOccupations(seeker, occupationId());
+        String job = publishedJob(employer, "Chat driver");
+        String response = mvc.perform(post("/api/v1/jobs/" + job + "/applications").session(seeker).with(csrf()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(response, "$.id");
+        String thread = "/api/v1/applications/" + id + "/messages";
+        mvc.perform(get(thread)).andExpect(status().isUnauthorized());
+        mvc.perform(get(thread).session(employer)).andExpect(jsonPath("$.items").isEmpty());
+        String key = UUID.randomUUID().toString();
+        var first = chatPost(thread, seeker, key, " Hello ");
+        mvc.perform(first).andExpect(status().isForbidden()); // A session alone does not supply CSRF.
+        String sent = mvc.perform(first.with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.text").value("Hello"))
+                .andReturn().getResponse().getContentAsString();
+        String messageId = JsonPath.read(sent, "$.id");
+        mvc.perform(chatPost(thread, seeker, key, "Hello").with(csrf()))
+                .andExpect(jsonPath("$.id").value(messageId));
+        mvc.perform(chatPost(thread, seeker, key, "Changed").with(csrf())).andExpect(status().isConflict());
+        mvc.perform(chatPost(thread, employer, key, "কাল দেখা হবে").with(csrf())).andExpect(status().isOk());
+        for (var outsider : java.util.List.of(other, otherEmployer)) {
+            mvc.perform(get(thread).session(outsider)).andExpect(status().isNotFound());
+            mvc.perform(chatPost(thread, outsider, key, "Hello").with(csrf())).andExpect(status().isNotFound());
+        }
+        var admin = signIn("admin@test.kaaj", "Admin@12345");
+        mvc.perform(get(thread).session(admin)).andExpect(status().isForbidden());
+        for (String invalid : java.util.List.of("   ", "z".repeat(2001))) {
+            mvc.perform(chatPost(thread, seeker, UUID.randomUUID().toString(), invalid).with(csrf()))
+                    .andExpect(status().isBadRequest());
+        }
+        String newest = mvc.perform(get(thread).session(seeker).param("size", "1"))
+                .andExpect(jsonPath("$.items[0].text").value("কাল দেখা হবে"))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        String cursor = JsonPath.read(newest, "$.nextCursor");
+        mvc.perform(get(thread).session(employer).param("cursor", cursor))
+                .andExpect(jsonPath("$.items.length()").value(1)).andExpect(jsonPath("$.items[0].id").value(messageId));
+        mvc.perform(post("/api/v1/me/applications/" + id + "/withdraw").session(seeker).with(csrf()))
+                .andExpect(status().isOk());
+        for (var participant : java.util.List.of(seeker, employer)) {
+            mvc.perform(get(thread).session(participant)).andExpect(status().isNotFound());
+            mvc.perform(chatPost(thread, participant, key, "Hello").with(csrf())).andExpect(status().isNotFound());
+        }
+    }
+
+    private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder chatPost(
+            String thread, MockHttpSession session, String key, String text) {
+        return post(thread).session(session).header("Idempotency-Key", key).contentType(MediaType.APPLICATION_JSON)
+                .content(JsonMapper.builder().build().writeValueAsString(Map.of("text", text)));
+    }
+
     private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {
         String body = JsonMapper.builder().build().writeValueAsString(
                 Map.of("displayName", "Workshop seeker", "occupationIds", occupations));
