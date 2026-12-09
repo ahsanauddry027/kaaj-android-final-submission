@@ -32,7 +32,7 @@ import org.springframework.stereotype.Component;
 class DiskFileStore implements FileStore {
 
     private static final Pattern KEY = Pattern.compile(
-            "^(photo|document|voice)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(jpg|png|pdf|webm|m4a)$");
+            "^(photo|document|certificate|voice)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(jpg|png|pdf|webm|m4a)$");
 
     private static final Map<String, String> TYPE_BY_EXTENSION = Map.of(
             "jpg", "image/jpeg",

@@ -12,6 +12,10 @@ public enum FileKind {
             "image/jpeg", "jpg",
             "image/png", "png")),
 
+    CERTIFICATE("certificate", 3 * 1024 * 1024, Map.of(
+            "image/jpeg", "jpg",
+            "image/png", "png")),
+
     DOCUMENT("document", 3 * 1024 * 1024, Map.of(
             "image/jpeg", "jpg",
             "image/png", "png",

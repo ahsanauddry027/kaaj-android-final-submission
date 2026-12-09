@@ -30,9 +30,9 @@ public interface FileStore {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCompletion(int status) {
-                if (status != STATUS_COMMITTED) {
+                if (status != STATUS_COMMITTED && newKey != null) {
                     delete(newKey);
-                } else if (previousKey != null) {
+                } else if (status == STATUS_COMMITTED && previousKey != null) {
                     delete(previousKey);
                 }
             }
