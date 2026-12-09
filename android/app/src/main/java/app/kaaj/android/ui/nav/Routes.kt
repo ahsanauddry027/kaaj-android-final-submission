@@ -22,6 +22,7 @@ import kotlinx.serialization.Serializable
 @Serializable object ApplicationsRoute
 @Serializable object ApplicationUpdatesRoute
 @Serializable object SeekerProfileRoute
+@Serializable object VoiceProfileRoute
 @Serializable object CertificatesRoute
 @Serializable data class SeekerJobRoute(val jobId: String)
 @Serializable data class ApplicationRoute(val applicationId: String)

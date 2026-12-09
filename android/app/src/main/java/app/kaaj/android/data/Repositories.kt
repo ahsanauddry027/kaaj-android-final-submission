@@ -280,7 +280,7 @@ class SeekerRepository(private val api: KaajApi) {
     }
 
     suspend fun photo(key: String): ByteArray = apiCall {
-        withContext(Dispatchers.IO) { api.profilePhoto(key).use { it.bytes() } }
+        withContext(Dispatchers.IO) { api.fileContent(key).use { it.bytes() } }
     }
 
     /** One-tap apply. [idempotencyKey] makes a retry after a dropped connection safe. */

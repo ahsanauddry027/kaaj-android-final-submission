@@ -128,4 +128,5 @@ class AppContainer(context: Context) {
     val chat = ChatRepository(api)
     val admin = AdminRepository(api)
     val seeker = SeekerRepository(api)
+    val voice = VoiceRepository(api)
 }

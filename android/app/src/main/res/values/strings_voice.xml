@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_title">Voice profile</string>
+    <string name="voice_hint">Record up to 30 seconds. Mention the work you want, your shift and your minimum monthly pay.</string>
+    <string name="voice_language">Recording language</string>
+    <string name="voice_record">Record introduction</string>
+    <string name="voice_replace">Record replacement</string>
+    <string name="voice_stop">Stop recording</string>
+    <string name="voice_play">Play introduction</string>
+    <string name="voice_stop_play">Stop playback</string>
+    <string name="voice_transcribing">Transcribing your introduction…</string>
+    <string name="voice_text">Introduction in words</string>
+    <string name="voice_suggest">Suggest filters from text</string>
+    <string name="voice_retry">Transcribe recording again</string>
+    <string name="voice_review">Review job filters</string>
+    <string name="voice_save">Save and find jobs</string>
+    <string name="voice_permission">Allow microphone access to record, or type your introduction below.</string>
+    <string name="voice_audio_error">Could not record or play the audio. Please try again.</string>
+    <string name="voice_no_words">No words were recognized. You can record again or type below.</string>
+    <string name="voice_wage_error">Enter 1 to 10,000,000 taka, or leave it blank.</string>
+    <string name="voice_working">Please wait…</string>
+</resources>
