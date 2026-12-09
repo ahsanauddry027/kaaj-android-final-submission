@@ -7,7 +7,7 @@ Tool for the earlier entries: **Claude** and **Claude Code** by Anthropic, as de
 
 Final Android requests and follow-up messages appear in [Final_Prompts.md](Final_Prompts.md). The [source documents](source-documents/) include the original design inputs, build prompts, and course report template. The [milestone records](history/) preserve the earlier submission.
 
-The final Android record now covers the ten implemented features and the bilingual demo data. The loader provides ready-to-show examples for search, employer review, interviews and chat. [Latest prompt entry](Final_Prompts.md#17-project-status-and-bilingual-demo-records) · [Current feature tracker](../ANDROID_PROJECT_CONTEXT.md)
+The final Android record covers the ten planned features, bilingual demo data and admin account deletion. [Latest prompt entry](Final_Prompts.md#19-admin-account-deletion) · [Current feature tracker](../ANDROID_PROJECT_CONTEXT.md)
 
 ---
 

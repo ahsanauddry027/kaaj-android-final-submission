@@ -132,3 +132,9 @@ Codex refreshed the project guides and added an optional loader for eight biling
 ## 18. Expand the bilingual vacancies
 
 The follow-up requested at least 20 vacancies. The expanded loader offers 20 searchable occupations and two employer examples (paused and draft). Existing installations can load the 14 additions with the same command. [Demo walkthrough](../README.md#bilingual-demo-data)
+
+## 19. Admin account deletion
+
+> Make a feature that Admin can delete Any Employer or Employee, but Giving a Reason is a Must here. And the person who is deleted, every post of theirs, every application of theirs, will be deleted.
+
+The Android admin can search employers and job seekers, review the target account and enter a reason. The backend deletes the account and dependent records in the same transaction as the audit entry. [Walkthrough](../README.md#admin-account-deletion)
