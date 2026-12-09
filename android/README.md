@@ -39,6 +39,7 @@ Run the unit tests: `.\gradlew.bat test` (or right-click `app/src/test` → Run 
 | Verification queue / Employer review (document preview, approve/reject) | admin | `/admin/employers`, `/admin/employers/{id}/verification`, `/files/{key}` |
 | Applicants (ranked by match, with reasons and gaps) / Applicant (shortlist, interview, hire, not selected) | employer | `/employer/jobs/{id}/applicants`, `/employer/applications/{id}`, `/employer/applications/{id}/status` |
 | Find jobs (keyword, near me, category, type, shift, wage, sort) | job seeker | `GET /jobs` with server cursors and Android Paging 3 |
+| Jobs for you (open vacancies matching saved occupations, with a reason on each card) | job seeker | `GET /me/jobs-for-you` with a forward cursor |
 | Job page with Save, one-click Apply and Withdraw | job seeker | `GET /jobs/{id}`, `PUT/DELETE /me/saved-jobs/{id}`, `POST /jobs/{id}/applications` (Idempotency-Key) |
 | Saved jobs | job seeker | `GET /me/saved-jobs` |
 | My applications / Application (timeline, withdraw) | job seeker | `GET /me/applications`, `GET /me/applications/{id}`, `POST /me/applications/{id}/withdraw` |
