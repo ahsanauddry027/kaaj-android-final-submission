@@ -42,7 +42,21 @@ Sign in as `rahim@demo.kaaj` and open **Find jobs → Jobs for you**. The demo p
 
 ### Application updates
 
-Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo includes a shortlist decision for **Pickup driver**. As `karim@demo.kaaj`, schedule an interview for Rahim. Back in Rahim’s Updates screen, tap **Refresh** and open the interview entry to see its time and place. Each seeker sees decisions on their own applications. Firebase push delivery is planned separately.
+Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo includes a shortlist decision for **Pickup driver**. As `karim@demo.kaaj`, schedule an interview for Rahim. Back in Rahim’s Updates screen, tap **Refresh** and open the interview entry to see its time and place. Each seeker sees decisions on their own applications.
+
+### Firebase push notifications
+
+1. Open the [Firebase console](https://console.firebase.google.com/). Create or select a project. Under **Project settings → General → Your apps**, add an Android app with package name `app.kaaj.android`. Download `google-services.json` into `android/app/` and sync Gradle in Android Studio. Building from source uses this file. The packaged APK already includes this submission’s Android Firebase configuration.
+2. In the same Firebase project, open **Project settings → Cloud Messaging** and check that **Firebase Cloud Messaging API (V1)** is enabled. Under **Project settings → Service accounts → Firebase Admin SDK**, choose **Generate new private key**. Save the downloaded JSON outside the repository, for example under `C:\Users\YOUR_NAME\kaaj-keys\firebase-admin.json`. This file belongs on the backend computer. [Firebase setup](https://firebase.google.com/docs/admin/setup)
+3. In the project root’s local `.env`, set the following two entries. Copy the **Project ID** from Firebase **Project settings → General**. Use forward slashes in the credential path and restart the backend after saving.
+
+   ```dotenv
+   FIREBASE_PROJECT_ID=your-project-id
+   GOOGLE_APPLICATION_CREDENTIALS=C:/Users/YOUR_NAME/kaaj-keys/firebase-admin.json
+   ```
+
+4. Use a phone with Google Play services or an Android Studio emulator with a Google Play image. Sign in as a seeker, open **Applications → Updates → Enable push notifications** and grant the Android notification permission when prompted. Press Home to leave Kaaj running in the background.
+5. On a second device or session, sign in as the employer and schedule an interview on that seeker’s application. Tap **Interview** in the seeker’s notification shade to open the job, time and venue. Shortlisting, hiring and rejection also trigger alerts. Use **Turn off push notifications** in Updates to unregister that device. The in-app Updates list works independently of Firebase.
 
 ### Email verification
 
@@ -61,6 +75,8 @@ On 9 December 2026, all 33 Android unit tests and 115 backend tests passed with 
 The Jobs for you build passed all 35 Android unit tests and 116 backend tests. On the Android 17 emulator, changing the profile occupation from driver to delivery rider changed the suggested vacancy and its reason. The same run verified the Bangla reason, saving and removing a match, opening job details, and the empty states for missing preferences and unavailable vacancies. After publishing additional matching jobs, the seeker refreshed the feed and loaded a second page. The API used PostgreSQL 18 in Docker.
 
 The application updates build passed 36 Android unit tests and 117 backend tests. On an Android 17 emulator connected to PostgreSQL 18 through the packaged backend, a seeker refreshed the list, opened the interview time and place, and saw translated decisions in Bangla. Signing in as a different seeker showed an empty feed. The live API also returned all four employer decisions across two applications.
+
+The Firebase build passed 37 Android unit tests and 122 backend tests. On an Android 17 Google Play emulator, the seeker granted permission and registered a real device token against PostgreSQL 18 in Docker (migration V243). An interview arrived through Firebase while Kaaj was in the background. A hiring decision arrived after Android had stopped the app process. Tapping each notification opened the matching application. Turning push off removed the registration from PostgreSQL. A second seeker received a shortlist for their own job and a rejection. Signing out cleared the outstanding rejection alert and unregistered that device.
 
 ## Final presentation
 
