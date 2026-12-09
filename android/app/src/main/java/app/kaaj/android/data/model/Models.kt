@@ -116,6 +116,12 @@ data class EmployerProfile(
     val missing: List<String> = emptyList(),
 )
 
+@Serializable
+data class AdminAccount(val id: String, val email: String, val role: Role, val name: String? = null)
+
+@Serializable
+data class AccountDeletion(val reason: String)
+
 /** One employer as the admin sees it in the verification queue. */
 @Serializable
 data class AdminEmployer(

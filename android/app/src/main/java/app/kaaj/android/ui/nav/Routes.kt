@@ -29,6 +29,7 @@ import kotlinx.serialization.Serializable
 
 // Admin
 @Serializable object AdminQueueRoute
+@Serializable object AdminAccountsRoute
 @Serializable data class AdminEmployerRoute(val employerId: String)
 
 // Everyone

@@ -1,5 +1,6 @@
 package app.kaaj.android.data.net
 
+import app.kaaj.android.data.AdminRepository
 import app.kaaj.android.data.AuthRepository
 import app.kaaj.android.data.CertificateRepository
 import app.kaaj.android.data.ChatRepository
@@ -59,6 +60,27 @@ class NetworkTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = block(request)
         }
+    }
+
+    @Test
+    fun `admin can find a profileless account and send its deletion reason`() = runTest {
+        val admin = AdminRepository(api)
+        server.enqueue(json("""{"items":[{"id":"u1","email":"test@example.org","role":"SEEKER"}]}"""))
+        val account = admin.accounts("test@", "page2", 20).items.single()
+        val search = server.takeRequest()
+        assertEquals("/api/v1/admin/accounts", search.requestUrl?.encodedPath)
+        assertEquals("test@", search.requestUrl?.queryParameter("q"))
+        assertEquals("page2", search.requestUrl?.queryParameter("cursor"))
+        assertNull(account.name)
+        server.enqueue(MockResponse().setResponseCode(204).addHeader("Set-Cookie", "XSRF-TOKEN=token; Path=/"))
+        server.enqueue(MockResponse().setResponseCode(204))
+        admin.deleteAccount(account.id, "ডুপ্লিকেট অ্যাকাউন্ট")
+        assertEquals("/api/v1/auth/csrf", server.takeRequest().path)
+        val post = server.takeRequest()
+        assertEquals("/api/v1/admin/accounts/u1/delete", post.path)
+        assertEquals("POST", post.method)
+        assertEquals("token", post.getHeader("X-XSRF-TOKEN"))
+        assertEquals("ডুপ্লিকেট অ্যাকাউন্ট", Json.parseToJsonElement(post.body.readUtf8()).jsonObject["reason"]?.jsonPrimitive?.content)
     }
 
     @Test
