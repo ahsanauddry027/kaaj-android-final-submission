@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import app.kaaj.shared.FileStore;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -20,6 +21,8 @@ import java.util.Map;
 import java.util.UUID;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -463,6 +466,131 @@ class SeekerFlowTests extends EmailRegistrationFixture {
                 .putShort((short) 2).putShort((short) 16).put("data".getBytes()).putInt(samples * 2);
         for (int i = 0; i < samples; i++) b.putShort((short) (2000 * Math.sin(i * 0.1)));
         return b.array();
+    }
+
+    @Autowired JdbcClient db;
+    @Autowired FileStore files;
+
+    @Test
+    void accountDeletionRequiresAnAdminCsrfAndAReasonEvenWithoutAProfile() throws Exception {
+        var admin = signIn("admin@test.kaaj", "Admin@12345");
+        String prefix = "remove-" + UUID.randomUUID();
+        var seeker = signUp(prefix + "-1@test.kaaj", "SEEKER");
+        var employer = signUp(prefix + "-2@test.kaaj", "EMPLOYER");
+        String accounts = "/api/v1/admin/accounts";
+        String id = accountId(seeker);
+        String endpoint = accounts + "/" + id + "/delete";
+        mvc.perform(get(accounts)).andExpect(status().isUnauthorized());
+        mvc.perform(get(accounts).session(seeker)).andExpect(status().isForbidden());
+        mvc.perform(get(accounts).session(admin).param("q", "admin@test.kaaj")).andExpect(jsonPath("$.items").isEmpty());
+        String page = mvc.perform(get(accounts).session(admin).param("q", prefix.toUpperCase()).param("size", "1"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].id").value(id))
+                .andReturn().getResponse().getContentAsString();
+        mvc.perform(get(accounts).session(admin).param("q", prefix).param("size", "1")
+                        .param("cursor", (String) JsonPath.read(page, "$.nextCursor")))
+                .andExpect(jsonPath("$.items[0].id").value(accountId(employer)));
+        for (var actor : java.util.List.of(seeker, employer)) {
+            mvc.perform(deletion(id, actor, "Requested").with(csrf())).andExpect(status().isForbidden());
+        }
+        mvc.perform(deletion(id, admin, "Requested")).andExpect(status().isForbidden());
+        mvc.perform(deletion(accountId(admin), admin, "Requested").with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(post(endpoint).session(admin).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("account.delete.reason"));
+        for (String invalid : java.util.List.of(" ", " ", "x".repeat(501))) {
+            mvc.perform(deletion(id, admin, invalid).with(csrf())).andExpect(status().isBadRequest());
+        }
+        assertThat(accountId(seeker)).isEqualTo(id);
+        mvc.perform(deletion(id, admin, "  ব্যবহারকারীর অনুরোধ  ").with(csrf())).andExpect(status().isNoContent());
+        mvc.perform(deletion(id, admin, "Retry").with(csrf())).andExpect(status().isNotFound());
+        assertThat(db.sql("""
+                SELECT details->>'reason' FROM audit_log WHERE action='ACCOUNT_DELETED' AND target=?
+                AND actor_id=? AND details->>'role'='SEEKER'
+                """).params("user:" + id, UUID.fromString(accountId(admin))).query(String.class).list())
+                .containsExactly("ব্যবহারকারীর অনুরোধ");
+        mvc.perform(get("/api/v1/me").session(seeker)).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content(registration(prefix + "-1@test.kaaj", "SEEKER"))).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void deletingAnEmployerRemovesEveryVacancyAndItsApplicationsAcrossSeekers() throws Exception {
+        var admin = signIn("admin@test.kaaj", "Admin@12345");
+        var employer = verifiedEmployer();
+        var otherEmployer = verifiedEmployer();
+        String job = publishedJob(employer, "Closing workshop");
+        String secondJob = publishedJob(employer, "Second workshop");
+        String remainingJob = publishedJob(otherEmployer, "Neighbouring workshop");
+        var first = signUp("first-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var second = signUp("second-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        setOccupations(first, occupationId());
+        setOccupations(second, occupationId());
+        String removed = applyFor(first, job);
+        String alsoRemoved = applyFor(second, secondJob);
+        String kept = applyFor(first, remainingJob);
+        mvc.perform(chatPost("/api/v1/applications/" + removed + "/messages", employer,
+                UUID.randomUUID().toString(), "Interview confirmed").with(csrf())).andExpect(status().isOk());
+        mvc.perform(put("/api/v1/me/saved-jobs/" + job).session(second).with(csrf())).andExpect(status().isNoContent());
+        mvc.perform(post("/api/v1/reports").with(csrf()).session(second).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"subjectType\":\"JOB\",\"subjectId\":\"" + job + "\",\"reason\":\"OTHER\"}"))
+                .andExpect(status().isCreated());
+        String owner = accountId(employer);
+        String key = db.sql("SELECT document_key FROM employer WHERE owner_id=?").param(UUID.fromString(owner))
+                .query(String.class).single();
+        assertThat(files.exists(key)).isTrue();
+        mvc.perform(deletion(owner, admin, "Business closed").with(csrf())).andExpect(status().isNoContent());
+        assertThat(files.exists(key)).isFalse();
+        for (String lost : java.util.List.of(job, secondJob)) {
+            mvc.perform(get("/api/v1/jobs/" + lost)).andExpect(status().isNotFound());
+        }
+        for (String lost : java.util.List.of(removed, alsoRemoved)) {
+            assertThat(db.sql("SELECT count(*) FROM application WHERE id=?").param(UUID.fromString(lost))
+                    .query(Integer.class).single()).isZero();
+        }
+        assertThat(db.sql("SELECT count(*) FROM application_message WHERE application_id=?").param(UUID.fromString(removed))
+                .query(Integer.class).single()).isZero();
+        assertThat(db.sql("SELECT count(*) FROM trust_case WHERE subject_id=?").param(UUID.fromString(job))
+                .query(Integer.class).single()).isZero();
+        mvc.perform(get("/api/v1/me/saved-jobs").session(second)).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(get("/api/v1/me/applications/" + kept).session(first)).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/employer/jobs").session(employer)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void deletingASeekerRetiresTheirFilesAndApplicationsAndKeepsOtherApplicants() throws Exception {
+        var admin = signIn("admin@test.kaaj", "Admin@12345");
+        var employer = verifiedEmployer();
+        String job = publishedJob(employer, "Job with two applicants");
+        var seeker = signUp("departing-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var other = signUp("remaining-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        setOccupations(seeker, occupationId());
+        setOccupations(other, occupationId());
+        String removed = applyFor(seeker, job);
+        String kept = applyFor(other, job);
+        String photo = mvc.perform(multipart("/api/v1/me/profile/photo").file(licence()).session(seeker).with(csrf()))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String key = JsonPath.read(photo, "$.photoKey");
+        assertThat(files.exists(key)).isTrue();
+        mvc.perform(deletion(accountId(seeker), admin, "Duplicate account").with(csrf())).andExpect(status().isNoContent());
+        assertThat(files.exists(key)).isFalse();
+        mvc.perform(get("/api/v1/employer/applications/" + removed).session(employer)).andExpect(status().isNotFound());
+        mvc.perform(get("/api/v1/employer/applications/" + kept).session(employer)).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/jobs/" + job)).andExpect(status().isOk());
+    }
+
+    private String accountId(MockHttpSession session) throws Exception {
+        return JsonPath.read(mvc.perform(get("/api/v1/me").session(session)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(), "$.id");
+    }
+
+    private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder deletion(
+            String id, MockHttpSession session, String reason) {
+        return post("/api/v1/admin/accounts/" + id + "/delete").session(session).contentType(MediaType.APPLICATION_JSON)
+                .content(JsonMapper.builder().build().writeValueAsString(Map.of("reason", reason)));
+    }
+
+    private String applyFor(MockHttpSession seeker, String job) throws Exception {
+        return JsonPath.read(mvc.perform(post("/api/v1/jobs/" + job + "/applications").session(seeker).with(csrf()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id");
     }
 
     private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {

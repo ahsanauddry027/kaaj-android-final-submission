@@ -34,7 +34,7 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contextRepository,
                                             GoogleLoginSuccessHandler googleSuccess, ObjectProvider<ClientRegistrationRepository> registrations,
-                                            UserStatusCache statuses,
+                                            AppUserRepository users,
                                             @Qualifier("handlerExceptionResolver") HandlerExceptionResolver problems) throws Exception {
         http
                 .csrf(csrf -> csrf.spa())
@@ -61,8 +61,7 @@ class SecurityConfig {
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 // An API answers 401 instead of remembering the page for a redirect after sign-in.
                 .requestCache(cache -> cache.disable())
-                // A user suspended by a moderator is signed out on their next request.
-                .addFilterAfter(new SuspendedUserFilter(statuses, problems), SecurityContextHolderFilter.class)
+                .addFilterAfter(new SuspendedUserFilter(users, problems), SecurityContextHolderFilter.class)
                 .httpBasic(basic -> basic.disable())
                 .formLogin(form -> form.disable());
         if (registrations.getIfAvailable() != null) {

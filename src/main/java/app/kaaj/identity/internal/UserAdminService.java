@@ -15,12 +15,10 @@ import org.springframework.transaction.annotation.Transactional;
 class UserAdminService implements UserAdmin {
 
     private final AppUserRepository users;
-    private final UserStatusCache statuses;
     private final AuditLog audit;
 
-    UserAdminService(AppUserRepository users, UserStatusCache statuses, AuditLog audit) {
+    UserAdminService(AppUserRepository users, AuditLog audit) {
         this.users = users;
-        this.statuses = statuses;
         this.audit = audit;
     }
 
@@ -37,7 +35,6 @@ class UserAdminService implements UserAdmin {
             user.setStatus(AppUser.Status.SUSPENDED);
             audit.record(actorId, "USER_SUSPENDED", "user:" + userId, Map.of("reason", reason == null ? "" : reason));
         }
-        statuses.forget(userId);
     }
 
     @Override
@@ -47,6 +44,5 @@ class UserAdminService implements UserAdmin {
             user.setStatus(AppUser.Status.ACTIVE);
             audit.record(actorId, "USER_REACTIVATED", "user:" + userId, Map.of("reason", reason == null ? "" : reason));
         }
-        statuses.forget(userId);
     }
 }

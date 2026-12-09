@@ -9,23 +9,22 @@ import java.io.IOException;
 import java.util.UUID;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
 /**
- * Ends the session of a user who was suspended after signing in: their next request gets 403
- * {@code auth.suspended} and they are signed out. Added to the security chain in {@link SecurityConfig}
- * (not a component, so it doesn't run twice).
+ * Invalidates the session on the next request after account deletion (401) or suspension (403).
  */
 class SuspendedUserFilter extends OncePerRequestFilter {
 
-    private final UserStatusCache statuses;
+    private final AppUserRepository users;
     private final HandlerExceptionResolver problems;
 
-    SuspendedUserFilter(UserStatusCache statuses, HandlerExceptionResolver problems) {
-        this.statuses = statuses;
+    SuspendedUserFilter(AppUserRepository users, HandlerExceptionResolver problems) {
+        this.users = users;
         this.problems = problems;
     }
 
@@ -35,14 +34,19 @@ class SuspendedUserFilter extends OncePerRequestFilter {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.isAuthenticated()
                 && !(authentication instanceof AnonymousAuthenticationToken)
-                && isUserId(authentication.getName())
-                && !statuses.isActive(UUID.fromString(authentication.getName()))) {
+                && isUserId(authentication.getName())) {
+            var status = users.sessionStatus(UUID.fromString(authentication.getName()));
+            if (status.orElse(null) == AppUser.Status.ACTIVE) {
+                chain.doFilter(request, response);
+                return;
+            }
             SecurityContextHolder.clearContext();
             HttpSession session = request.getSession(false);
             if (session != null) {
                 session.invalidate();
             }
-            problems.resolveException(request, response, null, new DisabledException("auth.suspended"));
+            problems.resolveException(request, response, null, status.isEmpty()
+                    ? new AuthenticationCredentialsNotFoundException("Account deleted") : new DisabledException("auth.suspended"));
             return;
         }
         chain.doFilter(request, response);
