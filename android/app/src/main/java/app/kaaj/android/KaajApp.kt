@@ -13,6 +13,7 @@ class KaajApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.push.prepareChannel()
 
         // OpenStreetMap tiles: the tile servers ask every app to identify itself, and the tile
         // cache goes in the app's own cache folder (no storage permission needed).

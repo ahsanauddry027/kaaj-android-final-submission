@@ -28,10 +28,11 @@ class ApplicationEvents {
     }
 
     void record(UUID applicationId, ApplicationStatus from, ApplicationStatus to, Actor actor, String note, Instant now) {
+        UUID eventId = UuidV7.next();
         jdbc.sql("""
                         INSERT INTO application_event (id, application_id, from_status, to_status, actor, note, created_at)
                         VALUES (:id, :application, :from, :to, :actor, :note, :at)""")
-                .param("id", UuidV7.next())
+                .param("id", eventId)
                 .param("application", applicationId)
                 .param("from", from == null ? null : from.name())
                 .param("to", to.name())
@@ -39,6 +40,13 @@ class ApplicationEvents {
                 .param("note", note == null || note.isBlank() ? null : note.trim())
                 .param("at", OffsetDateTime.ofInstant(now, ZoneOffset.UTC))
                 .update();
+        if (actor == Actor.EMPLOYER) {
+            jdbc.sql("""
+                    insert into push_delivery(device_id, event_id)
+                    select d.id, ? from application a join push_device d on d.seeker_id = a.seeker_id
+                    where a.id = ?
+                    """).param(eventId).param(applicationId).update();
+        }
     }
 
     List<Decision> decisions(UUID seekerId, Cursor before, int limit) {

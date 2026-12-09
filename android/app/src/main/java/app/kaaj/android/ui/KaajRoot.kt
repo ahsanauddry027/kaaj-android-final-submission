@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +31,7 @@ import app.kaaj.android.data.Session
 import app.kaaj.android.data.model.Role
 import app.kaaj.android.data.net.ApiException
 import app.kaaj.android.domain.ServerAddress
+import app.kaaj.android.push.PushTarget
 import app.kaaj.android.ui.admin.AdminApp
 import app.kaaj.android.ui.auth.AuthFlow
 import app.kaaj.android.ui.common.FormField
@@ -65,11 +67,14 @@ class RootViewModel(private val container: AppContainer) : KaajViewModel() {
 
 /** Picks what to show: the sign-in screens, or the app for the signed-in user's role. */
 @Composable
-fun KaajRoot() {
+fun KaajRoot(pending: PushTarget?, consume: () -> Unit) {
     val container = LocalAppContainer.current
     val root: RootViewModel = viewModel { RootViewModel(container) }
     val session by container.session.state.collectAsStateWithLifecycle()
 
+    LaunchedEffect(session, pending) {
+        if (pending != null && session != Session.Loading && (session as? Session.SignedIn)?.me?.role != Role.SEEKER) consume()
+    }
     when (val current = session) {
         Session.Loading -> {
             val error = root.startupError
@@ -80,7 +85,7 @@ fun KaajRoot() {
             when (current.me.role) {
                 Role.EMPLOYER -> EmployerApp(current.me)
                 Role.ADMIN -> AdminApp(current.me)
-                Role.SEEKER -> SeekerApp(current.me)
+                Role.SEEKER -> SeekerApp(current.me, pending, consume)
             }
         }
     }

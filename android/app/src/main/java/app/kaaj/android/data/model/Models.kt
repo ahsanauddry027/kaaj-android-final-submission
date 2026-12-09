@@ -40,6 +40,9 @@ data class CursorPage<T>(
 data class LoginRequest(val email: String, val password: String)
 
 @Serializable
+data class PushRegistration(val seekerId: String, val token: String)
+
+@Serializable
 data class RegisterRequest(val email: String, val password: String, val role: Role)
 
 @Serializable

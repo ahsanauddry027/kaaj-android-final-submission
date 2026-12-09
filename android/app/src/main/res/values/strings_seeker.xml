@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Job seeker side and applicant review (English). Bangla: values-bn/strings_seeker.xml. -->
 <resources>
+    <string name="push_enable">Enable push notifications</string>
+    <string name="push_disable">Turn off push notifications</string>
+    <string name="push_settings">Open notification settings</string>
+    <string name="push_failed">Could not register this device. Check the connection and try again.</string>
+    <string name="push_no_config">This build needs Firebase configuration for device notifications.</string>
     <string name="application_updates">Updates</string>
     <string name="application_updates_empty">Employer decisions will appear here when an application moves forward or closes.</string>
     <string name="jobs_for_you">Jobs for you</string>

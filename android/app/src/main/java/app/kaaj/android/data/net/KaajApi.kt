@@ -18,6 +18,7 @@ import app.kaaj.android.data.model.LoginRequest
 import app.kaaj.android.data.model.Me
 import app.kaaj.android.data.model.ApplicationUpdate
 import app.kaaj.android.data.model.MyApplication
+import app.kaaj.android.data.model.PushRegistration
 import app.kaaj.android.data.model.RegisterRequest
 import app.kaaj.android.data.model.VerifyEmailRequest
 import app.kaaj.android.data.model.SeekerProfile
@@ -237,6 +238,12 @@ interface KaajApi {
         @Body body: ApplyRequest,
         @Header("Idempotency-Key") idempotencyKey: String,
     ): MyApplication
+
+    @PUT("me/push-devices/{id}")
+    suspend fun registerPush(@Path("id") id: String, @Body registration: PushRegistration)
+
+    @DELETE("me/push-devices/{id}")
+    suspend fun removePush(@Path("id") id: String)
 
     @GET("me/application-updates")
     suspend fun applicationUpdates(@Query("cursor") cursor: String?, @Query("size") size: Int): CursorPage<ApplicationUpdate>

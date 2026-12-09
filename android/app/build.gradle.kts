@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+if (file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "app.kaaj.android"
     compileSdk {
@@ -47,6 +51,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.firebase.messaging)
     implementation(libs.androidx.camera.view)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.credentials)

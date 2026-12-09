@@ -98,3 +98,11 @@ Codex added a seeker feed that matches open vacancies to saved occupations, a bi
 > Finish the in-app Updates list first; leave Firebase for a separate branch.
 
 Codex implemented the owner-scoped employer decision feed, bilingual Android screen, application links and regression tests on `feature/in-app-notifications`.
+
+## 14. Firebase push notifications
+
+> Complete the **Firebase push notifications** then.
+
+> Yes, guide me how can i do that? I am first time in this, so guide me step by step
+
+On `feature/firebase-push-notifications`, Codex added permission and device registration, queued employer decisions in PostgreSQL, and sent them with Firebase Cloud Messaging. A Google Play emulator received interview and hiring alerts. Tapping them opened the seeker's application.

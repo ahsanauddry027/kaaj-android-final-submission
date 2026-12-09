@@ -14,6 +14,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.launch
+import app.kaaj.android.push.PushTarget
+import app.kaaj.android.ui.common.LocalAppContainer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -48,11 +54,25 @@ private class SeekerTab(val route: Any, val label: Int, val icon: ImageVector?, 
 
 /** The job seeker's app: Find jobs, Saved, Applications and Profile, with a bottom bar. */
 @Composable
-fun SeekerApp(me: Me) {
+fun SeekerApp(me: Me, pending: PushTarget?, consume: () -> Unit) {
     val nav = rememberNavController()
     val snackbar = remember { SnackbarHostState() }
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
+    val push = LocalAppContainer.current.push
+    val scope = rememberCoroutineScope()
+    LifecycleResumeEffect(me.id) {
+        val job = scope.launch { push.refresh() }
+        onPauseOrDispose { job.cancel() }
+    }
+    LaunchedEffect(pending, entry != null) {
+        if (pending != null && entry != null) {
+            if (pending.seeker == me.id && push.accepts(pending)) {
+                nav.navigate(ApplicationRoute(pending.application)) { launchSingleTop = true }
+            }
+            consume()
+        }
+    }
 
     val tabs = listOf(
         SeekerTab(SearchRoute, R.string.nav_find_jobs, Icons.Filled.Search, null) { it.hasRoute<SearchRoute>() },
@@ -103,7 +123,7 @@ fun SeekerApp(me: Me) {
                     onUpdates = { nav.navigate(ApplicationUpdatesRoute) })
             }
             composable<ApplicationUpdatesRoute> {
-                ApplicationUpdatesScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
+                ApplicationUpdatesScreen(me.id, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
             }
             composable<SeekerProfileRoute> {
                 SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) },
