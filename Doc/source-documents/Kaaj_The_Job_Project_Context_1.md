@@ -1,6 +1,6 @@
 # Kaaj – The Job · Project context file
 
-**Android final submission update, 9 December 2026.** All ten planned Android features are implemented at the agreed submission scope. The seeker can record, replay or replace a private introduction, confirm an occupation, shift and minimum monthly wage, and open matching vacancies. Basic application chat and Firebase push notifications are also implemented. The Android tracker records the builds, tests and remaining submission work. The sections below preserve the original web-project plan. [Android project context](../../ANDROID_PROJECT_CONTEXT.md) · [Voice demo](../../README.md#voice-profile)
+**Android final submission update, 9 December 2026.** GitHub’s `main` includes all ten Android features through the voice-profile merge at `eefb33e`. Voice introductions support Bangla and English, review, search, replay and replacement. Application chat supports saved messages and manual refresh. Notifications include both an in-app list and Firebase delivery. A separate demo loader adds eight bilingual vacancies with optional application, interview, bookmark and chat records. The packaged build passed 39 Android tests and 126 backend tests. The sections below preserve the original CSE471 web-project plan. [Android status and outstanding submission work](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo](../../README.md#bilingual-demo-data)
 
 ## Original CSE471 web-project context
 

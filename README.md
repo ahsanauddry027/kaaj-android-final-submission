@@ -2,6 +2,8 @@
 
 Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
 
+All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. The packaged build passed 126 backend tests and 39 Android tests. The real-inbox and fresh Google sign-in checks, final report and schema revisions, signed AI declaration and presentation are still open. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
+
 ## Submission files
 
 | Item | Location |
@@ -11,7 +13,7 @@ Kaaj connects job seekers with local employers in Bangladesh. This project conta
 | Installable demo and runnable server | [Android debug APK](artifacts/Kaaj-Android-debug.apk), [backend JAR](artifacts/kaaj-backend.jar) |
 | Project report | [PDF](Doc/22201027_Ahsan_Habib_Kaaj.pdf), [editable Word file](Doc/22201027_Ahsan_Habib_Kaaj.docx), [original course template](Doc/source-documents/CSExxx_ID_NAME_ApplicationName.doc) |
 | Android wireframe | [One-page PDF](Doc/diagrams/Kaaj_The_Job_Android_Wireframe_One_Page.pdf), [editable diagram](Doc/diagrams/Kaaj_The_Job_Android_Wireframe.drawio) |
-| Database schema | [Implemented schema through V241](Doc/diagrams/Kaaj_Schema_As_Built.pdf), [zoomable SVG](Doc/diagrams/Kaaj_Schema_As_Built.svg), [editable Graphviz file](Doc/diagrams/Kaaj_Schema_As_Built.dot), [original milestone ERD](Doc/diagrams/Kaaj_The_Job_Database_ERD_One_Page.pdf) |
+| Database schema | [Diagram through V241](Doc/diagrams/Kaaj_Schema_As_Built.pdf), [zoomable SVG](Doc/diagrams/Kaaj_Schema_As_Built.svg), [editable Graphviz file](Doc/diagrams/Kaaj_Schema_As_Built.dot), [original milestone ERD](Doc/diagrams/Kaaj_The_Job_Database_ERD_One_Page.pdf) |
 | AI use | [Final declaration](Doc/AI_Declaration.txt), [prompt index](Doc/AI_Prompts.md), [source materials](Doc/source-documents/) |
 | Final presentation | Pending recording. Add the 8–10 minute final video link here. |
 | Milestone 2 presentation | [Earlier milestone video](https://www.youtube.com/watch?v=6SqOW-trlwc) |
@@ -20,13 +22,34 @@ Kaaj connects job seekers with local employers in Bangladesh. This project conta
 
 Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Android build, install Android Studio with Android SDK Platform 37. The packaged debug APK runs on Android 8.0 (API 26) or newer.
 
-1. Open PowerShell in this folder. For a new setup, run `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. Open `.env` and choose a database password and an admin password. For the Docker setup, keep `DB_USER=kaaj`, `DB_NAME=kaaj` and `DB_PORT=5435`.
+1. Open PowerShell in this folder. For a new setup, run `if (!(Test-Path .env)) { Copy-Item .env.example .env }` and choose local database and admin passwords. Compose uses `DB_USER=kaaj` and `DB_NAME=kaaj`. Both Compose and the backend read `DB_PORT` from your existing configuration. The template suggests host port `5435`.
 2. Run `docker compose up -d` and wait for `docker compose exec db pg_isready -U kaaj` to report that PostgreSQL is accepting connections. For an existing PostgreSQL installation, create an empty database and set the host, port, user, password and database name in `.env`.
 3. From this folder, run `java -jar artifacts/kaaj-backend.jar --spring.profiles.active=dev`. Flyway creates the schema and loads demo users and jobs. A request to `http://localhost:1027/api/v1/auth/csrf` returns HTTP 204 when the API is ready.
 4. Open **android/** in Android Studio and run the app on an emulator, or install the packaged APK with `adb install -r artifacts/Kaaj-Android-debug.apk`. The emulator’s default server address is `http://10.0.2.2:1027`. For a USB-connected phone, run `adb -d reverse tcp:1027 tcp:1027` and set the server address on the sign-in screen to `http://127.0.0.1:1027`.
 5. Sign in as `rahim@demo.kaaj` (seeker) or `karim@demo.kaaj` (employer). Both development accounts use `Kaaj@12345`. The administrator signs in with the credentials configured in `.env`.
 
 On the Android 17 emulator, run `adb -e reverse tcp:1027 tcp:1027` and set the app’s server address to `http://127.0.0.1:1027`. This was the connection used for the certificate demo.
+
+### Bilingual demo data
+
+Start the database and let the packaged backend finish starting in `dev` mode once. Then run this command in a second PowerShell window from the repository root.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\seed-demo.ps1
+```
+
+This adds eight fictional vacancies for Karim Transport. Each has a Bangla and English title and description. Six appear in **Find jobs**. Karim sees one more under **Paused** and one under **Draft**. The published posts cover all four shifts, full-time, part-time and daily work, on-site and remote work, and monthly, weekly, daily, hourly and piece-rate pay.
+
+| Sign in as | Where to look | Example |
+| --- | --- | --- |
+| Any seeker | **Find jobs** | Search for **টঙ্গী ডিপোর পিকআপ চালক** or **Tongi depot pickup driver**. Try **Night** for the Tejgaon guard or **Part-time** and **Flexible** for the remote booking assistant. |
+| `rahim@demo.kaaj` | **Applications → Tongi depot pickup driver → Message employer** | A shortlist decision and a two-message conversation in Bangla and English. The pickup vacancy also appears in **Saved**. |
+| `sumi@demo.kaaj` | **Applications → Updates** | Open the remote booking assistant interview to see its scheduled time and location. |
+| `karim@demo.kaaj` | **My jobs → Tongi depot pickup driver → Applicants** | Compare Rahim and Jamal, then open the conversation with Rahim. |
+
+For vacancies alone, append `-JobsOnly` to the command. You can add the applications and conversations later by running it again without that flag. The full run adds three applications, eight timeline events, three bookmarks and four chat messages. Rerunning keeps existing job edits, decisions and chat history. Published demo posts follow the usual expiry rules. The loader writes directly to PostgreSQL in one transaction. The examples appear in **Updates** without sending push notifications.
+
+For a standalone PostgreSQL development database, the equivalent command is `psql -X -U kaaj -d kaaj -f demo/bilingual.sql`. Add `-v activity=false` before `-f` for vacancies alone. [PowerShell loader](seed-demo.ps1) · [Editable sample records](demo/bilingual.sql)
 
 ### Voice profile
 
@@ -102,12 +125,14 @@ The basic chat build passed 38 Android unit tests and 123 backend tests. On the 
 
 The voice profile build passed 39 Android unit tests and 126 backend tests with Docker enabled. On Android 17, a recorded introduction produced **Driver**, **Day** and **৳20,000** and found the seeded pickup-driver vacancy. Reopening the profile played the stored audio. Saving a replacement with corrected Bangla text found the delivery-rider job. The previous clip then returned HTTP 404. The packaged backend also recognized the driver occupation in a Bangla recording. A natural Bangla sample produced a Bengali-script transcript with some word errors. The emulator accepted typed preferences after microphone permission was denied. [Voice demo](#voice-profile) · [Bangla speech test source](https://huggingface.co/datasets/google/fleurs)
 
+The bilingual demo loader was tested separately on PostgreSQL 18 in Docker through the packaged API. The jobs-only run added eight posts. A full run then added the applications, bookmarks and conversations. Bangla and English searches, shift and wage filtering, ranked applicants, interview details, Updates and both sides of chat returned the expected records. Repeating the load preserved a manually edited vacancy, a withdrawn application and a removed bookmark. An interrupted transaction left zero partial posts.
+
 ## Final presentation
 
 | Time | Demonstration |
 | --- | --- |
 | 0:00–1:00 | Introduce the problem, the roles and the registration and login flow. |
-| 1:00–3:30 | As a seeker, edit a profile and photo, set a map pin, filter jobs, save one and apply. |
+| 1:00–3:30 | As a seeker, record a voice introduction, review the filters and open the matching pickup-driver vacancy. Show the stored recording, then open a saved application and its chat. |
 | 3:30–5:15 | As the employer, open the ranked applicants and update an applicant. Return to the seeker’s timeline to show the status and Withdraw on an eligible application. |
 | 5:15–7:15 | Follow a request from a Compose screen through Retrofit to a Spring controller and a PostgreSQL table. Show the wireframe and schema. |
 | 7:15–9:00 | Explain image resizing, retry-safe apply and the cursor paging test. Close with the next feature you would build. |

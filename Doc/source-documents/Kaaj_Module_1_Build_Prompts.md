@@ -1,5 +1,7 @@
 # Kaaj – The Job · Build prompts 1: shared setup and Module 1
 
+**Android implementation update.** Seekers can edit profiles and submit skill certificates for admin review. Employers can create, edit, publish, pause, close and repost vacancies. The demo loader provides eight posts with Bangla and English titles and descriptions. The original module prompts follow. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 > **Use with:** `Kaaj_The_Job_Project_Context.md`, version 1.5 or later. Give Claude the context file first, then this file.
 > **Covers:** the week-1 shared setup (S1–S8) and Module 1, Profiles and job posts: features 1–3 (M1-1, M1-2, M1-3).
 > **Next file:** `Kaaj_Module_2_Build_Prompts.md`

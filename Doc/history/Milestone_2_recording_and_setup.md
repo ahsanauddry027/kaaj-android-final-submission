@@ -1,5 +1,7 @@
 # Milestone 2, step by step: run it, record it, put it on GitHub
 
+**Final submission update.** All ten Android features are implemented. Use the final repository’s packaged APK, backend JAR and bilingual demo accounts for the presentation. The dates and recording instructions below belong to Milestone 2. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 **Kaaj – The Job (Android)** · deadline **Sat 5 Dec 2026, 11:59 pm** · written 4 December 2026 for this PC
 
 When you finish you will have a public repository **`kaaj-the-job-android-50-percent`**. It holds seven commits (the backend, five

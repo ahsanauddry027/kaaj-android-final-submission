@@ -1,5 +1,7 @@
 # Kaaj Android — Google sign-in setup and test report
 
+**Final submission update.** This test used the earlier APK. The final build includes all ten planned Android features. A fresh Google sign-in and a verification code delivered to a real inbox are still on its acceptance checklist. The bilingual demo uses the built-in development accounts. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 **Test date:** 8 December 2026 · **Device:** OPPO Reno5 (CPH2159) · **Result:** Passed for the Employer role.
 
 The missing **Continue with Google** button came from the APK installed on the phone. That build had the correct package name but lacked the native Google sign-in code. After replacing it with the verified APK from Downloads, we completed the Employer registration flow, signed out, and signed back in through Google. The second session opened **Dashboard**, **My jobs**, and **My business**. The phone was left signed in at the end of the test.

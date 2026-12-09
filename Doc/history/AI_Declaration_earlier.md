@@ -1,5 +1,7 @@
 # AI usage declaration — Kaaj – The Job (Kotlin/Android version)
 
+**Final submission update.** Later work includes skill certification, Jobs for you, voice profiles, application chat, notifications and the optional bilingual demo loader. The student still needs to review and sign the final declaration. [Final declaration](../AI_Declaration.txt) [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
+
 ## 1. Student and submission
 
 | | |

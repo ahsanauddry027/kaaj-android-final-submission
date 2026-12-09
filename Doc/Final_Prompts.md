@@ -2,6 +2,8 @@
 
 The user messages below are from the final Android work in OpenAI Codex. The source is the project conversation. Formatting is normalized for Markdown. Earlier Claude records are indexed in [AI_Prompts.md](AI_Prompts.md). The [original course report template](source-documents/CSExxx_ID_NAME_ApplicationName.doc) is also included.
 
+The audit below records the original estimates. All ten features are now implemented at the agreed Android scope, including bilingual voice profiles, application chat and Firebase notifications. [Implemented features](../ANDROID_PROJECT_CONTEXT.md#implemented-android-features)
+
 ## 1. Android feature audit
 
 Only for the android version: among these what is already implemented and what is left to do?
@@ -120,3 +122,9 @@ Codex implemented a shared Android chat screen on `feature/application-chat`. Th
 > Okay do it, But do not make it so complex, keep it as simple and easily explainable as possible
 
 Codex added one private introduction per seeker on `feature/voice-profile`. The seeker reviews the transcript and three suggested filters before opening Find jobs, and can reopen, replay and replace the saved clip. [Setup and demonstration](../README.md#voice-profile)
+
+## 17. Project status and bilingual demo records
+
+> Okay now update all the context files and .md files about what is done is this project, and Can you create a program, that inserts dummy values of different variety of options, both bangla and english for example job posting, and works like that?
+
+Codex refreshed the project guides and added an optional loader for eight bilingual vacancies. Its full mode includes applications, interview and shortlist history, saved jobs and chat. Testing covered the packaged API against a separate Docker PostgreSQL database and repeating the load after editing sample data. [Demo walkthrough](../README.md#bilingual-demo-data)
