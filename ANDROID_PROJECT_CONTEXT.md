@@ -4,7 +4,14 @@
 
 Eight of the ten planned Android features are complete. Seekers can receive employer decisions in the app and through Firebase device notifications. Voice profiles and chat remain open. Registration, login, employer verification and admin review are additional working flows.
 
-Skill certification merged at `153b907`, Jobs for you at `cc04cc9`, and in-app updates at `a51003a`. Device push was developed on `feature/firebase-push-notifications`. [GitHub history](https://github.com/ahsanauddry027/kaaj-android-final-submission/commits/main/)
+Skill certification merged at `153b907`, Jobs for you at `cc04cc9`, and in-app updates at `a51003a`. Firebase push notifications merged from `feature/firebase-push-notifications` (`a388089`) into `main` at `5e9217c`. On 9 December 2026, GitHub’s `main` included all four feature branches. [Firebase merge on GitHub](https://github.com/ahsanauddry027/kaaj-android-final-submission/commit/5e9217ca69f1ef45af48e73c24cf95c0a520730d)
+
+To merge the Firebase feature branch from the repository root, run the commands below. Git reports `Already up to date.` when the branch is already included.
+
+```powershell
+git switch main
+git merge --no-ff feature/firebase-push-notifications
+```
 
 ## How the app fits together
 
@@ -69,4 +76,5 @@ The default development path is **Android emulator → Spring Boot on host port 
 
 - **Prepared.** Android and backend source, a debug APK and runnable JAR, the report in Word and PDF, the Android wireframe, an as-built database diagram, and the AI declaration, prompt records and source documents. [Submission file index](README.md#submission-files) · [Course documents](Doc/)
 - **Report and schema.** Add skill certification, Jobs for you and notifications to the implemented features, enter the official course code and export the revised PDF. Update the V241 diagram with the V242 skill certificate table and the V243 device and delivery tables. [Editable report](Doc/22201027_Ahsan_Habib_Kaaj.docx) · [Diagram source](Doc/diagrams/Kaaj_Schema_As_Built.dot) · [Migrations](src/main/resources/db/migration/)
-- **AI declaration and presentation.** Review and sign the declaration, keep the prompt record current, and add the 8–10 minute final presentation link to the README after recording. The existing video link is for Milestone 2. The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. [AI declaration](Doc/AI_Declaration.txt) · [Prompt index](Doc/AI_Prompts.md) · [Presentation outline](README.md#final-presentation)
+- **Account verification.** On the submission APK, register a fresh email account using a code delivered to a real inbox, then verify Google sign-in with a fresh Google session. The build evidence above records which parts have already been exercised. [Account setup](README.md#email-verification)
+- **AI declaration and presentation.** Add the later feature work to the AI declaration, review and sign it, and record the 8–10 minute final presentation. Add the final video link to the README. The existing video link is for Milestone 2. The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. [AI declaration](Doc/AI_Declaration.txt) · [Prompt index](Doc/AI_Prompts.md) · [Presentation outline](README.md#final-presentation)

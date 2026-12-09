@@ -1,5 +1,9 @@
 # Kaaj – The Job · Project context file
 
+**Android final submission update, 9 December 2026.** This repository also contains a standalone Kotlin Android submission. Eight of its ten planned features are implemented. Firebase push notifications merged into the Android repository’s `main` at `5e9217c` and reached an Android 17 emulator using the packaged Spring Boot backend and PostgreSQL 18 in Docker. The build passed 37 Android unit tests and 122 backend tests. The two open Android features are voice profiles and seeker–employer chat. The Android tracker lists the remaining account checks, report and schema revisions, declaration and final video. [Android project context](../../ANDROID_PROJECT_CONTEXT.md) · [Firebase merge](https://github.com/ahsanauddry027/kaaj-android-final-submission/commit/5e9217ca69f1ef45af48e73c24cf95c0a520730d)
+
+## Original CSE471 web-project context
+
 > **What this file is:** the single source of truth for the Kaaj project. Attach it to a new AI chat (Claude or any other assistant) so it knows the whole project and can help you build it.
 > **Version:** 1.5 · **Last updated:** 4 November 2026 (build-prompt files added; Flyway version ranges, the monthly wage rule, document codes, taxonomy search and five events filled in. v1.4 put the features in build order)
 > **Current scope:** the CSE471 web application (Spring Boot backend + React frontend), built only with free and publicly available tools.
