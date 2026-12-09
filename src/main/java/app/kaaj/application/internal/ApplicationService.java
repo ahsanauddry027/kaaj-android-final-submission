@@ -163,7 +163,7 @@ class ApplicationService {
                 .orElseThrow(() -> KaajException.notFound("job.not-found"));
     }
 
-    private Application ownApplication(UUID ownerUserId, UUID applicationId) {
+    Application ownApplication(UUID ownerUserId, UUID applicationId) {
         Application application = applications.findById(applicationId)
                 .filter(found -> found.getStatus() != ApplicationStatus.WITHDRAWN)
                 .orElseThrow(() -> KaajException.notFound("application.not-found"));

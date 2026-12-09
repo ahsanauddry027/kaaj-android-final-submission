@@ -106,3 +106,9 @@ Codex implemented the owner-scoped employer decision feed, bilingual Android scr
 > Yes, guide me how can i do that? I am first time in this, so guide me step by step
 
 On `feature/firebase-push-notifications`, Codex added permission and device registration, queued employer decisions in PostgreSQL, and sent them with Firebase Cloud Messaging. A Google Play emulator received interview and hiring alerts. Tapping them opened the seeker's application.
+
+## 15. Basic application chat
+
+> Can you create a basic chatting feature? nothing too fancy, just a easier version of the feature. Just to complete the project you know. Basic is okay.
+
+Codex implemented a shared Android chat screen on `feature/application-chat`. The applicant and the employer can send text, refresh for replies, and reopen history saved in PostgreSQL.

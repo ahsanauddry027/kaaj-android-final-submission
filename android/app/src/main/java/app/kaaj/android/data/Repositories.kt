@@ -23,6 +23,7 @@ import app.kaaj.android.data.model.GoogleTokenRequest
 import app.kaaj.android.data.model.LoginRequest
 import app.kaaj.android.data.model.Me
 import app.kaaj.android.data.model.ApplicationUpdate
+import app.kaaj.android.data.model.SendChatMessage
 import app.kaaj.android.data.model.MyApplication
 import app.kaaj.android.data.model.RegisterRequest
 import app.kaaj.android.data.model.VerifyEmailRequest
@@ -158,6 +159,14 @@ class JobRepository(private val api: KaajApi) {
     suspend fun act(id: String, action: JobAction): Job = apiCall { api.actOnJob(id, ActionRequest(action)) }
 
     suspend fun deleteDraft(id: String) = apiCall { api.deleteJob(id) }
+}
+
+class ChatRepository(private val api: KaajApi) {
+    suspend fun messages(application: String, cursor: String?, size: Int) =
+        apiCall { api.messages(application, cursor, size) }
+
+    suspend fun send(application: String, key: String, text: String) =
+        apiCall { api.sendMessage(application, key, SendChatMessage(text)) }
 }
 
 /** The employer's applicants, ranked by match score. */

@@ -5,7 +5,9 @@ import app.kaaj.android.data.model.AdminEmployer
 import app.kaaj.android.data.model.Applicant
 import app.kaaj.android.data.model.ApplicantDecision
 import app.kaaj.android.data.model.ApplyRequest
+import app.kaaj.android.data.model.ChatMessage
 import app.kaaj.android.data.model.CursorPage
+import app.kaaj.android.data.model.SendChatMessage
 import app.kaaj.android.data.model.EmployerProfile
 import app.kaaj.android.data.model.EmployerProfileInput
 import app.kaaj.android.data.model.Job
@@ -48,6 +50,14 @@ import retrofit2.http.Url
  * Paths are relative to [Network.PLACEHOLDER_BASE].
  */
 interface KaajApi {
+
+    @GET("applications/{id}/messages")
+    suspend fun messages(@Path("id") application: String, @Query("cursor") cursor: String?,
+                         @Query("size") size: Int): CursorPage<ChatMessage>
+
+    @POST("applications/{id}/messages")
+    suspend fun sendMessage(@Path("id") application: String, @Header("Idempotency-Key") key: String,
+                            @Body message: SendChatMessage): ChatMessage
 
     @GET("me/certificates")
     suspend fun myCertificates(): List<SkillCertificate>

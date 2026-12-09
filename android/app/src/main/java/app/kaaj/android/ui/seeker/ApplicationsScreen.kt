@@ -40,6 +40,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.kaaj.android.R
 import app.kaaj.android.data.SeekerRepository
+import app.kaaj.android.data.model.ApplicationStatus
 import app.kaaj.android.data.model.JobBrief
 import app.kaaj.android.data.model.MyApplication
 import app.kaaj.android.data.model.TimelineEntry
@@ -197,7 +198,8 @@ class ApplicationViewModel(private val seeker: SeekerRepository, private val id:
 }
 
 @Composable
-fun ApplicationScreen(applicationId: String, snackbar: SnackbarHostState, onBack: () -> Unit, onOpenJob: (String) -> Unit) {
+fun ApplicationScreen(applicationId: String, snackbar: SnackbarHostState, onBack: () -> Unit,
+                      onOpenJob: (String) -> Unit, onChat: (String, String) -> Unit) {
     val container = LocalAppContainer.current
     val vm: ApplicationViewModel = viewModel { ApplicationViewModel(container.seeker, applicationId) }
     MessageEffect(vm.messages, snackbar)
@@ -224,6 +226,11 @@ fun ApplicationScreen(applicationId: String, snackbar: SnackbarHostState, onBack
                     Text(job?.employerName.orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     ApplicationStatusPill(application.status)
                     Text(stringResource(R.string.application_applied_on, Format.date(application.appliedAt, bangla)))
+                    if (application.status != ApplicationStatus.WITHDRAWN) {
+                        OutlinedButton(onClick = { onChat(applicationId, job?.employerName.orEmpty()) }) {
+                            Text(stringResource(R.string.chat_employer))
+                        }
+                    }
                     if (application.canWithdraw) {
                         WithdrawApplicationButton(enabled = !vm.busy, onWithdraw = vm::withdraw)
                     }

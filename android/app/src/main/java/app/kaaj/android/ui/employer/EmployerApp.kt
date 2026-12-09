@@ -43,6 +43,8 @@ import app.kaaj.android.ui.nav.JobDetailRoute
 import app.kaaj.android.ui.nav.JobFormRoute
 import app.kaaj.android.ui.nav.MyJobsRoute
 import app.kaaj.android.ui.nav.ProfileRoute
+import app.kaaj.android.ui.chat.ChatScreen
+import app.kaaj.android.ui.nav.ChatRoute
 import app.kaaj.android.ui.nav.SettingsRoute
 import app.kaaj.android.ui.nav.navigateTab
 import app.kaaj.android.ui.settings.SettingsScreen
@@ -156,9 +158,14 @@ fun EmployerApp(me: Me) {
                     onOpen = { nav.navigate(ApplicantRoute(it)) },
                 )
             }
+            composable<ChatRoute> { entry ->
+                val chat = entry.toRoute<ChatRoute>()
+                ChatScreen(chat.applicationId, chat.contact, me, onBack = { nav.popBackStack() })
+            }
             composable<ApplicantRoute> { backStackEntry ->
                 ApplicantScreen(
                     applicationId = backStackEntry.toRoute<ApplicantRoute>().applicationId,
+                    onChat = { id, contact -> nav.navigate(ChatRoute(id, contact)) },
                     snackbar = snackbar,
                     onBack = { nav.popBackStack() },
                 )

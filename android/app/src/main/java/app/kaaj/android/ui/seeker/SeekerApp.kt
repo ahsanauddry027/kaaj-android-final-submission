@@ -46,6 +46,8 @@ import app.kaaj.android.ui.nav.SavedRoute
 import app.kaaj.android.ui.nav.SearchRoute
 import app.kaaj.android.ui.nav.SeekerJobRoute
 import app.kaaj.android.ui.nav.SeekerProfileRoute
+import app.kaaj.android.ui.chat.ChatScreen
+import app.kaaj.android.ui.nav.ChatRoute
 import app.kaaj.android.ui.nav.SettingsRoute
 import app.kaaj.android.ui.nav.navigateTab
 import app.kaaj.android.ui.settings.SettingsScreen
@@ -141,9 +143,14 @@ fun SeekerApp(me: Me, pending: PushTarget?, consume: () -> Unit) {
                     onOpenProfile = { nav.navigateTab(SeekerProfileRoute) },
                 )
             }
+            composable<ChatRoute> { entry ->
+                val chat = entry.toRoute<ChatRoute>()
+                ChatScreen(chat.applicationId, chat.contact, me, onBack = { nav.popBackStack() })
+            }
             composable<ApplicationRoute> { backStackEntry ->
                 ApplicationScreen(
                     applicationId = backStackEntry.toRoute<ApplicationRoute>().applicationId,
+                    onChat = { id, contact -> nav.navigate(ChatRoute(id, contact)) },
                     snackbar = snackbar,
                     onBack = { nav.popBackStack() },
                     onOpenJob = { nav.navigate(SeekerJobRoute(it)) },
