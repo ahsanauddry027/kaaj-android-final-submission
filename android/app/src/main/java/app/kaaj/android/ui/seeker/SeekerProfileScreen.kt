@@ -32,7 +32,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -110,7 +110,17 @@ class SeekerProfileViewModel(private val seeker: SeekerRepository, taxonomy: Tax
     val skills = TermSearch(viewModelScope) { taxonomy.skills(it) }
 
     fun load() {
-        if (loaded) return
+        if (loaded) {
+            viewModelScope.launch {
+                try {
+                    val latest = seeker.profile()
+                    profile = profile?.copy(certifiedSkills = latest?.certifiedSkills.orEmpty())
+                } catch (e: ApiException) {
+                    say(e)
+                }
+            }
+            return
+        }
         loading = true
         viewModelScope.launch {
             try {
@@ -216,7 +226,10 @@ fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit, onC
     val container = LocalAppContainer.current
     val vm: SeekerProfileViewModel = viewModel { SeekerProfileViewModel(container.seeker, container.taxonomy) }
     MessageEffect(vm.messages, snackbar)
-    LaunchedEffect(Unit) { vm.load() }
+    LifecycleResumeEffect(Unit) {
+        vm.load()
+        onPauseOrDispose { }
+    }
 
     Scaffold(
         topBar = {

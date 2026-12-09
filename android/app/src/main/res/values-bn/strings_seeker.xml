@@ -68,7 +68,7 @@
     <string name="seeker_years">অভিজ্ঞতা (বছর)</string>
     <string name="seeker_education">শিক্ষা (ঐচ্ছিক)</string>
     <string name="seeker_documents">আমার লাইসেন্স</string>
-    <string name="seeker_documents_hint">এখনও যাচাই হয়নি: পরে দক্ষতা সনদ যাচাইয়ে দেখা হবে।</string>
+    <string name="seeker_documents_hint">আপনার লাইসেন্সগুলো বেছে নিন। কোনো দক্ষতা যাচাই করাতে সনদ পরিচালনা করুন থেকে ছবি জমা দিন।</string>
     <string name="seeker_home">আমি যেখানে থাকি (প্রায় ৫০০ মিটারে গোল করা)</string>
     <string name="seeker_area">এলাকার নাম</string>
     <string name="seeker_radius">কতদূর যেতে পারি: %1$s কিমি</string>
