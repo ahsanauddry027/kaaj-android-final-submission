@@ -302,6 +302,50 @@ class SeekerFlowTests extends EmailRegistrationFixture {
                 .andExpect(jsonPath("$.items").isEmpty());
     }
 
+    @Test
+    void updatesFollowEmployerDecisionsAndStayPrivateAcrossPages() throws Exception {
+        var employer = verifiedEmployer();
+        var seeker = signUp("updates-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var other = signUp("other-updates-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        String feed = "/api/v1/me/application-updates";
+        mvc.perform(get(feed)).andExpect(status().isUnauthorized());
+        mvc.perform(get(feed).session(employer)).andExpect(status().isForbidden());
+        setOccupations(seeker, occupationId());
+        String job = publishedJob(employer, "Updates driver");
+        String applied = mvc.perform(post("/api/v1/jobs/" + job + "/applications").session(seeker).with(csrf()))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(applied, "$.id");
+        String applicant = "/api/v1/employer/applications/" + id;
+        mvc.perform(get(applicant).session(employer)).andExpect(status().isOk());
+        mvc.perform(get(feed).session(seeker)).andExpect(jsonPath("$.items").isEmpty());
+
+        mvc.perform(post(applicant + "/status").session(employer).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"SHORTLISTED\"}")).andExpect(status().isOk());
+        String interview = java.time.Instant.now().plusSeconds(86400).toString();
+        mvc.perform(post(applicant + "/status").session(employer).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(JsonMapper.builder().build().writeValueAsString(Map.of("status", "INTERVIEW",
+                        "interviewAt", interview, "interviewPlace", "Workshop")))).andExpect(status().isOk());
+        String page = mvc.perform(get(feed).param("size", "1").session(seeker)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].applicationId").value(id))
+                .andExpect(jsonPath("$.items[0].titleBn").value("Updates driver"))
+                .andExpect(jsonPath("$.items[0].employerName").value("Test Business"))
+                .andExpect(jsonPath("$.items[0].at").isString())
+                .andExpect(jsonPath("$.items[0].status").value("INTERVIEW"))
+                .andReturn().getResponse().getContentAsString();
+        String cursor = JsonPath.read(page, "$.nextCursor");
+        mvc.perform(get(feed).session(other)).andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(get(feed).param("cursor", cursor).session(other)).andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(get(feed).param("cursor", cursor).session(seeker))
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].status").value("SHORTLISTED"))
+                .andExpect(jsonPath("$.nextCursor").doesNotExist());
+        mvc.perform(get(feed).param("cursor", "invalid").session(seeker)).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/me/applications/" + id).session(seeker))
+                .andExpect(jsonPath("$.interviewPlace").value("Workshop"));
+        mvc.perform(get("/api/v1/me/applications/" + id).session(other)).andExpect(status().isNotFound());
+    }
+
     private void setOccupations(MockHttpSession seeker, String... occupations) throws Exception {
         String body = JsonMapper.builder().build().writeValueAsString(
                 Map.of("displayName", "Workshop seeker", "occupationIds", occupations));
