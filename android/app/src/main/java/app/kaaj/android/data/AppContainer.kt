@@ -115,6 +115,7 @@ class AppContainer(context: Context) {
         }
     }
     val taxonomy = TaxonomyRepository(api)
+    val certificates = CertificateRepository(api)
     val employer = EmployerRepository(api)
     val jobs = JobRepository(api)
     val applicants = ApplicantRepository(api)

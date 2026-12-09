@@ -30,6 +30,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.kaaj.android.R
 import app.kaaj.android.data.model.Me
+import app.kaaj.android.ui.certificates.CertificatesScreen
+import app.kaaj.android.ui.nav.CertificatesRoute
 import app.kaaj.android.ui.nav.ApplicationRoute
 import app.kaaj.android.ui.nav.ApplicationsRoute
 import app.kaaj.android.ui.nav.SavedRoute
@@ -93,7 +95,11 @@ fun SeekerApp(me: Me) {
                 ApplicationsScreen(snackbar, onOpen = { nav.navigate(ApplicationRoute(it)) })
             }
             composable<SeekerProfileRoute> {
-                SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) })
+                SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) },
+                    onCertificates = { nav.navigate(CertificatesRoute) })
+            }
+            composable<CertificatesRoute> {
+                CertificatesScreen(reviewer = false, snackbar = snackbar, onBack = { nav.popBackStack() })
             }
             composable<SeekerJobRoute> { backStackEntry ->
                 SeekerJobScreen(

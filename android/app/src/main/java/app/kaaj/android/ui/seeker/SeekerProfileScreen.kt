@@ -212,7 +212,7 @@ class SeekerProfileViewModel(private val seeker: SeekerRepository, taxonomy: Tax
 }
 
 @Composable
-fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit) {
+fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit, onCertificates: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: SeekerProfileViewModel = viewModel { SeekerProfileViewModel(container.seeker, container.taxonomy) }
     MessageEffect(vm.messages, snackbar)
@@ -234,6 +234,12 @@ fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 CompletenessCard(vm.profile)
+                SectionCard(title = stringResource(R.string.cert_title)) {
+                    vm.profile?.certifiedSkills.orEmpty().forEach { skill ->
+                        Text(stringResource(R.string.cert_verified_skill, Format.termName(skill, isBangla())))
+                    }
+                    OutlinedButton(onClick = onCertificates) { Text(stringResource(R.string.cert_manage)) }
+                }
                 ProfilePhoto(vm)
                 SeekerProfileForm(vm)
             }

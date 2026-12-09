@@ -94,6 +94,20 @@ class AuthRepository(private val api: KaajApi, private val cookies: KaajCookieJa
     }
 }
 
+class CertificateRepository(private val api: KaajApi) {
+    suspend fun mine() = apiCall { api.myCertificates() }
+    suspend fun pending() = apiCall { api.certificateQueue() }
+
+    suspend fun submit(skillId: String, file: PickedFile, key: String) = apiCall {
+        val image = MultipartBody.Part.createFormData("file", file.name, file.bytes.toRequestBody(file.mimeType.toMediaTypeOrNull()))
+        api.submitCertificate(key, skillId.toRequestBody("text/plain".toMediaTypeOrNull()), image)
+    }
+
+    suspend fun decide(id: String, decision: Decision, reason: String?) = apiCall {
+        api.reviewCertificate(id, VerificationDecision(decision, reason))
+    }
+}
+
 /** Occupations and skills, searched in Bangla, Banglish or English. */
 class TaxonomyRepository(private val api: KaajApi) {
     suspend fun occupations(query: String): List<Term> = apiCall { api.occupations(query.trim()) }

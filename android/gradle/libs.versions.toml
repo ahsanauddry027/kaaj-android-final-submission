@@ -1,5 +1,6 @@
 [versions]
 credentials = "1.6.0"
+camerax = "1.5.3"
 # Build tools. AGP 9 compiles Kotlin itself ("built-in Kotlin"), so there is no kotlin-android plugin.
 agp = "9.4.1"
 kotlin = "2.4.21"
@@ -26,6 +27,8 @@ osmdroid = "6.1.20"
 junit = "4.13.2"
 
 [libraries]
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-play-services = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version = "1.2.1" }

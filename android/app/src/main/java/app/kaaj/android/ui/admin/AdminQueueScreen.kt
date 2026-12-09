@@ -125,7 +125,7 @@ class AdminQueueViewModel(private val admin: AdminRepository) : KaajViewModel() 
 }
 
 @Composable
-fun AdminQueueScreen(snackbar: SnackbarHostState, onOpen: (String) -> Unit, onSettings: () -> Unit) {
+fun AdminQueueScreen(snackbar: SnackbarHostState, onOpen: (String) -> Unit, onSettings: () -> Unit, onCertificates: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: AdminQueueViewModel = viewModel { AdminQueueViewModel(container.admin) }
     val bangla = isBangla()
@@ -150,6 +150,9 @@ fun AdminQueueScreen(snackbar: SnackbarHostState, onOpen: (String) -> Unit, onSe
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
+                item {
+                    OutlinedButton(onClick = onCertificates) { Text(stringResource(R.string.cert_review)) }
+                }
                 item {
                     Text(stringResource(R.string.admin_subtitle), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

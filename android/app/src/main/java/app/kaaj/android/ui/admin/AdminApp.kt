@@ -13,6 +13,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.kaaj.android.data.model.Me
+import app.kaaj.android.ui.certificates.CertificatesScreen
+import app.kaaj.android.ui.nav.CertificatesRoute
 import app.kaaj.android.ui.nav.AdminEmployerRoute
 import app.kaaj.android.ui.nav.AdminQueueRoute
 import app.kaaj.android.ui.nav.SettingsRoute
@@ -33,6 +35,7 @@ fun AdminApp(me: Me) {
                 AdminQueueScreen(
                     snackbar = snackbar,
                     onOpen = { nav.navigate(AdminEmployerRoute(it)) },
+                    onCertificates = { nav.navigate(CertificatesRoute) },
                     onSettings = { nav.navigate(SettingsRoute) },
                 )
             }
@@ -42,6 +45,9 @@ fun AdminApp(me: Me) {
                     snackbar = snackbar,
                     onBack = { nav.popBackStack() },
                 )
+            }
+            composable<CertificatesRoute> {
+                CertificatesScreen(reviewer = true, snackbar = snackbar, onBack = { nav.popBackStack() })
             }
             composable<SettingsRoute> {
                 SettingsScreen(me = me, onBack = { nav.popBackStack() })

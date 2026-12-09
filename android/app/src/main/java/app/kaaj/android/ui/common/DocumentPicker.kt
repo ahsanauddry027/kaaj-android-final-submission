@@ -39,6 +39,7 @@ fun DocumentPicker(
     onPicked: (PickedFile) -> Unit,
     onProblem: (String) -> Unit,
     modifier: Modifier = Modifier,
+    imagesOnly: Boolean = false,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -62,15 +63,30 @@ fun DocumentPicker(
         val target = cameraTarget
         if (saved && target != null) handle(Uri.parse(target))
     }
+    var captureCertificate by rememberSaveable { mutableStateOf(false) }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) {
+            onProblem(resources.getString(R.string.cert_camera_permission))
+        } else if (imagesOnly) {
+            captureCertificate = true
+        } else {
+            val uri = DocumentFiles.newCameraFile(context)
+            cameraTarget = uri.toString()
+            camera.launch(uri)
+        }
+    }
+    if (captureCertificate) {
+        CertificateCamera(
+            onDismiss = { captureCertificate = false },
+            onPicked = { captureCertificate = false; onPicked(it) },
+            onError = { captureCertificate = false; onProblem(resources.getString(R.string.cert_camera_failed)) },
+        )
+    }
     val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { handle(it) }
     val pdf = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { handle(it) }
 
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(enabled = enabled, onClick = {
-            val uri = DocumentFiles.newCameraFile(context)
-            cameraTarget = uri.toString()
-            camera.launch(uri)
-        }) {
+        OutlinedButton(enabled = enabled, onClick = { permission.launch(android.Manifest.permission.CAMERA) }) {
             Icon(painterResource(R.drawable.ic_photo_camera), contentDescription = null)
             Text(stringResource(R.string.upload_camera))
         }
@@ -80,9 +96,11 @@ fun DocumentPicker(
             Icon(painterResource(R.drawable.ic_image), contentDescription = null)
             Text(stringResource(R.string.upload_photo))
         }
-        OutlinedButton(enabled = enabled, onClick = { pdf.launch(arrayOf("application/pdf")) }) {
-            Icon(painterResource(R.drawable.ic_picture_as_pdf), contentDescription = null)
-            Text(stringResource(R.string.upload_pdf))
+        if (!imagesOnly) {
+            OutlinedButton(enabled = enabled, onClick = { pdf.launch(arrayOf("application/pdf")) }) {
+                Icon(painterResource(R.drawable.ic_picture_as_pdf), contentDescription = null)
+                Text(stringResource(R.string.upload_pdf))
+            }
         }
     }
 }

@@ -1,0 +1,23 @@
+<resources>
+    <string name="cert_title">Skill certificates</string>
+    <string name="cert_manage">Manage certificates</string>
+    <string name="cert_review">Review skill certificates</string>
+    <string name="cert_add">Add a certificate</string>
+    <string name="cert_skill">Skill on the certificate</string>
+    <string name="cert_submit">Submit for review</string>
+    <string name="cert_pending">Pending review</string>
+    <string name="cert_approved">Approved</string>
+    <string name="cert_rejected">Rejected</string>
+    <string name="cert_reason">Reason for rejection</string>
+    <string name="cert_inspect">Review certificate</string>
+    <string name="cert_image">Certificate photo</string>
+    <string name="cert_empty">Your submitted certificates will appear here.</string>
+    <string name="cert_queue_empty">No certificates are waiting for review.</string>
+    <string name="cert_sent">Certificate submitted.</string>
+    <string name="cert_reviewed">Decision saved.</string>
+    <string name="cert_attached">Selected photo: %1$s</string>
+    <string name="cert_verified_skill">Verified skill · %1$s</string>
+    <string name="cert_frame">Fit all four corners of the certificate in the frame.</string>
+    <string name="cert_camera_permission">Allow camera access to take a photo, or choose an existing photo.</string>
+    <string name="cert_camera_failed">Could not capture the photo. Try again or choose a photo.</string>
+</resources>
