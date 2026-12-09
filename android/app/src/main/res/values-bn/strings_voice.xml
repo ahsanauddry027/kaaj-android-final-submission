@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_title">কণ্ঠ পরিচিতি</string>
+    <string name="voice_hint">সর্বোচ্চ ৩০ সেকেন্ড রেকর্ড করুন। কাঙ্ক্ষিত কাজ, শিফট এবং ন্যূনতম মাসিক বেতন বলুন।</string>
+    <string name="voice_language">রেকর্ডিংয়ের ভাষা</string>
+    <string name="voice_record">পরিচিতি রেকর্ড করুন</string>
+    <string name="voice_replace">নতুন পরিচিতি রেকর্ড করুন</string>
+    <string name="voice_stop">রেকর্ডিং থামান</string>
+    <string name="voice_play">পরিচিতি শুনুন</string>
+    <string name="voice_stop_play">শোনা বন্ধ করুন</string>
+    <string name="voice_transcribing">আপনার পরিচিতি থেকে লেখা তৈরি হচ্ছে…</string>
+    <string name="voice_text">পরিচিতির লেখা</string>
+    <string name="voice_suggest">লেখা থেকে ফিল্টার নিন</string>
+    <string name="voice_retry">রেকর্ডিং থেকে আবার লেখা নিন</string>
+    <string name="voice_review">চাকরির ফিল্টার যাচাই করুন</string>
+    <string name="voice_save">সংরক্ষণ করে চাকরি খুঁজুন</string>
+    <string name="voice_permission">রেকর্ড করতে মাইক্রোফোন ব্যবহারের অনুমতি দিন অথবা নিচে পরিচিতি লিখুন।</string>
+    <string name="voice_audio_error">রেকর্ড করা বা শোনানো যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="voice_no_words">কোনো কথা শনাক্ত হয়নি। আবার রেকর্ড করুন অথবা নিচে লিখুন।</string>
+    <string name="voice_wage_error">১ থেকে ১,০০,০০,০০০ টাকা লিখুন অথবা খালি রাখুন।</string>
+    <string name="voice_working">অপেক্ষা করুন…</string>
+</resources>

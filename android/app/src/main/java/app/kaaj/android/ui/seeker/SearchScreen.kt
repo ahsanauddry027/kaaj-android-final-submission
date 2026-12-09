@@ -63,6 +63,7 @@ import app.kaaj.android.data.model.JobType
 import app.kaaj.android.data.model.SearchSort
 import app.kaaj.android.data.model.Shift
 import app.kaaj.android.data.model.Term
+import app.kaaj.android.data.model.VoiceProfile
 import app.kaaj.android.data.net.ApiException
 import app.kaaj.android.domain.Format
 import app.kaaj.android.domain.WholeNumber
@@ -185,6 +186,15 @@ class SearchViewModel(private val seeker: SeekerRepository, taxonomy: TaxonomyRe
         nearMe = false
         categories.clear()
         query = JobQuery(text = query.text)
+        submitQuery()
+    }
+
+    fun useVoice(profile: VoiceProfile) {
+        category = profile.occupation
+        categories.clear()
+        wageText = profile.monthlyMinimum?.toString().orEmpty()
+        nearMe = false
+        query = JobQuery(occupationId = category?.id, shift = profile.shift, monthlyWageMin = profile.monthlyMinimum)
         submitQuery()
     }
 

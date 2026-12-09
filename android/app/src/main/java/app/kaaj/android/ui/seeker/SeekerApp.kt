@@ -46,6 +46,9 @@ import app.kaaj.android.ui.nav.SavedRoute
 import app.kaaj.android.ui.nav.SearchRoute
 import app.kaaj.android.ui.nav.SeekerJobRoute
 import app.kaaj.android.ui.nav.SeekerProfileRoute
+import app.kaaj.android.ui.nav.VoiceProfileRoute
+import app.kaaj.android.ui.voice.VoiceProfileScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
 import app.kaaj.android.ui.chat.ChatScreen
 import app.kaaj.android.ui.nav.ChatRoute
 import app.kaaj.android.ui.nav.SettingsRoute
@@ -127,9 +130,20 @@ fun SeekerApp(me: Me, pending: PushTarget?, consume: () -> Unit) {
             composable<ApplicationUpdatesRoute> {
                 ApplicationUpdatesScreen(me.id, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
             }
+            composable<VoiceProfileRoute> { entry ->
+                val container = LocalAppContainer.current
+                val searchEntry = remember(entry) { nav.getBackStackEntry<SearchRoute>() }
+                val search: SearchViewModel = viewModel(viewModelStoreOwner = searchEntry) {
+                    SearchViewModel(container.seeker, container.taxonomy)
+                }
+                VoiceProfileScreen(onBack = { nav.popBackStack() }, onJobs = {
+                    search.useVoice(it)
+                    nav.popBackStack(SearchRoute, inclusive = false)
+                })
+            }
             composable<SeekerProfileRoute> {
                 SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) },
-                    onCertificates = { nav.navigate(CertificatesRoute) })
+                    onCertificates = { nav.navigate(CertificatesRoute) }, onVoice = { nav.navigate(VoiceProfileRoute) })
             }
             composable<CertificatesRoute> {
                 CertificatesScreen(reviewer = false, snackbar = snackbar, onBack = { nav.popBackStack() })

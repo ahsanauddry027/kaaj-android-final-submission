@@ -82,6 +82,12 @@ object Network {
         .writeTimeout(30, TimeUnit.SECONDS)
         // Order matters: the address is fixed first, so the CSRF cookie is read for the real server.
         .addInterceptor(ServerInterceptor(serverUrl))
+        .addInterceptor { chain ->
+            val request = chain.request()
+            val timed = if (request.url.encodedPath == "/api/v1/me/voice-profile/transcribe")
+                chain.withReadTimeout(100, TimeUnit.SECONDS) else chain
+            timed.proceed(request)
+        }
         .addInterceptor(LanguageInterceptor(language))
         .addInterceptor(CsrfInterceptor(cookies))
         .addInterceptor(SessionInterceptor(onSessionExpired))

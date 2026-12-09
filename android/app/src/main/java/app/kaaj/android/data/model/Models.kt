@@ -30,6 +30,13 @@ data class Term(
 )
 
 @Serializable
+data class VoiceProfile(val audioKey: String? = null, val transcript: String = "", val occupation: Term? = null,
+                        val shift: Shift? = null, val monthlyMinimum: Int? = null)
+
+@Serializable
+data class VoicePreferences(val transcript: String, val occupationId: String?, val shift: Shift?, val monthlyMinimum: Int?)
+
+@Serializable
 data class ChatMessage(val id: String, val senderId: String, val text: String, val sentAt: String)
 
 @Serializable

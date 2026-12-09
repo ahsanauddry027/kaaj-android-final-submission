@@ -20,13 +20,27 @@ Kaaj connects job seekers with local employers in Bangladesh. This project conta
 
 Install JDK 25 and use either Docker with Compose or PostgreSQL 18. For the Android build, install Android Studio with Android SDK Platform 37. The packaged debug APK runs on Android 8.0 (API 26) or newer.
 
-1. Open PowerShell in this folder. Run `Copy-Item .env.example .env`. Open `.env` and choose a database password and an admin password. For the Docker setup, keep `DB_USER=kaaj`, `DB_NAME=kaaj` and `DB_PORT=5435`.
+1. Open PowerShell in this folder. For a new setup, run `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. Open `.env` and choose a database password and an admin password. For the Docker setup, keep `DB_USER=kaaj`, `DB_NAME=kaaj` and `DB_PORT=5435`.
 2. Run `docker compose up -d` and wait for `docker compose exec db pg_isready -U kaaj` to report that PostgreSQL is accepting connections. For an existing PostgreSQL installation, create an empty database and set the host, port, user, password and database name in `.env`.
 3. From this folder, run `java -jar artifacts/kaaj-backend.jar --spring.profiles.active=dev`. Flyway creates the schema and loads demo users and jobs. A request to `http://localhost:1027/api/v1/auth/csrf` returns HTTP 204 when the API is ready.
 4. Open **android/** in Android Studio and run the app on an emulator, or install the packaged APK with `adb install -r artifacts/Kaaj-Android-debug.apk`. The emulator’s default server address is `http://10.0.2.2:1027`. For a USB-connected phone, run `adb -d reverse tcp:1027 tcp:1027` and set the server address on the sign-in screen to `http://127.0.0.1:1027`.
 5. Sign in as `rahim@demo.kaaj` (seeker) or `karim@demo.kaaj` (employer). Both development accounts use `Kaaj@12345`. The administrator signs in with the credentials configured in `.env`.
 
 On the Android 17 emulator, run `adb -e reverse tcp:1027 tcp:1027` and set the app’s server address to `http://127.0.0.1:1027`. This was the connection used for the certificate demo.
+
+### Voice profile
+
+1. On the Windows x64 PC that runs the backend, open PowerShell in the repository root and run the setup once. It verifies and installs the speech recognizer and two models in `data/voice-tools/` (about 643 MB of downloads). Other phones using the same backend only need the app and microphone permission.
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\configure-voice.ps1
+   ```
+
+2. As a seeker, open **Profile → Voice profile**, select the language you will speak and tap **Record introduction**. Allow microphone access. Try “I am a pickup driver. I want the day shift. My minimum monthly salary is twenty thousand taka.” Tap **Stop recording**, or let the 30 seconds finish.
+3. Review the transcript, occupation, shift and monthly minimum. Change the fields directly, or edit the words and tap **Suggest filters from text**. Tap **Save and find jobs**. The English example finds the seeded **Pickup driver** vacancy.
+4. Reopen **Profile → Voice profile** to play your saved introduction or record a replacement. The previous clip is replaced when you save. If you skip the microphone or the recognizer is unavailable, type your introduction or choose the filters manually.
+
+The Android app sends the recording to the Kaaj backend. Whisper runs locally there, and the server uses the existing occupation dictionary and search filters. Only the seeker can retrieve the saved clip. English and Bangla use separate speech models. [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [English transcription model](https://huggingface.co/ggerganov/whisper.cpp) · [Bangla transcription model](https://huggingface.co/SayedShaun/bengali-whisper-medium-ggml)
 
 ### Skill certificates
 
@@ -85,6 +99,8 @@ The application updates build passed 36 Android unit tests and 117 backend tests
 The Firebase build passed 37 Android unit tests and 122 backend tests. On an Android 17 Google Play emulator, the seeker granted permission and registered a real device token against PostgreSQL 18 in Docker (migration V243). An interview arrived through Firebase while Kaaj was in the background. A hiring decision arrived after Android had stopped the app process. Tapping each notification opened the matching application. Turning push off removed the registration from PostgreSQL. A second seeker received a shortlist for their own job and a rejection. Signing out cleared the outstanding rejection alert and unregistered that device.
 
 The basic chat build passed 38 Android unit tests and 123 backend tests. On the Android 17 emulator, Rahim sent a question from his application and Karim replied from his applicant list. Refreshing and reopening the thread showed the saved messages, including Bangla text. A second applicant for the same vacancy had an empty conversation. When the test database was restarted, the saved history survived and retrying the pending message added it once. The server tests also verified that unrelated accounts cannot read or send messages in the thread.
+
+The voice profile build passed 39 Android unit tests and 126 backend tests with Docker enabled. On Android 17, a recorded introduction produced **Driver**, **Day** and **৳20,000** and found the seeded pickup-driver vacancy. Reopening the profile played the stored audio. Saving a replacement with corrected Bangla text found the delivery-rider job. The previous clip then returned HTTP 404. The packaged backend also recognized the driver occupation in a Bangla recording. A natural Bangla sample produced a Bengali-script transcript with some word errors. The emulator accepted typed preferences after microphone permission was denied. [Voice demo](#voice-profile) · [Bangla speech test source](https://huggingface.co/datasets/google/fleurs)
 
 ## Final presentation
 

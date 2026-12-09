@@ -7,6 +7,7 @@ import app.kaaj.android.data.model.ApplicantDecision
 import app.kaaj.android.data.model.ApplyRequest
 import app.kaaj.android.data.model.ChatMessage
 import app.kaaj.android.data.model.CursorPage
+import app.kaaj.android.data.model.VoiceProfile
 import app.kaaj.android.data.model.SendChatMessage
 import app.kaaj.android.data.model.EmployerProfile
 import app.kaaj.android.data.model.EmployerProfileInput
@@ -50,6 +51,18 @@ import retrofit2.http.Url
  * Paths are relative to [Network.PLACEHOLDER_BASE].
  */
 interface KaajApi {
+
+    @GET("me/voice-profile")
+    suspend fun voiceProfile(): VoiceProfile
+
+    @Multipart @POST("me/voice-profile")
+    suspend fun saveVoice(@Part("preferences") preferences: RequestBody, @Part audio: MultipartBody.Part?): VoiceProfile
+
+    @Multipart @POST("me/voice-profile/transcribe")
+    suspend fun transcribe(@Part audio: MultipartBody.Part, @Part("language") language: RequestBody): VoiceProfile
+
+    @POST("me/voice-profile/suggestions")
+    suspend fun voiceSuggestions(@Body text: Map<String, String>): VoiceProfile
 
     @GET("applications/{id}/messages")
     suspend fun messages(@Path("id") application: String, @Query("cursor") cursor: String?,
@@ -240,7 +253,7 @@ interface KaajApi {
 
     @Streaming
     @GET("files/{key}")
-    suspend fun profilePhoto(@Path("key") key: String): ResponseBody
+    suspend fun fileContent(@Path("key") key: String): ResponseBody
 
     @POST("jobs/{id}/applications")
     suspend fun apply(
