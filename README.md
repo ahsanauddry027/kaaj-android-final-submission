@@ -99,6 +99,8 @@ Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo inc
 
 ### Firebase push notifications
 
+For a second Windows PC and one USB phone, follow pages 10–12 of the [setup guide](Doc/Guides/Kaaj-New-PC-USB-Setup.pdf). The example keeps the seeker on the phone and schedules a demo interview from PowerShell so you can verify receipt and tap the notification.
+
 1. Open the [Firebase console](https://console.firebase.google.com/). Create or select a project. Under **Project settings → General → Your apps**, add an Android app with package name `app.kaaj.android`. Download `google-services.json` into `android/app/` and sync Gradle in Android Studio. Building from source uses this file. The packaged APK already includes this submission’s Android Firebase configuration.
 2. In the same Firebase project, open **Project settings → Cloud Messaging** and check that **Firebase Cloud Messaging API (V1)** is enabled. Under **Project settings → Service accounts → Firebase Admin SDK**, choose **Generate new private key**. Save the downloaded JSON outside the repository, for example under `C:\Users\YOUR_NAME\kaaj-keys\firebase-admin.json`. This file belongs on the backend computer. [Firebase setup](https://firebase.google.com/docs/admin/setup)
 3. In the project root’s local `.env`, set the following two entries. Copy the **Project ID** from Firebase **Project settings → General**. Use forward slashes in the credential path and restart the backend after saving.
