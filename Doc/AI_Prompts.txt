@@ -223,7 +223,33 @@ Prompt 35 (recorded wording, this disclosure)
   project.
 
 ------------------------------------------------------------
-5. HOW THE WORK WAS CHECKED
+5. FINAL REVIEW AND DIAGRAMS (CLAUDE CODE)
+------------------------------------------------------------
+
+Prompt 36 (recorded wording)
+  read and analyze this entire repo? and tell me if it's submittable and
+  if you suggest any improvements, what are they?
+
+Prompt 37 (summary of the follow-up requests)
+  Fix the project documents and open a pull request, and leave the push
+  commands for me to run. Replace the em dashes in the documents,
+  including the Course line of the report. Check that main has
+  everything after each push. Fill in my name and today's date on the
+  declaration, and correct the documents that still said the signature
+  was pending.
+
+Prompt 38 (recorded wording)
+  Update all the diagrams for the work I have done till final
+  submission.
+
+Prompt 39 (recorded wording, this entry)
+  yes fix the report sentence and add the prompt entry
+
+  This accepted Claude Code's offer to correct the report's sentence
+  about the diagram folder and to add these requests to this record.
+
+------------------------------------------------------------
+6. HOW THE WORK WAS CHECKED
 ------------------------------------------------------------
 
 Automated checks on the profile-notification build (commit 5acef2a)
@@ -240,8 +266,16 @@ Phone and database checks
   it worked. Codex checked the profile star for both roles and verified
   that tapping Rahim's interview entry opened the matching application.
 
+Diagram checks (11 December 2026)
+  The ERD and schema diagram were redrawn from the Flyway migrations
+  through V247: 20 tables, 30 foreign keys and one view. The wireframe
+  shows the 29 final Android screens and the taps between them.
+  Claude Code checked that both draw.io files are valid XML with no
+  broken connections, and that every link in the README and project
+  records points to a file that exists.
+
 ------------------------------------------------------------
-6. ORIGINAL RECORDS AND SUPPORTING FILES
+7. ORIGINAL RECORDS AND SUPPORTING FILES
 ------------------------------------------------------------
 
 Paths below are relative to the project's Doc folder.
@@ -258,6 +292,9 @@ source-documents/
   Original proposal, functional requirements and module build prompts.
 Guides/Kaaj-New-PC-Codex-Prompt.txt and Guides/Kaaj-New-PC-USB-Setup.pdf
   Reusable setup prompt and the one-phone Firebase walkthrough.
+diagrams/ and history/milestone-1-diagrams/
+  The final wireframe, ERD and schema diagram, and the Milestone 1
+  versions they replaced.
 AI_Declaration.txt
   Companion disclosure of tools, contributions and student verification.
 
