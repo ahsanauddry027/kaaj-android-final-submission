@@ -62,7 +62,8 @@ because I was new to Spring Boot, plus a Postman collection and the assignment d
 > Generate the Wireframe diagram in this manner as well.
 
 (after asking for the database ERD as an editable draw.io file in the style of a sample diagram).
-Outputs: `Kaaj_The_Job_Database_ERD.*`, `Kaaj_The_Job_Android_Wireframe.*` and their generator scripts.
+Outputs: `Kaaj_The_Job_Database_ERD.*`, `Kaaj_The_Job_Android_Wireframe.*` and their generator scripts. These Milestone 1 files are now in
+`Doc/history/milestone-1-diagrams/`; `Doc/diagrams/` holds the final versions.
 That chat also produced the Milestone 1 AI declaration.
 
 ## 5. This build: backend, web app and the Kotlin Android app (Milestone 2 and Final)
