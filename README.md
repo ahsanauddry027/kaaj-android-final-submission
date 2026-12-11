@@ -2,7 +2,7 @@
 
 Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
 
-All ten planned Android features are implemented and merged into GitHub’s `main`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The profile-notification build passed 130 backend tests and 41 Android unit tests. The CSE489 report covers the implementation through database migration V247. The standalone schema diagram, fresh real-inbox and Google sign-in checks and student signature remain on the submission checklist. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
+All ten planned Android features are implemented and merged into GitHub’s `main`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The profile-notification build passed 130 backend tests and 41 Android unit tests. The CSE489 report covers the implementation through database migration V247. The AI declaration is signed. The standalone schema diagram and fresh real-inbox and Google sign-in checks remain on the submission checklist. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
 
 ## Submission files
 
@@ -155,6 +155,6 @@ The account deletion build passed 129 backend tests with Docker and 40 Android u
 | 5:15–7:15 | Follow a request from a Compose screen through Retrofit to a Spring controller and a PostgreSQL table. Show the wireframe and schema. |
 | 7:15–9:00 | Explain image resizing, retry-safe apply and the cursor paging test. Close with the next feature you would build. |
 
-The [editable CSE489 report](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.docx) and [submission PDF](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.pdf) cover the Android features, backend services and verification results. Review and sign the [AI declaration](Doc/AI_Declaration.txt) and include any additional prompts in the prompt record.
+The [editable CSE489 report](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.docx) and [submission PDF](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.pdf) cover the Android features, backend services and verification results. The signed [AI declaration](Doc/AI_Declaration.txt) and the [prompt record](Doc/AI_Prompts.md) describe how AI was used.
 
 The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. The course requires a public GitHub repository or access for `rahman9909`, the final video, and the reviewed AI declaration.
