@@ -358,7 +358,11 @@ data class ApplicationUpdate(
     val titleBn: String = "",
     val titleEn: String = "",
     val employerName: String? = null,
+    val applicantName: String? = null,
 )
+
+@Serializable
+data class SeenNotifications(val ids: List<String>)
 
 /** One step of an application's history. */
 @Serializable

@@ -36,6 +36,8 @@ import app.kaaj.android.ui.applicants.ApplicantsScreen
 import app.kaaj.android.ui.jobs.JobDetailScreen
 import app.kaaj.android.ui.jobs.JobFormScreen
 import app.kaaj.android.ui.jobs.MyJobsScreen
+import app.kaaj.android.ui.common.ApplicationNotificationsScreen
+import app.kaaj.android.ui.nav.ApplicationUpdatesRoute
 import app.kaaj.android.ui.nav.ApplicantRoute
 import app.kaaj.android.ui.nav.ApplicantsRoute
 import app.kaaj.android.ui.nav.DashboardRoute
@@ -171,7 +173,12 @@ fun EmployerApp(me: Me) {
                 )
             }
             composable<ProfileRoute> {
-                ProfileScreen(snackbar = snackbar, onSettings = { nav.navigate(SettingsRoute) })
+                ProfileScreen(snackbar = snackbar, onNotifications = { nav.navigate(ApplicationUpdatesRoute) },
+                    onSettings = { nav.navigate(SettingsRoute) })
+            }
+            composable<ApplicationUpdatesRoute> {
+                ApplicationNotificationsScreen(seekerId = null, onBack = { nav.popBackStack() },
+                    onOpen = { nav.navigate(ApplicantRoute(it)) })
             }
             composable<SettingsRoute> {
                 SettingsScreen(me = me, onBack = { nav.popBackStack() })

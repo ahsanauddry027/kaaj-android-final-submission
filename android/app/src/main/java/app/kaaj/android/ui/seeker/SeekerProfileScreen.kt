@@ -62,6 +62,7 @@ import app.kaaj.android.domain.SeekerForm
 import app.kaaj.android.ui.common.ChoiceChips
 import app.kaaj.android.ui.common.ErrorState
 import app.kaaj.android.ui.common.FormField
+import app.kaaj.android.ui.common.ProfileNotificationButton
 import app.kaaj.android.ui.common.KaajTopBar
 import app.kaaj.android.ui.common.KaajViewModel
 import app.kaaj.android.ui.common.LoadingBox
@@ -222,7 +223,7 @@ class SeekerProfileViewModel(private val seeker: SeekerRepository, taxonomy: Tax
 }
 
 @Composable
-fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit, onCertificates: () -> Unit, onVoice: () -> Unit) {
+fun SeekerProfileScreen(snackbar: SnackbarHostState, onNotifications: () -> Unit, onSettings: () -> Unit, onCertificates: () -> Unit, onVoice: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: SeekerProfileViewModel = viewModel { SeekerProfileViewModel(container.seeker, container.taxonomy) }
     MessageEffect(vm.messages, snackbar)
@@ -234,6 +235,7 @@ fun SeekerProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit, onC
     Scaffold(
         topBar = {
             KaajTopBar(title = stringResource(R.string.seeker_profile_title), actions = {
+                ProfileNotificationButton(onNotifications)
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.nav_settings)) }
             })
         },

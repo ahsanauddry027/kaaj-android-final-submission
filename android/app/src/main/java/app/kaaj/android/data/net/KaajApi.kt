@@ -21,6 +21,7 @@ import app.kaaj.android.data.model.GoogleChallenge
 import app.kaaj.android.data.model.GoogleTokenRequest
 import app.kaaj.android.data.model.LoginRequest
 import app.kaaj.android.data.model.Me
+import app.kaaj.android.data.model.SeenNotifications
 import app.kaaj.android.data.model.ApplicationUpdate
 import app.kaaj.android.data.model.MyApplication
 import app.kaaj.android.data.model.PushRegistration
@@ -275,6 +276,15 @@ interface KaajApi {
 
     @DELETE("me/push-devices/{id}")
     suspend fun removePush(@Path("id") id: String)
+
+    @GET("notifications")
+    suspend fun notifications(@Query("cursor") cursor: String?, @Query("size") size: Int): CursorPage<ApplicationUpdate>
+
+    @GET("notifications/unread")
+    suspend fun hasUnreadNotifications(): Boolean
+
+    @POST("notifications/seen")
+    suspend fun seenNotifications(@Body body: SeenNotifications)
 
     @GET("me/application-updates")
     suspend fun applicationUpdates(@Query("cursor") cursor: String?, @Query("size") size: Int): CursorPage<ApplicationUpdate>

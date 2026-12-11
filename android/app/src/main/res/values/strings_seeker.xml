@@ -140,4 +140,8 @@
     <string name="gap_experience_short">Only %1$s years (asked %2$s)</string>
     <string name="gap_documents_missing">Licence not on profile</string>
     <string name="gap_far_from_home">%1$s km from home, beyond their travel distance</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_unread">Notifications, unread updates</string>
+    <string name="notifications_no_applications">No new applications yet.</string>
+    <string name="notifications_applied">%1$s applied for this job.</string>
 </resources>
