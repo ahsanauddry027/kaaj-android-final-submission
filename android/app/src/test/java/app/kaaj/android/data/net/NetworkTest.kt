@@ -10,6 +10,7 @@ import app.kaaj.android.data.model.CertificateStatus
 import app.kaaj.android.data.model.Decision
 import app.kaaj.android.data.EmployerRepository
 import app.kaaj.android.data.JobRepository
+import app.kaaj.android.data.NotificationRepository
 import app.kaaj.android.data.model.JobStatus
 import app.kaaj.android.data.model.Role
 import app.kaaj.android.data.model.RegisterRequest
@@ -100,6 +101,29 @@ class NetworkTest {
         assertEquals("কখন?", Json.parseToJsonElement(post.body.readUtf8()).jsonObject["text"]?.jsonPrimitive?.content)
         assertEquals(sent, chat.messages("a1", "older+page=", 30).items.single())
         assertEquals("older+page=", server.takeRequest().requestUrl?.queryParameter("cursor"))
+    }
+
+    @Test
+    fun `profile bell reads unread state and acknowledges the displayed event ids`() = runTest {
+        val repo = NotificationRepository(api)
+        val event = """{"id":"notice1","applicationId":"application1","status":"APPLIED","at":"2026-12-11T10:00:00Z",
+            "titleEn":"Driver","applicantName":"Test Seeker"}"""
+        server.enqueue(json("true"))
+        server.enqueue(json("""{"items":[$event]}"""))
+        server.enqueue(MockResponse().setResponseCode(204))
+        server.enqueue(MockResponse().setResponseCode(204))
+        assertTrue(repo.hasUnread())
+        assertEquals("/api/v1/notifications/unread", server.takeRequest().path)
+        val entry = repo.page(null, 20).items.single()
+        assertEquals("/api/v1/notifications", server.takeRequest().requestUrl?.encodedPath)
+        assertEquals("Test Seeker", entry.applicantName)
+        assertEquals("application1", entry.applicationId)
+        repo.seen(listOf(entry.id))
+        assertEquals("/api/v1/auth/csrf", server.takeRequest().path)
+        val ack = server.takeRequest()
+        assertEquals("/api/v1/notifications/seen", ack.path)
+        assertEquals("POST", ack.method)
+        assertEquals("""{"ids":["notice1"]}""", ack.body.readUtf8())
     }
 
     @Test

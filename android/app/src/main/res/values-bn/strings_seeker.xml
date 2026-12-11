@@ -140,4 +140,8 @@
     <string name="gap_experience_short">মাত্র %1$s বছর (চাওয়া %2$s)</string>
     <string name="gap_documents_missing">প্রোফাইলে লাইসেন্স নেই</string>
     <string name="gap_far_from_home">বাড়ি থেকে %1$s কিমি, যাতায়াতের সীমার বাইরে</string>
+    <string name="notifications_title">বিজ্ঞপ্তি</string>
+    <string name="notifications_unread">বিজ্ঞপ্তি, অপঠিত আপডেট আছে</string>
+    <string name="notifications_no_applications">এখনও কোনো নতুন আবেদন নেই।</string>
+    <string name="notifications_applied">%1$s এই চাকরির জন্য আবেদন করেছেন।</string>
 </resources>

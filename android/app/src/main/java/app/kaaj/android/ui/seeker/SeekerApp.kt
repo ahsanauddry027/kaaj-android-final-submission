@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.launch
 import app.kaaj.android.push.PushTarget
+import app.kaaj.android.ui.common.ApplicationNotificationsScreen
 import app.kaaj.android.ui.common.LocalAppContainer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -128,7 +129,7 @@ fun SeekerApp(me: Me, pending: PushTarget?, consume: () -> Unit) {
                     onUpdates = { nav.navigate(ApplicationUpdatesRoute) })
             }
             composable<ApplicationUpdatesRoute> {
-                ApplicationUpdatesScreen(me.id, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
+                ApplicationNotificationsScreen(me.id, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(ApplicationRoute(it)) })
             }
             composable<VoiceProfileRoute> { entry ->
                 val container = LocalAppContainer.current
@@ -142,7 +143,8 @@ fun SeekerApp(me: Me, pending: PushTarget?, consume: () -> Unit) {
                 })
             }
             composable<SeekerProfileRoute> {
-                SeekerProfileScreen(snackbar, onSettings = { nav.navigate(SettingsRoute) },
+                SeekerProfileScreen(snackbar, onNotifications = { nav.navigate(ApplicationUpdatesRoute) },
+                    onSettings = { nav.navigate(SettingsRoute) },
                     onCertificates = { nav.navigate(CertificatesRoute) }, onVoice = { nav.navigate(VoiceProfileRoute) })
             }
             composable<CertificatesRoute> {

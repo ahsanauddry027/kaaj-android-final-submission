@@ -4,14 +4,11 @@ import app.kaaj.job.JobDirectory;
 import app.kaaj.job.JobSummary;
 import app.kaaj.seeker.CertifiedSkills;
 import app.kaaj.seeker.SeekerSummary;
-import app.kaaj.shared.Cursor;
-import app.kaaj.shared.CursorPage;
 import app.kaaj.shared.Taxonomy;
 import app.kaaj.shared.Term;
 import app.kaaj.shared.WagePeriod;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -20,10 +17,6 @@ import org.springframework.stereotype.Component;
 /** The JSON shapes of the application API, for both sides. */
 @Component
 class ApplicationViews {
-
-    record Update(UUID id, UUID applicationId, ApplicationStatus status, Instant at,
-                  String titleBn, String titleEn, String employerName) {
-    }
 
     /** The post, as the job seeker's "My applications" shows it. */
     record JobBrief(UUID id, String titleBn, String titleEn, String employerName, boolean employerVerified,
@@ -64,25 +57,6 @@ class ApplicationViews {
         this.taxonomy = taxonomy;
         this.jobs = jobs;
         this.events = events;
-    }
-
-    CursorPage<Update> updates(UUID seekerId, String cursor, int size) {
-        int pageSize = Math.clamp(size, 1, 50);
-        var decisions = events.decisions(seekerId, cursor == null ? null : Cursor.decode(cursor), pageSize + 1);
-        String next = null;
-        if (decisions.size() > pageSize) {
-            decisions = decisions.subList(0, pageSize);
-            var last = decisions.getLast();
-            next = new Cursor(last.at(), last.id()).encode();
-        }
-        Map<UUID, JobSummary> posts = jobs.findAllById(decisions.stream()
-                .map(ApplicationEvents.Decision::jobId).distinct().toList());
-        var items = decisions.stream().map(event -> {
-            JobSummary job = posts.get(event.jobId());
-            return new Update(event.id(), event.applicationId(), event.status(), event.at(),
-                    job.titleBn(), job.titleEn(), job.employerName());
-        }).toList();
-        return new CursorPage<>(items, next);
     }
 
     MyApplicationView mine(Application application, JobSummary job, boolean withTimeline, Instant now) {

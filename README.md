@@ -95,6 +95,8 @@ Sign in as `rahim@demo.kaaj` and open **Find jobs → Jobs for you**. The demo p
 
 ### Application updates
 
+Both profile pages have a notification bell. A red star appears when there are unread updates. The employer’s **My business** bell shows who applied to their vacancies. The seeker’s **Profile** bell opens the same decision history as **Applications → Updates**. Tap an entry to open the applicant or application. Viewing entries marks them read for that account across devices. The bell refreshes when you return to the profile and every ten seconds while it is open. Android push permission is optional for these in-app updates.
+
 Sign in as `rahim@demo.kaaj` and open **Applications → Updates**. The demo includes a shortlist decision for **Pickup driver**. As `karim@demo.kaaj`, schedule an interview for Rahim. Back in Rahim’s Updates screen, tap **Refresh** and open the interview entry to see its time and place. Each seeker sees decisions on their own applications.
 
 ### Firebase push notifications

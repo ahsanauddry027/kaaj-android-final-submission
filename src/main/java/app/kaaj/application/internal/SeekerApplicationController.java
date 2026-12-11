@@ -7,7 +7,6 @@ import app.kaaj.job.JobDirectory;
 import app.kaaj.job.JobSummary;
 import app.kaaj.seeker.SeekerDirectory;
 import app.kaaj.seeker.SeekerSummary;
-import app.kaaj.shared.CursorPage;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import java.time.Clock;
@@ -70,12 +69,6 @@ class SeekerApplicationController {
         Map<UUID, JobSummary> posts = jobs.findAllById(mine.stream().map(Application::getJobId).distinct().toList());
         Instant now = clock.instant();
         return mine.stream().map(application -> views.mine(application, posts.get(application.getJobId()), false, now)).toList();
-    }
-
-    @GetMapping("/api/v1/me/application-updates")
-    CursorPage<ApplicationViews.Update> updates(@RequestParam(required = false) String cursor,
-                                               @RequestParam(defaultValue = "20") int size) {
-        return views.updates(currentUser.id(), cursor, size);
     }
 
     @GetMapping("/api/v1/me/applications/{id}")

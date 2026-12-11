@@ -306,6 +306,68 @@ class SeekerFlowTests extends EmailRegistrationFixture {
     }
 
     @Test
+    void profileNotificationsBelongToTheRecipientAndOnlyVisibleEventsAreAcknowledged() throws Exception {
+        var employer = verifiedEmployer();
+        var otherEmployer = verifiedEmployer();
+        var seeker = signUp("notify-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        var otherSeeker = signUp("notify-other-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");
+        setOccupations(seeker, occupationId());
+        String job = publishedJob(employer, "Notification driver");
+        String inbox = "/api/v1/notifications";
+        String apply = "/api/v1/jobs/" + job + "/applications";
+        String key = UUID.randomUUID().toString();
+        String applied = mvc.perform(post(apply).session(seeker).with(csrf()).header("Idempotency-Key", key))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = JsonPath.read(applied, "$.id");
+        mvc.perform(post(apply).session(seeker).with(csrf()).header("Idempotency-Key", key))
+                .andExpect(status().isCreated());
+        String feed = mvc.perform(get(inbox).session(employer)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].applicationId").value(id))
+                .andExpect(jsonPath("$.items[0].status").value("APPLIED"))
+                .andExpect(jsonPath("$.items[0].applicantName").isString())
+                .andReturn().getResponse().getContentAsString();
+        String event = JsonPath.read(feed, "$.items[0].id");
+        mvc.perform(get(inbox).session(otherEmployer)).andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(get(inbox + "/unread").session(seeker)).andExpect(jsonPath("$").value(false));
+        acknowledgeNotification(otherEmployer, event);
+        mvc.perform(get(inbox + "/unread").session(employer)).andExpect(jsonPath("$").value(true));
+        acknowledgeNotification(employer, event);
+        mvc.perform(get(inbox + "/unread").session(employer)).andExpect(jsonPath("$").value(false));
+
+        String decision = "/api/v1/employer/applications/" + id + "/status";
+        mvc.perform(post(decision).session(employer).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"SHORTLISTED\"}")).andExpect(status().isOk());
+        String first = mvc.perform(get(inbox).session(seeker)).andExpect(jsonPath("$.items[0].status").value("SHORTLISTED"))
+                .andReturn().getResponse().getContentAsString();
+        mvc.perform(post(decision).session(employer).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(JsonMapper.builder().build().writeValueAsString(Map.of("status", "INTERVIEW",
+                        "interviewAt", java.time.Instant.now().plusSeconds(86400).toString(), "interviewPlace", "Office"))))
+                .andExpect(status().isOk());
+        acknowledgeNotification(seeker, JsonPath.read(first, "$.items[0].id"));
+        mvc.perform(get(inbox + "/unread").session(seeker)).andExpect(jsonPath("$").value(true));
+        mvc.perform(get(inbox + "/unread").session(otherSeeker)).andExpect(jsonPath("$").value(false));
+        String latest = mvc.perform(get(inbox).session(seeker).param("size", "1"))
+                .andExpect(jsonPath("$.items[0].status").value("INTERVIEW"))
+                .andReturn().getResponse().getContentAsString();
+        acknowledgeNotification(seeker, JsonPath.read(latest, "$.items[0].id"));
+        mvc.perform(get(inbox + "/unread").session(seeker)).andExpect(jsonPath("$").value(false));
+
+        mvc.perform(post("/api/v1/me/applications/" + id + "/withdraw").session(seeker).with(csrf()))
+                .andExpect(status().isOk());
+        mvc.perform(get(inbox).session(employer)).andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(post(apply).session(seeker).with(csrf()).header("Idempotency-Key", UUID.randomUUID()))
+                .andExpect(status().isCreated());
+        mvc.perform(get(inbox + "/unread").session(employer)).andExpect(jsonPath("$").value(true));
+        mvc.perform(get(inbox).session(employer)).andExpect(jsonPath("$.items.length()").value(1));
+    }
+
+    private void acknowledgeNotification(MockHttpSession session, String event) throws Exception {
+        mvc.perform(post("/api/v1/notifications/seen").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"ids\":[\"" + event + "\"]}")).andExpect(status().isNoContent());
+    }
+
+    @Test
     void updatesFollowEmployerDecisionsAndStayPrivateAcrossPages() throws Exception {
         var employer = verifiedEmployer();
         var seeker = signUp("updates-" + UUID.randomUUID() + "@test.kaaj", "SEEKER");

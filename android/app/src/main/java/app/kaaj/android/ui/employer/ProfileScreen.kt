@@ -57,6 +57,7 @@ import app.kaaj.android.ui.common.DocumentPicker
 import app.kaaj.android.ui.common.ErrorState
 import app.kaaj.android.ui.common.FormField
 import app.kaaj.android.ui.common.InfoRow
+import app.kaaj.android.ui.common.ProfileNotificationButton
 import app.kaaj.android.ui.common.KaajTopBar
 import app.kaaj.android.ui.common.KaajViewModel
 import app.kaaj.android.ui.common.LoadingBox
@@ -185,7 +186,7 @@ class ProfileViewModel(private val employer: EmployerRepository) : KaajViewModel
 }
 
 @Composable
-fun ProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit) {
+fun ProfileScreen(snackbar: SnackbarHostState, onNotifications: () -> Unit, onSettings: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: ProfileViewModel = viewModel { ProfileViewModel(container.employer) }
     val scope = rememberCoroutineScope()
@@ -195,6 +196,7 @@ fun ProfileScreen(snackbar: SnackbarHostState, onSettings: () -> Unit) {
     Scaffold(
         topBar = {
             KaajTopBar(title = stringResource(R.string.nav_business), actions = {
+                ProfileNotificationButton(onNotifications)
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.nav_settings)) }
             })
         },

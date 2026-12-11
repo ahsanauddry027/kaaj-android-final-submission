@@ -40,6 +40,7 @@ class SecurityConfig {
                 .csrf(csrf -> csrf.spa())
                 .securityContext(context -> context.securityContextRepository(contextRepository))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/v1/notifications", "/api/v1/notifications/**").hasAnyRole("SEEKER", "EMPLOYER")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/employer/**").hasRole("EMPLOYER")
                         .requestMatchers("/api/v1/me", "/api/v1/files/**").authenticated()
