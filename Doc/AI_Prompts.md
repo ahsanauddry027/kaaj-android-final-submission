@@ -1,5 +1,7 @@
 # AI prompts used for Kaaj – The Job
 
+The [full-project prompt record in plain text](AI_Prompts.txt) follows the project from the proposal through the physical-phone tests, profile notification badges and final presentation preparation.
+
 The earlier Claude record below lists project prompts from Ahsan Habib (22201027) with links to the
 full conversation. The links open in my Claude account (claude.ai); I can show any of them in the viva.
 

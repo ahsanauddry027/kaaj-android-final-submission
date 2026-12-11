@@ -1,0 +1,264 @@
+============================================================
+              AI PROMPTS FOR THE FINAL PROJECT
+============================================================
+
+Name:       Ahsan Habib
+Student ID: 22201027
+Assignment: Kotlin final project, Kaaj – The Job (Android app and backend)
+Prepared:   11 December 2026
+
+Tools:      Claude and Claude Code (Anthropic)
+            ChatGPT / Codex (OpenAI)
+
+This record follows the project from the proposal to the phone demo.
+“Recorded wording” preserves a request or an excerpt, including spelling.
+“Summary” means I have restated the request. The source list at the end
+points to longer conversations, original prompts and supporting documents.
+
+------------------------------------------------------------
+1. IDEA, DESIGN AND MILESTONE 1 — CLAUDE
+------------------------------------------------------------
+
+Prompt 1 (recorded wording)
+  I like the KajKhoj Idea, name it as Kaaj-The Job, And create a draft like
+  FloodLens, And Do not do it only for the blue colars, they might get the
+  priority, but design it for people in general with spring Boot and Kotlin
+  implementations. with database and AI integration.
+
+Prompt 2 (summary of the design requests)
+  Help me write the proposal, functional requirements and module build
+  prompts. Design the employer verification and job-posting screens.
+  Show how my employer features would work in a Spring Boot REST API
+  and give me a Postman collection so I can test them.
+
+Prompt 3 (recorded wording, after the database diagram request)
+  Generate the Wireframe diagram in this manner as well.
+
+------------------------------------------------------------
+2. SHARED BACKEND, ANDROID BUILD AND MILESTONE 2 — CLAUDE / CLAUDE CODE
+------------------------------------------------------------
+
+Prompt 4 (Milestone 2 prompt 1, recorded wording)
+  Check the projects/studentApi folder on Desktop, I have already done
+  spring Boot setup there, I want to host my Web and mobile app version
+  with this same backend. So guide me step by step about how can I build
+  this backend inside docker composer & PostgreSQL. Also Delete all the
+  unnecessary files, and implement the entire project there.
+
+Prompt 5 (Milestone 2 prompt 2, recorded wording)
+  Make sure to create a detailed guide of step by step process about,
+  how Can i use the same spring Backend for both the WebApp and the
+  Mobile version. What are or might be the exceptions for the WebApp
+  and Mobile App in backend, What problems I might face and How to
+  resolve them. And write the github code for pushing each of the
+  milestone step by step in github.
+
+Prompt 6 (Milestone 2 prompt 3, recorded wording)
+  Okay so write a pdf that contains the instruction of step by step
+  procedure to run the backend and both for the mobile App and The
+  WebApp.
+
+Prompt 7 (Milestone 2 prompt 4, recorded wording)
+  Mention only the backend testing that is left? So I can start on my
+  Android App.
+
+Prompt 8 (Milestone 2 prompt 5, recorded wording)
+  Read this pdf and explain me the the architecture and core concepts
+  for project milestone 2. I want you to generate a pdf, include code
+  snippets and proper diagram with explanation to understand the archi-
+  tecture easily. As I am new to this framework, can you please guide me
+  with each step with detailed explanation. Also create a documentation
+  so that I can learn later on by myself.
+
+Prompt 9 (Milestone 2 prompt 6, recorded wording)
+  I have implimented the system architecture. Also I have connected the
+  backend with frontend app through docker. Can you test this app for Applying
+  kind of potentional bugs/ errors. Create a markdown file when you
+  complete the testing with results and let me know. After that I will
+  Start my manual testing.
+
+Prompt 10 (Milestone 2 prompt 7, recorded wording)
+  I am currently testing the App manually, but can you please tell me why the
+  backend is delaying it's response. I have conncted by phone through a USB
+  Cable with Laptop, on android studio emulator. It's taking much time for
+  making a response. I am using Spring Boot and Docker with PostgreSQL as
+  backend. How can I fix this response delay?
+
+Prompt 11 (Milestone 2 prompt 8, recorded wording)
+  Okay so my manual testing is completed, but the delay issue is not yet resolved,
+  But it's working. Everything seems to be working pretty fine. Now I haven't uploaded
+  it in github still, can you guide me step by step about how can I upload it to github
+  for project milestone 2. I want to do it by myself. Write the github codes with proper
+  instruction and explanation. Also I have connected it to backend, and I am using postgreSQL
+  inside docker, so help me document and organize eveything.
+
+------------------------------------------------------------
+3. FINAL ANDROID FEATURES AND SUBMISSION FOLDER — OPENAI CODEX
+------------------------------------------------------------
+
+Prompt 12 (recorded wording, from the ten-feature audit)
+  Only for the android version: among these what is already implemented
+  and what is left to do?
+
+  The list covered seeker and voice profiles, skill certificates, job
+  posts, job search, Jobs for you, one-click apply and tracking, ranked
+  applicants, chat and notifications.
+
+Prompt 13 (recorded wording)
+  What are the most hard ones? Can you give some easier alternatives?
+  like a easier version of them, so the feature is still there and I do
+  not lose marks?
+
+Prompt 14 (summary)
+  Start with one-click apply and tracking, and add a withdrawal button.
+  Review what remains after that change.
+
+Prompt 15 (recorded wording)
+  Okay complete the Job Seeker profile and job search. and then update me.
+
+Prompt 16 (summary of the submission and report requests)
+  Assemble a separate Desktop folder with the Android frontend, its
+  backend and the submission documents. Use the supplied course report
+  template and include the wireframe, schema and AI-use records.
+
+Prompt 17 (recorded wording)
+  Can you check every features that I currently implemented are working?
+  Test the backend connection with DOcker and PostGREsQL as well.
+
+Prompt 18 (recorded wording)
+  So completed the test and the feature Skill certification, I will push
+  it myself, create a new branch. Git is important in this assignment,
+  so I have to make the best use of GIT here. For every new feature a
+  new branch, then merging into the main.
+
+Prompt 19 (recorded wording)
+  Complete the `feature/jobs-for-you`  , I want to push it in the same
+  way, left the push out for me, with the command
+
+Prompt 20 (recorded wording)
+  Finish the in-app Updates list first; leave Firebase for a separate branch.
+
+Prompt 21 (recorded wording)
+  Complete the **Firebase push notifications** then.
+
+Prompt 22 (recorded wording)
+  Can you create a basic chatting feature? nothing too fancy, just a
+  easier version of the feature. Just to complete the project you know.
+  Basic is okay.
+
+Prompt 23 (two recorded requests)
+  I want the voice profile to filter jobs, is it possible? on medium
+  diffculty?
+
+  Okay do it, But do not make it so complex, keep it as simple and
+  easily explainable as possible
+
+Prompt 24 (summary of the demo-data requests)
+  Update the project context and Markdown files. Create a program to
+  load varied Bangla and English sample vacancies, and expand the
+  dataset to at least 20 vacancies.
+
+Prompt 25 (recorded wording)
+  Make a feature that Admin can delete Any Employer or Employee, but
+  Giving a Reason is a Must here. And the person who is deleted, every
+  post of theirs, every application of theirs, will be deleted.
+
+------------------------------------------------------------
+4. WINDOWS SETUP, USB PHONE AND FINAL CHANGES — OPENAI CODEX
+------------------------------------------------------------
+
+Prompt 26 (summary of the eight-part Windows setup request)
+  Clone Kaaj onto my Desktop and preserve my files, database and Git
+  history. Check JDK 25, Android Studio, SDK 37, ADB, Docker and the
+  Firebase configuration. Start PostgreSQL and the packaged Spring
+  Boot backend, verify the API and load the bilingual demo data.
+  Run the debug app on my physical phone over USB and keep it running.
+  Ask me to handle phone permissions and private files when needed.
+
+  Prove the phone can read and write. Open the jobs endpoint in the
+  phone browser, send a unique application message as Rahim and find it
+  in PostgreSQL and in Karim's separate employer session. Then schedule
+  a fresh interview while Kaaj is in the background. Have me check the
+  Android notification shade and tap the alert. Leave commits and
+  pushes to me.
+
+Prompt 27 (recorded wording)
+  What are the features in this App currently and is firebase running
+  with the phone connecting with a ubs?
+
+Prompt 28 (recorded wording)
+  So the app is complete and ready for submission?
+
+Prompt 29 (recorded wording)
+  what are the main feature that i must display on the video record
+
+Prompt 30 (recorded wording)
+  Where is the voice recording settings?
+
+Prompt 31 (recorded wording)
+  It Shows "Transcription is Unavailable. You can type your introduction
+  and select your filters" can you fix it?
+
+Prompt 32 (recorded wording)
+  Okay now again give me the timeline for featuring my features in the
+  video.
+
+Prompt 33 (two recorded requests)
+  Can you write me an entire script, that I can follow through out the
+  video presentation, make sure the most important features are not
+  missed.
+
+  Just write What I have to say, do not include anything else in there.
+
+Prompt 34 (recorded wording)
+  In the my profile page of job seeker, and Employer, there should be an
+  Notification icon, on which a red star mark sign will apper, when ever
+  there is a new notificiation, for example for the employer: whenever
+  someone Applies for one of this job, and for job seeker when ever he
+  is shorte listed and called for an interview. Create a new branch for
+  this, and keep the pushing command for me. Complete this feature.
+
+Prompt 35 (recorded wording, this disclosure)
+  Write the AI declaration and Ai prompt like this one. for the entire
+  project.
+
+------------------------------------------------------------
+5. HOW THE WORK WAS CHECKED
+------------------------------------------------------------
+
+Automated checks on the profile-notification build (commit 5acef2a)
+  Backend: .\mvnw.cmd test from the project root, with Docker running.
+           130 tests passed.
+  Android: .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+           from android/. The debug build succeeded and 41 tests passed.
+
+Phone and database checks
+  I saw the jobs response in the phone browser over USB. A message sent
+  on Rahim's application was found in PostgreSQL and Karim's session.
+  I saw the Firebase interview alert with Kaaj in the background and
+  tapped it. I also tried voice transcription again and confirmed that
+  it worked. Codex checked the profile star for both roles and verified
+  that tapping Rahim's interview entry opened the matching application.
+
+------------------------------------------------------------
+6. ORIGINAL RECORDS AND SUPPORTING FILES
+------------------------------------------------------------
+
+Paths below are relative to the project's Doc folder.
+
+AI_Prompts.md
+  Earlier Claude history, chat references, web/backend context and
+  Milestone 2 implementation notes.
+history/Milestone_2_prompts.txt and history/Milestone_2_declaration.txt
+  The original eight-prompt record and its accompanying declaration.
+Final_Prompts.md
+  The final Android feature audit, scope decisions and follow-up
+  requests through admin account deletion.
+source-documents/
+  Original proposal, functional requirements and module build prompts.
+Guides/Kaaj-New-PC-Codex-Prompt.txt and Guides/Kaaj-New-PC-USB-Setup.pdf
+  Reusable setup prompt and the one-phone Firebase walkthrough.
+AI_Declaration.txt
+  Companion disclosure of tools, contributions and student verification.
+
+============================================================

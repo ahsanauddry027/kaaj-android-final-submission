@@ -2,7 +2,7 @@
 
 Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
 
-All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The packaged build passed 129 backend tests and 40 Android tests. The real-inbox and fresh Google sign-in checks, final report and schema revisions, signed AI declaration and presentation are still open. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
+All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The profile-notification build passed 130 backend tests and 41 Android unit tests. The CSE489 report covers the implementation through database migration V247. The standalone schema diagram, fresh real-inbox and Google sign-in checks and student signature remain on the submission checklist. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
 
 ## Submission files
 
@@ -11,11 +11,11 @@ All ten planned Android features are implemented and merged into GitHub’s `mai
 | Android Studio project | [android/](android/) |
 | Backend and database | [Java source](src/main/java/app/kaaj/), [Flyway migrations](src/main/resources/db/migration/), [Maven build](pom.xml) |
 | Installable demo and runnable server | [Android debug APK](artifacts/Kaaj-Android-debug.apk), [backend JAR](artifacts/kaaj-backend.jar) |
-| Project report | [PDF](Doc/22201027_Ahsan_Habib_Kaaj.pdf), [editable Word file](Doc/22201027_Ahsan_Habib_Kaaj.docx), [original course template](Doc/source-documents/CSExxx_ID_NAME_ApplicationName.doc) |
+| Project report | [PDF](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.pdf), [editable Word file](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.docx), [original course template](Doc/source-documents/CSExxx_ID_NAME_ApplicationName.doc) |
 | Android wireframe | [One-page PDF](Doc/diagrams/Kaaj_The_Job_Android_Wireframe_One_Page.pdf), [editable diagram](Doc/diagrams/Kaaj_The_Job_Android_Wireframe.drawio) |
 | Database schema | [Diagram through V241](Doc/diagrams/Kaaj_Schema_As_Built.pdf), [zoomable SVG](Doc/diagrams/Kaaj_Schema_As_Built.svg), [editable Graphviz file](Doc/diagrams/Kaaj_Schema_As_Built.dot), [original milestone ERD](Doc/diagrams/Kaaj_The_Job_Database_ERD_One_Page.pdf) |
 | AI use | [Final declaration](Doc/AI_Declaration.txt), [prompt index](Doc/AI_Prompts.md), [source materials](Doc/source-documents/) |
-| Final presentation | Pending recording. Add the 8–10 minute final video link here. |
+| Final presentation | [Watch the final Kaaj Android presentation on YouTube](https://youtu.be/MoOhaHje3rc) |
 | Milestone 2 presentation | [Earlier milestone video](https://www.youtube.com/watch?v=6SqOW-trlwc) |
 
 ## Run the demo on Windows
@@ -145,6 +145,8 @@ The account deletion build passed 129 backend tests with Docker and 40 Android u
 
 ## Final presentation
 
+[Watch Ahsan Habib’s CSE489 final presentation](https://youtu.be/MoOhaHje3rc).
+
 | Time | Demonstration |
 | --- | --- |
 | 0:00–1:00 | Introduce the problem, the roles and the registration and login flow. |
@@ -153,6 +155,6 @@ The account deletion build passed 129 backend tests with Docker and 40 Android u
 | 5:15–7:15 | Follow a request from a Compose screen through Retrofit to a Spring controller and a PostgreSQL table. Show the wireframe and schema. |
 | 7:15–9:00 | Explain image resizing, retry-safe apply and the cursor paging test. Close with the next feature you would build. |
 
-Before submission, enter the official course code in the editable report and export the PDF again. The report currently identifies the course as Kotlin / Android application development. Review and sign the [AI declaration](Doc/AI_Declaration.txt) and include any additional prompts in the prompt record.
+The [editable CSE489 report](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.docx) and [submission PDF](Doc/CSE489_22201027_AhsanHabib_Kaaj-the-job.pdf) cover the Android features, backend services and verification results. Review and sign the [AI declaration](Doc/AI_Declaration.txt) and include any additional prompts in the prompt record.
 
 The course deadline is **12 December 2026 at 11:59 p.m. Bangladesh time**. The course requires a public GitHub repository or access for `rahman9909`, the final video, and the reviewed AI declaration.
