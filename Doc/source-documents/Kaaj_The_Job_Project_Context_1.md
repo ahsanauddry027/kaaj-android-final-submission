@@ -1731,58 +1731,58 @@ Checked in October 2026. Free tiers and prices change often, so check them again
 
 **Bangladesh**
 
-1. The Financial Express: BD jobless rate hits 3-year high at 3.66% in 2024 — https://thefinancialexpress.com.bd/home/bd-jobless-rate-hits-3-yr-high-at-366pc-in-2024
-2. CPD: Employment growth remains stalled as opportunities fail to expand — https://cpd.org.bd/employment-growth-remains-stalled-as-opportunities-fail-to-expand/
-3. CPD: Activating the potential of NEET youth — https://cpd.org.bd/activating-the-potential-of-neet-youth-a-case-for-bangladesh/
-4. Dhaka Tribune: BBS survey on mobile phone ownership (September 2026) — https://www.dhakatribune.com/business/420730/bbs-survey-66%25-of-population-own-a-mobile-phone
-5. Bangladesh Monitor: Around 1.13 million Bangladeshis fly abroad for jobs in 2025 — https://bangladeshmonitor.com.bd/en/around-113-million-bangladeshis-fly-abroad-for-jobs-in-2025
-6. Global Voices: Digital recruitment scams and Bangladeshi workers (November 2025) — https://globalvoices.org/2025/11/30/when-dreams-meet-digital-recruitment-scams-bangladeshi-workers-in-crisis/
-7. The Daily Observer: Overseas Employment Platform registrations — https://observerbd.com/news/564371
-8. Prothom Alo: 30,000 jobs made possible with Shomvob — https://en.prothomalo.com/bangladesh/lieb9fbcfk
-9. Future Startup: Bdjobs Pro — https://futurestartup.com/2024/05/28/bdjobs-pro-radically-improving-job-search-experience-and-career-prospects-for-job-seekers-in-bangladesh/
-10. Dhaka Tribune: Google's Kormo Jobs shuts down — https://www.dhakatribune.com/business/274349/google%E2%80%99s-kormo-jobs-shuts-down
-11. Lex Mundi: Employment law guide, Bangladesh — https://www.lexmundi.com/guides/employment-law-guide/jurisdictions/asia-pacific/bangladesh/
-12. The Daily Observer: on the Personal Data Protection Act, 2026 — https://observerbd.com/news/578852
+1. The Financial Express: BD jobless rate hits 3-year high at 3.66% in 2024: https://thefinancialexpress.com.bd/home/bd-jobless-rate-hits-3-yr-high-at-366pc-in-2024
+2. CPD: Employment growth remains stalled as opportunities fail to expand: https://cpd.org.bd/employment-growth-remains-stalled-as-opportunities-fail-to-expand/
+3. CPD: Activating the potential of NEET youth: https://cpd.org.bd/activating-the-potential-of-neet-youth-a-case-for-bangladesh/
+4. Dhaka Tribune: BBS survey on mobile phone ownership (September 2026): https://www.dhakatribune.com/business/420730/bbs-survey-66%25-of-population-own-a-mobile-phone
+5. Bangladesh Monitor: Around 1.13 million Bangladeshis fly abroad for jobs in 2025: https://bangladeshmonitor.com.bd/en/around-113-million-bangladeshis-fly-abroad-for-jobs-in-2025
+6. Global Voices: Digital recruitment scams and Bangladeshi workers (November 2025): https://globalvoices.org/2025/11/30/when-dreams-meet-digital-recruitment-scams-bangladeshi-workers-in-crisis/
+7. The Daily Observer: Overseas Employment Platform registrations: https://observerbd.com/news/564371
+8. Prothom Alo: 30,000 jobs made possible with Shomvob: https://en.prothomalo.com/bangladesh/lieb9fbcfk
+9. Future Startup: Bdjobs Pro: https://futurestartup.com/2024/05/28/bdjobs-pro-radically-improving-job-search-experience-and-career-prospects-for-job-seekers-in-bangladesh/
+10. Dhaka Tribune: Google's Kormo Jobs shuts down: https://www.dhakatribune.com/business/274349/google%E2%80%99s-kormo-jobs-shuts-down
+11. Lex Mundi: Employment law guide, Bangladesh: https://www.lexmundi.com/guides/employment-law-guide/jurisdictions/asia-pacific/bangladesh/
+12. The Daily Observer: on the Personal Data Protection Act, 2026: https://observerbd.com/news/578852
 
 **AI services**
 
-13. Gemini API pricing (official) — https://ai.google.dev/gemini-api/docs/pricing
-14. Gemini API pricing in 2026 (overview, updated 17 October 2026) — https://geotoolbox.ai/blog/gemini-api-pricing.md
-15. Groq rate limits (official) — https://console.groq.com/docs/rate-limits
-16. Groq speech-to-text (official) — https://console.groq.com/docs/speech-to-text
-17. Groq pricing and free tier in 2026 (eesel) — https://eesel.ai/blog/groq-pricing
-18. OpenRouter free-model limits (verified October 2026) — https://kingy.ai/?p=927524
-19. Cloudflare Workers AI pricing (official) — https://developers.cloudflare.com/workers-ai/platform/pricing/
-20. Mistral: the free Experiment plan (official) — https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan
-21. GitHub Models retired in July 2026 — https://klymentiev.com/blog/github-models-shutdown
-22. Spring AI: Google GenAI chat — https://docs.spring.io/spring-ai/reference/api/chat/google-genai-chat.html
-23. Spring AI: Groq chat — https://docs.spring.io/spring-ai/reference/api/chat/groq-chat.html
-24. Spring AI: Ollama embeddings — https://docs.spring.io/spring-ai/reference/api/embeddings/ollama-embeddings.html
+13. Gemini API pricing (official): https://ai.google.dev/gemini-api/docs/pricing
+14. Gemini API pricing in 2026 (overview, updated 17 October 2026): https://geotoolbox.ai/blog/gemini-api-pricing.md
+15. Groq rate limits (official): https://console.groq.com/docs/rate-limits
+16. Groq speech-to-text (official): https://console.groq.com/docs/speech-to-text
+17. Groq pricing and free tier in 2026 (eesel): https://eesel.ai/blog/groq-pricing
+18. OpenRouter free-model limits (verified October 2026): https://kingy.ai/?p=927524
+19. Cloudflare Workers AI pricing (official): https://developers.cloudflare.com/workers-ai/platform/pricing/
+20. Mistral: the free Experiment plan (official): https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan
+21. GitHub Models retired in July 2026: https://klymentiev.com/blog/github-models-shutdown
+22. Spring AI: Google GenAI chat: https://docs.spring.io/spring-ai/reference/api/chat/google-genai-chat.html
+23. Spring AI: Groq chat: https://docs.spring.io/spring-ai/reference/api/chat/groq-chat.html
+24. Spring AI: Ollama embeddings: https://docs.spring.io/spring-ai/reference/api/embeddings/ollama-embeddings.html
 
 **Spring and libraries**
 
-25. OpenRewrite: Spring Boot 4 starter renames — https://docs.openrewrite.org/recipes/java/spring/boot4/renamedeprecatedstartersmanagedversions
-26. Hibernate ORM moves to the Apache License 2.0 — https://in.relation.to/2025/03/14/orm-asl/
-27. Spring Boot 4.1.1 available now — https://spring.io/blog/2026/08/20/spring-boot-4-1-1-available-now/
-28. Spring AI 2.0.0 GA — https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/
-29. Spring Modulith 2.1 GA — https://spring.io/blog/2026/06/11/spring-modulith-2-1-ga-2-0-7-and-1-4-12-released/
-30. pgvector changelog — https://pgxn.org/dist/vector/CHANGELOG.html
+25. OpenRewrite: Spring Boot 4 starter renames: https://docs.openrewrite.org/recipes/java/spring/boot4/renamedeprecatedstartersmanagedversions
+26. Hibernate ORM moves to the Apache License 2.0: https://in.relation.to/2025/03/14/orm-asl/
+27. Spring Boot 4.1.1 available now: https://spring.io/blog/2026/08/20/spring-boot-4-1-1-available-now/
+28. Spring AI 2.0.0 GA: https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/
+29. Spring Modulith 2.1 GA: https://spring.io/blog/2026/06/11/spring-modulith-2-1-ga-2-0-7-and-1-4-12-released/
+30. pgvector changelog: https://pgxn.org/dist/vector/CHANGELOG.html
 
 **Messaging, sign-in and hosting**
 
-31. Firebase pricing (official) — https://firebase.google.com/pricing
-32. Firebase Authentication limits (official) — https://firebase.google.com/docs/auth/limits
-33. WhatsApp Business Platform pricing (official) — https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
-34. Telegram Bots FAQ (official) — https://core.telegram.org/bots/faq
-35. Gmail SMTP limits in 2026 — https://serversmtp.com/limits-of-gmail-smtp-server/
-36. Brevo free plan review (updated October 2026) — https://dreamlit.ai/blog/brevo-review
-37. Resend free tier in 2026 — https://automationatlas.io/answers/resend-free-tier-explained-2026/
-38. Supabase pricing in 2026 (Jet Admin) — https://www.jetadmin.io/blog/supabase-pricing-2026-guide-to-plans-limits-and-real-world-costs/
-39. Oracle Cloud Free Tier FAQ (official) — https://www.oracle.com/cloud/free/faq/
-40. InfoQ: Oracle Cloud halves Always Free Arm limits (July 2026) — https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
-41. Neon: supported Postgres extensions — https://neon.com/docs/extensions/pg-extensions
-42. OpenStreetMap tile usage policy (official) — https://operations.osmfoundation.org/policies/tiles/
+31. Firebase pricing (official): https://firebase.google.com/pricing
+32. Firebase Authentication limits (official): https://firebase.google.com/docs/auth/limits
+33. WhatsApp Business Platform pricing (official): https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+34. Telegram Bots FAQ (official): https://core.telegram.org/bots/faq
+35. Gmail SMTP limits in 2026: https://serversmtp.com/limits-of-gmail-smtp-server/
+36. Brevo free plan review (updated October 2026): https://dreamlit.ai/blog/brevo-review
+37. Resend free tier in 2026: https://automationatlas.io/answers/resend-free-tier-explained-2026/
+38. Supabase pricing in 2026 (Jet Admin): https://www.jetadmin.io/blog/supabase-pricing-2026-guide-to-plans-limits-and-real-world-costs/
+39. Oracle Cloud Free Tier FAQ (official): https://www.oracle.com/cloud/free/faq/
+40. InfoQ: Oracle Cloud halves Always Free Arm limits (July 2026): https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/
+41. Neon: supported Postgres extensions: https://neon.com/docs/extensions/pg-extensions
+42. OpenStreetMap tile usage policy (official): https://operations.osmfoundation.org/policies/tiles/
 
 **Working with AI assistants**
 
-43. Anthropic: Prompt engineering overview — https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
+43. Anthropic: Prompt engineering overview: https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview

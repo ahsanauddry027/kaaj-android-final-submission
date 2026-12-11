@@ -1,4 +1,4 @@
-# Kaaj Android — Google sign-in setup and test report
+# Kaaj Android: Google sign-in setup and test report
 
 **Final submission update.** This test used the earlier APK. The final build includes all ten planned Android features. A fresh Google sign-in and a verification code delivered to a real inbox are still on its acceptance checklist. The bilingual demo uses the built-in development accounts. [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
 

@@ -1,4 +1,4 @@
-# AI usage declaration — Kaaj – The Job (Kotlin/Android version)
+# AI usage declaration: Kaaj – The Job (Kotlin/Android version)
 
 **Final submission update.** Later work includes skill certification, Jobs for you, voice profiles, application chat, notifications and the optional bilingual demo loader. The student still needs to review and sign the final declaration. [Final declaration](../AI_Declaration.txt) [Current Android tracker](../../ANDROID_PROJECT_CONTEXT.md) · [Bilingual demo guide](../../README.md#bilingual-demo-data)
 
@@ -105,14 +105,14 @@ Signature: ______________________  Date: ____ December 2026
 
 ## Sources
 
-**Our documents (inputs to the AI)** — copies in `Doc/source-documents/`:
+**Our documents (inputs to the AI).** Copies are in `Doc/source-documents/`:
 
-- `CSE471_Group08_Functional_Requirements_Kaaj_The_Job.docx` — features and owners (Group 08)
-- `Kaaj_The_Job_Project_Context_1.md` — the full design: rules, data model (§15), API (§16)
-- `Kaaj_The_Job_Project_Proposal_and_Technical_Design_1.docx` — the proposal
-- `Kaaj_Module_1_Build_Prompts.md`, `Kaaj_Module_2_Build_Prompts.md`, `Kaaj_Module_3_Build_Prompts.md` — the build prompts
-- `Kaaj_Windows11_Setup_Guide.pdf` — installing the tools on Windows 11 (chat 1)
-- Milestone 1 diagrams (`Doc/diagrams/`) — ERD and Android wireframe
+- `CSE471_Group08_Functional_Requirements_Kaaj_The_Job.docx`: features and owners (Group 08)
+- `Kaaj_The_Job_Project_Context_1.md`: the full design, including rules, data model (§15) and API (§16)
+- `Kaaj_The_Job_Project_Proposal_and_Technical_Design_1.docx`: the proposal
+- `Kaaj_Module_1_Build_Prompts.md`, `Kaaj_Module_2_Build_Prompts.md`, `Kaaj_Module_3_Build_Prompts.md`: the build prompts
+- `Kaaj_Windows11_Setup_Guide.pdf`: installing the tools on Windows 11 (chat 1)
+- Milestone 1 diagrams (`Doc/diagrams/`): ERD and Android wireframe
 
 **Official documentation and source code the AI checked:**
 

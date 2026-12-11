@@ -142,7 +142,7 @@ fun Shift.label(): String = stringResource(
     },
 )
 
-/** "month" — used after a wage: "৳18,000 / month". */
+/** "month", used after a wage: "৳18,000 / month". */
 @Composable
 fun WagePeriod.unit(): String = stringResource(
     when (this) {
@@ -154,7 +154,7 @@ fun WagePeriod.unit(): String = stringResource(
     },
 )
 
-/** "Per month" — the choice in the form. */
+/** "Per month", the choice in the form. */
 @Composable
 fun WagePeriod.label(): String = stringResource(
     when (this) {

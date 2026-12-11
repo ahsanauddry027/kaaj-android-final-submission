@@ -1,24 +1,119 @@
-AI USAGE DECLARATION — FINAL PROJECT
+============================================================
+                    AI USAGE DECLARATION
+============================================================
 
-Student: Ahsan Habib
+Name:       Ahsan Habib
 Student ID: 22201027
-Project: Kaaj – The Job (Android application and connected backend)
+Assignment: Kotlin final project, Kaaj – The Job (Android app and backend)
+Prepared:   11 December 2026
 
-1. Tools used
-Claude / Claude Code: prior project, design and milestone work documented in the archived declarations and prompt records.
-OpenAI Codex: Android feature review and implementation, verification, packaging, and preparation of the final report and submission materials.
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[x] ChatGPT (OpenAI, through the Codex assistant)
+[ ] GitHub Copilot
+[ ] Google Gemini
+[x] Claude (claude.ai and Claude Code, Anthropic)
+[ ] Cursor
+[x] Other: Local Whisper speech models, used by the running application
 
-2. Purpose and extent
-The earlier milestone records describe AI assistance with planning, diagrams, Android screens, networking, backend implementation, migrations, tests, troubleshooting and documentation. In the final Android work, Codex helped implement application withdrawal and retry-safe application handling, seeker photo upload and replacement, and cursor-based job search with saved jobs. It assembled this repository from the current working project and prepared the report using the course template.
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[x] Learning and understanding concepts
+[x] Debugging my code
+[x] Generating code, SQL migrations and tests
+[x] Writing text content
+[x] Design and styling ideas
+[ ] Image generation
+[x] Other: Setting up the project, running tests and preparing the demo
 
-3. Files and outputs
-Android changes include the seeker profile, search and applications screens, repositories, JobPagingSource and tests. Backend work includes the seeker profile API, photo storage/access, migration V241 and the application endpoints. The final documentation includes the README, the report, the schema generated from PostgreSQL, this declaration, and the collected prompts. The APK and JAR were built from the included source.
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Planning and design
+I asked Claude to help turn my job-marketplace idea into requirements,
+a proposal and a design for a shared Spring Boot backend. It helped
+draft the Android wireframes, database diagram and employer screens.
+The Android app is my individual submission. The earlier web project
+shares the backend and informed the employer workflow.
 
-4. Supporting records
-Doc/AI_Prompts.md indexes the available prompt history. Doc/Final_Prompts.md records the final Android requests. Doc/history/ preserves previous disclosures and the Google sign-in setup record. Doc/source-documents/ contains the design inputs, build prompts and original report template. The final video will be recorded by the student.
+Backend and Android implementation
+Claude generated substantial parts of the Spring Boot API, Flyway SQL,
+Kotlin/Jetpack Compose screens and automated tests. This included
+account registration and sign-in, business verification, posting jobs,
+job search and applications. Claude Code rebuilt the missing Android
+networking package and fixed an application error found by testing
+against PostgreSQL in Docker.
 
-5. Student declaration — for review and signature
-I have reviewed this disclosure, added any other AI use and prompts that formed part of my submission, and verified that it describes my work accurately. I take responsibility for the submission and can explain the implementation in a viva.
+I used Codex to audit the final scope and implement features. On the
+seeker side these included profile photos, skill evidence for admin
+review, filtered and saved searches, the occupation-based “Jobs for
+you” feed, and applying, tracking and withdrawing. Employers could
+review ranked applicants and schedule an interview with a time and
+venue. The ranking uses rules that explain each match. Codex also
+helped implement the application chat, admin account deletion with a
+recorded reason, and Bangla and English demo data.
+
+I asked for a voice introduction that a seeker could use to find jobs.
+Whisper transcribes the recording on the backend. The seeker reviews
+the transcript and edits the suggested occupation, shift and minimum
+pay before searching. I later reported that transcription was
+unavailable and confirmed on my phone that the fix worked.
+
+I used Codex for two notification features. Firebase delivers employer
+decisions to the seeker's phone. The in-app profile bell shows a red
+star to employers when a new application arrives and to seekers when
+an employer records a decision such as a shortlist or interview.
+Opening the bell marks the displayed entries as read.
+
+Testing, documentation and presentation
+Codex helped set up Android Studio, the JDK, the USB connection,
+Spring Boot and Docker PostgreSQL on my Windows PC. It verified a
+message sent from the phone in both PostgreSQL and the employer's
+session. I granted notification permission, saw an interview alert
+while Kaaj was in the background and tapped it to open the app.
+Codex also checked the red star on both profiles and the link to the
+correct interview. The notification-badge build passed 130 backend
+tests and 41 Android unit tests.
+
+Claude and Codex helped write the setup guides, README and project
+records. Codex also helped prepare the final report, video timeline,
+spoken presentation script and these disclosure documents.
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+Paths are relative to the project root.
+
+android/app/src/main/java/app/kaaj/android/
+  Compose screens, navigation, API client, repositories, voice and push.
+android/app/src/test/
+  Android unit tests, including the notification client.
+src/main/java/app/kaaj/
+  Authentication, employers, seekers, vacancies, ranking, applications,
+  chat, notifications, admin actions, and backend screening and drafting.
+src/main/resources/db/migration/ and src/test/
+  Database changes through V247 and backend tests.
+compose.yaml, .env.example, configure-voice.ps1
+  Local database configuration and backend speech setup.
+demo/bilingual.sql and seed-demo.ps1
+  Bilingual vacancies, sample applications, decisions and conversations.
+README.md, ANDROID_PROJECT_CONTEXT.md and Doc/
+  Project records, guides, diagrams, report, declarations and prompts.
+artifacts/
+  Android APK and Spring Boot JAR built from the project source.
+
+------------------------------------------------------------
+5. STUDENT DECLARATION (for my review and signature)
+------------------------------------------------------------
+By signing below, I confirm that I have reviewed this disclosure and
+the accompanying prompt record. They accurately describe how I used
+AI. I understand the work I am submitting, can explain and modify it
+if asked, and take responsibility for the submission.
 
 Signature: ___________________________________
-Date: ________________________________________
+Date:      ___________________________________
+
+============================================================

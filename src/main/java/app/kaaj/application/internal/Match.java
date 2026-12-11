@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * How well a job seeker fits a post, with the reasons and the gaps — the same shape the AI ranking (M3-2)
+ * How well a job seeker fits a post, with the reasons and the gaps. This is the same shape the AI ranking (M3-2)
  * will return, but computed with plain, explainable rules so the employer can see why:
  * <ul>
  *   <li>occupation is the post's category: 0.35</li>
