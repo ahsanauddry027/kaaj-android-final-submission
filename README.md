@@ -2,7 +2,7 @@
 
 Kaaj connects job seekers with local employers in Bangladesh. This project contains the Kotlin and Jetpack Compose Android app, the Spring Boot API it calls, PostgreSQL migrations, and the course submission documents.
 
-All ten planned Android features are implemented and merged into GitHub’s `main` through `eefb33e`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The profile-notification build passed 130 backend tests and 41 Android unit tests. The CSE489 report covers the implementation through database migration V247. The standalone schema diagram, fresh real-inbox and Google sign-in checks and student signature remain on the submission checklist. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
+All ten planned Android features are implemented and merged into GitHub’s `main`. Seekers can maintain a typed or voice profile, verify skills, search, save and apply for jobs. Employers can manage vacancies and rank applicants. Both roles have application chat, and seekers receive in-app updates and Firebase notifications. Admins can permanently delete an employer or job seeker with a recorded reason. The profile-notification build passed 130 backend tests and 41 Android unit tests. The CSE489 report covers the implementation through database migration V247. The standalone schema diagram, fresh real-inbox and Google sign-in checks and student signature remain on the submission checklist. [Feature tracker and submission checklist](ANDROID_PROJECT_CONTEXT.md)
 
 ## Submission files
 
@@ -121,7 +121,7 @@ For new registrations, run `.\configure-gmail.ps1` and supply the Gmail sender a
 
 ### Build from source
 
-From the project root, run `.\mvnw.cmd package`. From `android/`, run `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. Docker enables the backend tests that use Testcontainers. The [Android project notes](android/README.md) map screens to API endpoints.
+From the project root, run `.\mvnw.cmd package`. From `android/`, run `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. Docker enables the 36 backend tests that use Testcontainers. Without Docker they are skipped. The [Android project notes](android/README.md) map screens to API endpoints.
 
 ## Verification
 

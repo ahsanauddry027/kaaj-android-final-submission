@@ -42,7 +42,7 @@ import app.kaaj.android.ui.common.errorText
 import app.kaaj.android.ui.common.label
 import kotlinx.coroutines.launch
 
-/** Language, server address, account and sign-out — the same for every role. */
+/** Language, server address, account and sign-out. The same for every role. */
 @Composable
 fun SettingsScreen(me: Me, onBack: () -> Unit) {
     val container = LocalAppContainer.current

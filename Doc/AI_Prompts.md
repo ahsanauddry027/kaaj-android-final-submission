@@ -15,7 +15,7 @@ The final Android record covers the ten planned features, bilingual demo data an
 
 ## 1. Idea, proposal, requirements and planning documents
 
-**Chat:** "SpringBoot AI project ideas" — https://claude.ai/chat/7be4e531-6186-4356-a86e-f7cc5df859d3
+**Chat:** "SpringBoot AI project ideas" (https://claude.ai/chat/7be4e531-6186-4356-a86e-f7cc5df859d3)
 (October–November 2026)
 
 Main prompts (shortened where the chat went back and forth many times):
@@ -37,7 +37,7 @@ Outputs used in this repository: the feature list, data model and API design (co
 
 ## 2. Figma screens and a clickable employer console
 
-**Chat:** "Claude and Figma integration" — https://claude.ai/chat/447a3ee9-f555-4b22-9494-d2a947e8d731
+**Chat:** "Claude and Figma integration" (https://claude.ai/chat/447a3ee9-f555-4b22-9494-d2a947e8d731)
 (November 2026)
 
 I asked Claude to connect Figma and design my two features (Employer profile and verification; Post and
@@ -47,7 +47,7 @@ layouts guided the web and Android screens.
 
 ## 3. Lab Assignment 03 (first Spring Boot REST API)
 
-**Chat:** "Spring Boot MVC assignment" — https://claude.ai/chat/28258d9c-a00f-47d8-a584-f9911414f4c6
+**Chat:** "Spring Boot MVC assignment" (https://claude.ai/chat/28258d9c-a00f-47d8-a584-f9911414f4c6)
 (November 2026)
 
 I asked for my two features as a Spring Boot MVC REST API in `studentapi`, with detailed comments
@@ -56,7 +56,7 @@ because I was new to Spring Boot, plus a Postman collection and the assignment d
 
 ## 4. Milestone 1: wireframe and schema diagrams (already submitted)
 
-**Chat:** "Wireframe diagram generation" — https://claude.ai/chat/6ad21479-0d1c-4cca-b680-818c7162a8db
+**Chat:** "Wireframe diagram generation" (https://claude.ai/chat/6ad21479-0d1c-4cca-b680-818c7162a8db)
 (15 November 2026)
 
 > Generate the Wireframe diagram in this manner as well.
@@ -67,7 +67,7 @@ That chat also produced the Milestone 1 AI declaration.
 
 ## 5. This build: backend, web app and the Kotlin Android app (Milestone 2 and Final)
 
-**Chat:** the current conversation (18 November 2026) — the one that wrote this file.
+**Chat:** the current conversation (18 November 2026), the one that wrote this file.
 Prompts, word for word:
 
 > Can you go through the entire folder? all the items? analyze them, for member 3 ahsan in the function

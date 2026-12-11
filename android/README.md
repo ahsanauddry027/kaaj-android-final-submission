@@ -1,8 +1,8 @@
-# Kaaj — Android app (Kotlin + Jetpack Compose)
+# Kaaj Android app (Kotlin + Jetpack Compose)
 
 The Kotlin Android client calls the Spring Boot API in this repository. Follow the [project setup guide](../README.md#run-the-demo-on-windows) to configure PostgreSQL and start the API on port 1027.
 
-The Android app implements all ten features in the submission tracker. The packaged build passed 40 Android unit tests, and its Spring Boot backend passed 129 tests. [Current feature and verification tracker](../ANDROID_PROJECT_CONTEXT.md)
+The Android app implements all ten features in the submission tracker. The packaged build passed 41 Android unit tests, and its Spring Boot backend passed 130 tests. [Current feature and verification tracker](../ANDROID_PROJECT_CONTEXT.md)
 
 | | |
 |---|---|
@@ -18,10 +18,10 @@ The Android app implements all ten features in the submission tracker. The packa
    `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"`
    The dev profile loads the demo data: employers karim@demo.kaaj and tongigarments@demo.kaaj, job seekers
    rahim@demo.kaaj, sumi@demo.kaaj and jamal@demo.kaaj (password `Kaaj@12345` for all), and the admin
-   account configured in `.env`. Debug builds list them on the sign-in screen — tap one to fill the form.
+   account configured in `.env`. Debug builds list them on the sign-in screen. Tap one to fill the form.
 2. **Open the repository’s `android` folder** in Android Studio. Select a full JDK 25 under Settings → Build Tools → Gradle → Gradle JDK. For command-line builds, point `JAVA_HOME` at the JDK. It must include `bin/jlink` (`jlink.exe` on Windows).
    Install Android SDK Platform 37 and let Android Studio set the SDK path in the local `local.properties` file.
-3. **Run** on an emulator. The emulator reaches your computer at `http://10.0.2.2:1027` — that is the default.
+3. **Run** on an emulator. The emulator reaches your computer at `http://10.0.2.2:1027`, which is the default.
 4. **On a real phone** (same Wi-Fi as the computer): find the computer's IP with `ipconfig`
    (for example `192.168.0.105`), then in the app tap the server address under the sign-in card
    (or Settings → Server address) and enter `http://192.168.0.105:1027`. Allow Java through
@@ -51,7 +51,7 @@ After the backend starts in `dev` mode, run `powershell -NoProfile -ExecutionPol
 | Application chat (send, refresh and read history from the application or applicant detail) | job seeker and hiring employer | `GET/POST /applications/{id}/messages` with cursor paging and a retry key for each send. [Demo](../README.md#application-chat) |
 | Saved jobs | job seeker | `GET /me/saved-jobs` |
 | My applications / Application (timeline, withdraw) | job seeker | `GET /me/applications`, `GET /me/applications/{id}`, `POST /me/applications/{id}/withdraw` |
-| Updates (employer decisions, newest first, tap to open the application) | job seeker | `GET /me/application-updates?cursor=&size=` |
+| Updates and profile bell (decisions for seekers, new applicants for employers, newest first, tap to open; a red star marks unread entries) | job seeker and employer | `GET /notifications?cursor=&size=`, `GET /notifications/unread`, `POST /notifications/seen` |
 | Enable or turn off device notifications under Applications → Updates. Tap an alert to open the application. | job seeker | `PUT/DELETE /me/push-devices/{id}`. [Firebase setup and demo](../README.md#firebase-push-notifications) |
 | My profile (occupations, skills, licences, home area and map pin, wage, shifts, resized profile photo, completeness meter) | job seeker | `GET/PUT /me/profile`, `POST /me/profile/photo` |
 | Voice profile (record, review preferences, filter jobs, replay or replace) | job seeker | `GET/POST /me/voice-profile`, `POST /me/voice-profile/transcribe`, `POST /me/voice-profile/suggestions`, `GET /files/{key}`. [Setup and demo](../README.md#voice-profile) |
@@ -74,7 +74,7 @@ app/src/main/java/app/kaaj/android/
 └── ui/                              Compose screens + ViewModels, one folder per area
     ├── auth/  employer/  jobs/  applicants/  admin/  seeker/  settings/
     ├── voice/  certificates/  chat/
-    ├── common/                      shared widgets: cards, chips, map picker, document picker, labels
+    ├── common/                      shared widgets: cards, chips, map picker, document picker, labels, notification bell and inbox
     └── nav/Routes.kt                type-safe Navigation Compose routes
 ```
 
@@ -83,7 +83,7 @@ app/src/main/java/app/kaaj/android/
 The backend uses a session cookie (`JSESSIONID`) and Spring Security's CSRF protection, like a browser.
 `KaajCookieJar` keeps both cookies (saved in SharedPreferences so you stay signed in), and
 `CsrfInterceptor` copies the `XSRF-TOKEN` cookie into the `X-XSRF-TOKEN` header on every
-POST/PUT/PATCH/DELETE — fetching one from `GET /api/v1/auth/csrf` first if needed, and retrying once
+POST/PUT/PATCH/DELETE. It fetches one from `GET /api/v1/auth/csrf` first if needed and retries once
 after a 403. A 401 on a normal request takes you back to the sign-in screen.
 
 Icons in `res/drawable/ic_*.xml` are Google's Material icons (Apache License 2.0).

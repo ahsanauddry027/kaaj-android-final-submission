@@ -16,7 +16,7 @@ This record follows the project from the proposal to the phone demo.
 points to longer conversations, original prompts and supporting documents.
 
 ------------------------------------------------------------
-1. IDEA, DESIGN AND MILESTONE 1 — CLAUDE
+1. IDEA, DESIGN AND MILESTONE 1 (CLAUDE)
 ------------------------------------------------------------
 
 Prompt 1 (recorded wording)
@@ -35,7 +35,7 @@ Prompt 3 (recorded wording, after the database diagram request)
   Generate the Wireframe diagram in this manner as well.
 
 ------------------------------------------------------------
-2. SHARED BACKEND, ANDROID BUILD AND MILESTONE 2 — CLAUDE / CLAUDE CODE
+2. SHARED BACKEND, ANDROID BUILD AND MILESTONE 2 (CLAUDE / CLAUDE CODE)
 ------------------------------------------------------------
 
 Prompt 4 (Milestone 2 prompt 1, recorded wording)
@@ -93,7 +93,7 @@ Prompt 11 (Milestone 2 prompt 8, recorded wording)
   inside docker, so help me document and organize eveything.
 
 ------------------------------------------------------------
-3. FINAL ANDROID FEATURES AND SUBMISSION FOLDER — OPENAI CODEX
+3. FINAL ANDROID FEATURES AND SUBMISSION FOLDER (OPENAI CODEX)
 ------------------------------------------------------------
 
 Prompt 12 (recorded wording, from the ten-feature audit)
@@ -164,7 +164,7 @@ Prompt 25 (recorded wording)
   post of theirs, every application of theirs, will be deleted.
 
 ------------------------------------------------------------
-4. WINDOWS SETUP, USB PHONE AND FINAL CHANGES — OPENAI CODEX
+4. WINDOWS SETUP, USB PHONE AND FINAL CHANGES (OPENAI CODEX)
 ------------------------------------------------------------
 
 Prompt 26 (summary of the eight-part Windows setup request)
