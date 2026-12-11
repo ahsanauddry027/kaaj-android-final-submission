@@ -5,7 +5,7 @@
 Name:       Ahsan Habib
 Student ID: 22201027
 Assignment: Kotlin final project, Kaaj – The Job (Android app and backend)
-Prepared:   11 December 2026
+Prepared:   12 December 2026
 
 Tools:      Claude and Claude Code (Anthropic)
             ChatGPT / Codex (OpenAI)
