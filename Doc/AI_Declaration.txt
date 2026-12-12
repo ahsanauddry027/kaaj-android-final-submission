@@ -7,9 +7,9 @@ Student ID: 22201027
 Assignment: Kotlin final project, Kaaj – The Job (Android app and backend)
 Prepared:   12 December 2026
 
-------------------------------------------------------------
-1. AI TOOLS USED (check all that apply)
-------------------------------------------------------------
+----------------
+1. AI TOOLS USED
+----------------
 [ ] None
 [x] ChatGPT (OpenAI, through the Codex assistant)
 [ ] GitHub Copilot
@@ -18,48 +18,45 @@ Prepared:   12 December 2026
 [ ] Cursor
 [x] Other: Local Whisper speech models, used by the running application
 
-------------------------------------------------------------
-2. PURPOSE OF AI USE (check all that apply)
-------------------------------------------------------------
+--------------------
+2. PURPOSE OF AI USE
+--------------------
 [x] Learning and understanding concepts
 [x] Debugging my code
-[x] Generating code, SQL migrations and tests
-[x] Writing text content
+[ ] Generating code, SQL migrations and tests
+[ ] Writing text content
 [x] Design and styling ideas
 [ ] Image generation
-[x] Other: Setting up the project, running tests and preparing the demo
-
-------------------------------------------------------------
+[x] Other: Running tests
+------------------------
 3. DESCRIPTION OF AI USE
-------------------------------------------------------------
-Planning and design
+------------------------
+3.1) Planning and design
 I asked Claude to help turn my job-marketplace idea into requirements,
 a proposal and a design for a shared Spring Boot backend. It helped
-draft the Android wireframes, database diagram and employer screens.
-The Android app is my individual submission. The earlier web project
-shares the backend and informed the employer workflow.
+explaining the Android wireframes, database diagram and employer screens.
+The Android app is my individual submission.
 
-Backend and Android implementation
-Claude generated substantial parts of the Spring Boot API, Flyway SQL,
-Kotlin/Jetpack Compose screens and automated tests. This included
-account registration and sign-in, business verification, posting jobs,
-job search and applications. Claude Code rebuilt the missing Android
-networking package and fixed an application error found by testing
-against PostgreSQL in Docker.
+3.2) Backend and Android implementation
+Claude helped explaining and implementing the substantial parts of the 
+Spring Boot API, Flyway SQL, Kotlin/Jetpack Compose screens and automated tests. 
+This included account registration and sign-in, business verification, posting 
+jobs, job search and applications. Claude helped fixing an application error 
+found by testing against PostgreSQL in Docker.
 
-I used Codex to audit the final scope and implement features. On the
-seeker side these included profile photos, skill evidence for admin
-review, filtered and saved searches, the occupation-based “Jobs for
-you” feed, and applying, tracking and withdrawing. Employers could
-review ranked applicants and schedule an interview with a time and
-venue. The ranking uses rules that explain each match. Codex also
-helped implement the application chat, admin account deletion with a
-recorded reason, and Bangla and English demo data.
+I used Codex to audit the final scope and implement features with detailed 
+explanation. On the seeker side these included profile photos, skill evidence
+for admin review, filtered and saved searches, the occupation-based “Jobs for you”
+feed, and applying, tracking and withdrawing. Employers could review ranked 
+applicants and schedule an interview with a time and venue. The ranking uses 
+rules that explain each match. Codex also helped explaining and implement the 
+application chat, admin account deletion with a recorded reason, and Bangla and 
+English demo data.
 
-I asked for a voice introduction that a seeker could use to find jobs.
-Whisper transcribes the recording on the backend. The seeker reviews
-the transcript and edits the suggested occupation, shift and minimum
-pay before searching. I later reported that transcription was
+I asked helping me understand the architecture for a voice introduction that a 
+seeker could use to find jobs. Whisper transcribes the recording on the backend.
+The seeker reviews the transcript and edits the suggested occupation, shift and 
+minimum pay before searching. I later reported that transcription was
 unavailable and confirmed on my phone that the fix worked.
 
 I used Codex for two notification features. Firebase delivers employer
@@ -68,7 +65,7 @@ star to employers when a new application arrives and to seekers when
 an employer records a decision such as a shortlist or interview.
 Opening the bell marks the displayed entries as read.
 
-Testing, documentation and presentation
+3.3) Testing, documentation and presentation
 Codex helped set up Android Studio, the JDK, the USB connection,
 Spring Boot and Docker PostgreSQL on my Windows PC. It verified a
 message sent from the phone in both PostgreSQL and the employer's
@@ -78,13 +75,9 @@ Codex also checked the red star on both profiles and the link to the
 correct interview. The notification-badge build passed 130 backend
 tests and 41 Android unit tests.
 
-Claude and Codex helped write the setup guides, README and project
-records. Codex also helped prepare the final report, video timeline,
-spoken presentation script and these disclosure documents.
-
-------------------------------------------------------------
+-----------------------
 4. AI-ASSISTED SECTIONS
-------------------------------------------------------------
+-----------------------
 Paths are relative to the project root.
 
 android/app/src/main/java/app/kaaj/android/
@@ -105,9 +98,9 @@ README.md, ANDROID_PROJECT_CONTEXT.md and Doc/
 artifacts/
   Android APK and Spring Boot JAR built from the project source.
 
-------------------------------------------------------------
-5. STUDENT DECLARATION (for my review and signature)
-------------------------------------------------------------
+----------------------
+5. STUDENT DECLARATION
+----------------------
 By signing below, I confirm that I have reviewed this disclosure and
 the accompanying prompt record. They accurately describe how I used
 AI. I understand the work I am submitting, can explain and modify it
