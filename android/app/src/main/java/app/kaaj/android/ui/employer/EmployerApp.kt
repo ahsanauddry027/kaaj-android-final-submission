@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -70,7 +71,7 @@ fun EmployerApp(me: Me) {
         Tab(DashboardRoute, R.string.nav_dashboard, Icons.Filled.Home) { it.hasRoute<DashboardRoute>() },
         Tab(MyJobsRoute, R.string.nav_my_jobs, Icons.AutoMirrored.Filled.List) { it.hasRoute<MyJobsRoute>() },
         Tab(JobFormRoute(), R.string.nav_post_short, Icons.Filled.AddCircle) { it.hasRoute<JobFormRoute>() },
-        Tab(ProfileRoute, R.string.nav_business, Icons.Filled.AccountBox) { it.hasRoute<ProfileRoute>() },
+        Tab(ProfileRoute, R.string.nav_business_short, Icons.Filled.AccountBox) { it.hasRoute<ProfileRoute>() },
     )
     val showBar = destination == null || tabs.any { tab -> tab.matches(destination) }
 
@@ -91,7 +92,7 @@ fun EmployerApp(me: Me) {
                             selected = destination?.hierarchy?.any { tab.matches(it) } == true,
                             onClick = { if (tab.route is JobFormRoute) openNewJobForm() else nav.navigateTab(tab.route) },
                             icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(stringResource(tab.label), maxLines = 1) },
+                            label = { Text(stringResource(tab.label), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                         )
                     }
                 }

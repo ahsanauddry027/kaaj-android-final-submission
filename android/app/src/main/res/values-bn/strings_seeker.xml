@@ -127,17 +127,26 @@
     <string name="applicant_do_interview">ইন্টারভিউতে ডাকুন</string>
     <string name="applicant_do_hired">নিয়োগ দিন</string>
     <string name="applicant_do_declined">বাছাই হয়নি</string>
-    <string name="applicant_years">%1$s বছরের অভিজ্ঞতা</string>
+    <plurals name="applicant_years">
+        <item quantity="one">%1$s বছরের অভিজ্ঞতা</item>
+        <item quantity="other">%1$s বছরের অভিজ্ঞতা</item>
+    </plurals>
     <string name="applicant_expects">প্রত্যাশা %1$s</string>
     <string name="reason_occupation_match">এই পেশায় কাজ করেন</string>
     <string name="reason_skills_match">চাওয়া %2$sটি দক্ষতার %1$sটি আছে</string>
-    <string name="reason_experience_ok">%1$s বছরের অভিজ্ঞতা (চাওয়া %2$s)</string>
+    <plurals name="reason_experience_ok">
+        <item quantity="one">%1$s বছরের অভিজ্ঞতা (চাওয়া %2$s)</item>
+        <item quantity="other">%1$s বছরের অভিজ্ঞতা (চাওয়া %2$s)</item>
+    </plurals>
     <string name="reason_documents_ok">প্রয়োজনীয় লাইসেন্স আছে</string>
     <string name="reason_near_home">বাড়ি থেকে %1$s কিমি</string>
     <string name="reason_remote">রিমোট কাজ</string>
     <string name="gap_other_occupation">সাধারণত অন্য কাজ করেন</string>
     <string name="gap_skills_missing">চাওয়া দক্ষতার %1$sটি নেই</string>
-    <string name="gap_experience_short">মাত্র %1$s বছর (চাওয়া %2$s)</string>
+    <plurals name="gap_experience_short">
+        <item quantity="one">মাত্র %1$s বছর (চাওয়া %2$s)</item>
+        <item quantity="other">মাত্র %1$s বছর (চাওয়া %2$s)</item>
+    </plurals>
     <string name="gap_documents_missing">প্রোফাইলে লাইসেন্স নেই</string>
     <string name="gap_far_from_home">বাড়ি থেকে %1$s কিমি, যাতায়াতের সীমার বাইরে</string>
     <string name="notifications_title">বিজ্ঞপ্তি</string>

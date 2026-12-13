@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -142,7 +143,7 @@ private fun ApplicantCard(applicant: Applicant, onClick: () -> Unit) {
                 Text(
                     listOfNotNull(
                         seeker.areaName,
-                        stringResource(R.string.applicant_years, Format.localDigits(seeker.yearsExperience, bangla)),
+                        pluralStringResource(R.plurals.applicant_years, seeker.yearsExperience, Format.localDigits(seeker.yearsExperience, bangla)),
                         applicant.distanceKm?.let { stringResource(R.string.search_km_away, Format.km(it, bangla)) },
                     ).joinToString(" • "),
                     style = MaterialTheme.typography.bodyMedium,

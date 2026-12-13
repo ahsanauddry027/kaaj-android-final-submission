@@ -2,6 +2,7 @@ package app.kaaj.android.ui.common
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.kaaj.android.R
 import app.kaaj.android.data.model.Actor
@@ -112,16 +113,17 @@ private fun JsonElement?.text(bangla: Boolean): String = when (this) {
 fun Reason.text(): String {
     val bangla = isBangla()
     fun value(key: String) = values[key].text(bangla)
+    fun count(key: String) = (values[key] as? JsonPrimitive)?.content?.toDoubleOrNull()?.toInt() ?: 0
     return when (code) {
         "OCCUPATION_MATCH" -> stringResource(R.string.reason_occupation_match)
         "SKILLS_MATCH" -> stringResource(R.string.reason_skills_match, value("matched"), value("asked"))
-        "EXPERIENCE_OK" -> stringResource(R.string.reason_experience_ok, value("years"), value("asked"))
+        "EXPERIENCE_OK" -> pluralStringResource(R.plurals.reason_experience_ok, count("years"), value("years"), value("asked"))
         "DOCUMENTS_OK" -> stringResource(R.string.reason_documents_ok)
         "NEAR_HOME" -> stringResource(R.string.reason_near_home, value("km"))
         "REMOTE" -> stringResource(R.string.reason_remote)
         "OTHER_OCCUPATION" -> stringResource(R.string.gap_other_occupation)
         "SKILLS_MISSING" -> stringResource(R.string.gap_skills_missing, value("count"))
-        "EXPERIENCE_SHORT" -> stringResource(R.string.gap_experience_short, value("years"), value("asked"))
+        "EXPERIENCE_SHORT" -> pluralStringResource(R.plurals.gap_experience_short, count("years"), value("years"), value("asked"))
         "DOCUMENTS_MISSING" -> stringResource(R.string.gap_documents_missing)
         "FAR_FROM_HOME" -> stringResource(R.string.gap_far_from_home, value("km"))
         else -> code

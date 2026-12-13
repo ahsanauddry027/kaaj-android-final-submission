@@ -9,6 +9,7 @@
     <string name="nav_post_job">Post a job</string>
     <string name="nav_post_short">Post</string>
     <string name="nav_business">My business</string>
+    <string name="nav_business_short">Business</string>
     <string name="nav_verification">Employer verification</string>
     <string name="nav_settings">Settings</string>
     <string name="nav_sign_out">Sign out</string>

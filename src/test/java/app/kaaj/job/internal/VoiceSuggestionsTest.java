@@ -23,4 +23,15 @@ class VoiceSuggestionsTest {
         assertThat(suggestions.from("মাসে আঠারো হাজার টাকা চাই।").monthlyMinimum()).isEqualTo(18000);
         assertThat(suggestions.from("I earn 800 taka per day. A monthly contract would suit me.").monthlyMinimum()).isNull();
     }
+
+    @Test
+    void readsPayThatWhisperWritesWithoutTheUsualCurrencyWord() {
+        assertThat(suggestions.from("My minimum monthly salary is 20,000 Bangladeshi taka.").monthlyMinimum())
+                .isEqualTo(20000);
+        assertThat(suggestions.from("I want 15,000 BDT per month.").monthlyMinimum()).isEqualTo(15000);
+        assertThat(suggestions.from("My monthly salary should be 20,000.").monthlyMinimum()).isEqualTo(20000);
+        assertThat(suggestions.from("Since 2019 my monthly salary is 15000.").monthlyMinimum()).isEqualTo(15000);
+        assertThat(suggestions.from("I have worked monthly jobs since 2019.").monthlyMinimum()).isNull();
+        assertThat(suggestions.from("My monthly salary was paid on time in 2021.").monthlyMinimum()).isNull();
+    }
 }

@@ -127,17 +127,26 @@
     <string name="applicant_do_interview">Call for interview</string>
     <string name="applicant_do_hired">Hire</string>
     <string name="applicant_do_declined">Not selected</string>
-    <string name="applicant_years">%1$s years of experience</string>
+    <plurals name="applicant_years">
+        <item quantity="one">%1$s year of experience</item>
+        <item quantity="other">%1$s years of experience</item>
+    </plurals>
     <string name="applicant_expects">Expects %1$s</string>
     <string name="reason_occupation_match">Works in this occupation</string>
     <string name="reason_skills_match">Has %1$s of %2$s skills asked</string>
-    <string name="reason_experience_ok">%1$s years of experience (asked %2$s)</string>
+    <plurals name="reason_experience_ok">
+        <item quantity="one">%1$s year of experience (asked %2$s)</item>
+        <item quantity="other">%1$s years of experience (asked %2$s)</item>
+    </plurals>
     <string name="reason_documents_ok">Has the required licence</string>
     <string name="reason_near_home">%1$s km from home</string>
     <string name="reason_remote">Remote job</string>
     <string name="gap_other_occupation">Usually does other work</string>
     <string name="gap_skills_missing">%1$s asked skills missing</string>
-    <string name="gap_experience_short">Only %1$s years (asked %2$s)</string>
+    <plurals name="gap_experience_short">
+        <item quantity="one">Only %1$s year (asked %2$s)</item>
+        <item quantity="other">Only %1$s years (asked %2$s)</item>
+    </plurals>
     <string name="gap_documents_missing">Licence not on profile</string>
     <string name="gap_far_from_home">%1$s km from home, beyond their travel distance</string>
     <string name="notifications_title">Notifications</string>

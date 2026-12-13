@@ -9,6 +9,7 @@
     <string name="nav_post_job">চাকরি পোস্ট করুন</string>
     <string name="nav_post_short">পোস্ট</string>
     <string name="nav_business">আমার ব্যবসা</string>
+    <string name="nav_business_short">ব্যবসা</string>
     <string name="nav_verification">নিয়োগকর্তা যাচাই</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="nav_sign_out">লগআউট</string>
